@@ -2,15 +2,16 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% 20%,#2b222d,#0b090e 80%);color:#eee7df;font:16px/1.8 "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;min-height:100svh;display:grid;place-items:center}button{font:inherit;color:inherit;border:1px solid #72626b;background:#221c25;cursor:pointer;border-radius:3px;padding:9px 15px;min-height:44px;touch-action:manipulation;letter-spacing:.05em}button:disabled{opacity:.38;cursor:default}button:hover:enabled,button:focus-visible{border-color:#dfbc92;background-color:#3f303b}button:active{transform:translateY(1px)}.pin:active{transform:translate(-50%,-50%)}main{width:min(1080px,95vw);margin:auto;padding:12px 0}.bar,header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:7px}header{border-bottom:1px solid #665560;margin:0 0 14px;padding-bottom:10px}header strong{font-size:25px;letter-spacing:.36em;font-weight:400}small,.soft{color:#bbaeb8;font-size:13px}header button,footer button{padding:4px 10px;font-size:14px;min-height:36px;background:transparent}b,.gold{color:#e6c490;font-weight:500}#layout{display:grid;grid-template-columns:1.86fr 1fr;gap:16px}#view{position:relative;overflow:hidden;aspect-ratio:1.5;border:1px solid #71616a;isolation:isolate;background:#09070b;align-self:start}#view:after{content:"";position:absolute;pointer-events:none;inset:0;box-shadow:0 0 56px #06030a9c inset;z-index:1}.scene,.under,.portrait,.scrim{position:absolute;inset:0}.scene,.under{background-size:200% 200%;transform:scale(1.007);transition:filter .45s}.a{background-image:url(chapel.webp)}.b{background-image:url(album.webp)}.portrait{background:url(guide.webp) no-repeat center/contain;z-index:2}.scrim{background:linear-gradient(0deg,#08050beb,transparent 52%)}.title{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#110b1926,#05030866);text-shadow:0 3px 16px #000}h1{font-size:clamp(64px,9vw,116px);font-weight:400;letter-spacing:.32em;margin:0 -.32em 0 0;line-height:1.55}.title span{font-size:clamp(14px,2vw,20px);letter-spacing:.45em;border-block:1px solid #cbbba683;padding:5px 14px 5px 20px}.title small{color:#e9dfd2;letter-spacing:.3em}.cap{position:absolute;top:4%;left:3%;z-index:3;font-size:13px;letter-spacing:.16em;background:#120d16db;border-left:2px solid #ad8e74;padding:3px 12px}.pin{position:absolute;transform:translate(-50%,-50%);padding:0 7px;white-space:nowrap;z-index:4;background:transparent;border:0;min-height:44px}.pin span{display:block;padding:4px 8px;background:#120c14df;border:1px solid #dfc7a3ad;border-radius:2px;font-size:14px;box-shadow:0 1px 10px #05030799}.pin span:before{content:"✧ ";color:#edca97}.pin.done span{color:#c8bcca;background:#120d18ac;border-color:#9a8893}.pin.done span:before{content:"✓ ";color:#c5b4c6}aside{display:flex;flex-direction:column;border:1px solid #51414c;background:linear-gradient(130deg,#221b25ef,#120f17);padding:21px;gap:10px}#loc{font-size:13px;letter-spacing:.14em;color:#cbb09a}#name{font-weight:500;font-size:22px;letter-spacing:.09em;color:#efd9b9;border-bottom:1px solid #493745;padding-bottom:8px}#msg{white-space:pre-line;line-height:1.95;letter-spacing:.025em;flex:1;overflow-wrap:anywhere}#ops{display:grid;gap:7px}.main{background:#602937;border-color:#bc7580;color:#fff2e3}.main:enabled:hover{background:#7d3545}.pale{border-color:#9c8164;color:#f0d3a9}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.grid button{padding:8px 4px}footer{margin-top:12px;border-top:1px solid #483d46;padding-top:10px;font-size:13px;color:#d2c2cf}dialog{width:min(94vw,490px);max-height:86svh;background:#1a151f;border:1px solid #9a8179;color:#ede2da;padding:22px;box-shadow:0 0 50px #000}dialog::backdrop{background:#050409e6}dialog button{width:100%;margin:4px auto}dialog p{white-space:pre-line;margin:8px 0 15px}dialog h2{font-size:21px;font-weight:400;letter-spacing:.16em;margin:0 0 10px;color:#eac89e}details{border-top:1px solid #544550;padding:10px 0}summary{cursor:pointer;color:#f3d2a7}.digit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:5px 0}.digit button{font:28px Georgia}.meter{height:6px;background:#544451;overflow:hidden}.meter i{display:block;background:#f7d6af;height:100%}.flash{animation:reveal .5s ease-out}.veil{filter:brightness(.38) blur(3px)}.omen{animation:omen 1.8s alternate infinite}.turn{transform:rotate(180deg) scale(1.01)}.smallPic{aspect-ratio:1.5;position:relative;overflow:hidden;margin:8px auto}.smallPic .portrait{background-color:#0c0911}.note{background:#cdbba5;color:#312429;padding:16px;margin:10px auto;font-size:15px;box-shadow:inset 0 0 20px #532f2055}.hair{background:linear-gradient(90deg,transparent,#c1a281,transparent);height:1px;width:88%;margin:12px auto}
 @keyframes reveal{from{opacity:.2}to{opacity:1}}@keyframes omen{to{filter:brightness(.76) saturate(.8)}}@media(max-width:800px){body{display:block}main{width:min(96vw,580px);padding:6px 0}header{padding:2px 0 7px;margin-bottom:8px}header strong{font-size:21px}header small{display:none}header button,footer button{padding:4px 8px;font-size:13px}#layout{display:block}aside{margin-top:8px;padding:13px;gap:7px}#name{font-size:19px;padding-bottom:4px}#msg{font-size:16px;line-height:1.8;min-height:5.4em}#loc{font-size:12px}footer{margin-top:9px;padding-top:8px;flex-wrap:wrap}.pin span{font-size:12px;padding:4px 7px}.cap{font-size:11px}.bar{gap:5px}#ops button{font-size:15px}#ops{gap:6px}dialog{padding:16px}.pin{padding:0 3px}}@media(max-width:355px){header button,footer button{padding:4px 5px}.pin span{font-size:11px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;color:inherit;border:1px solid #83788677;border-radius:4px;text-decoration:none;font:12px/1.6 system-ui,sans-serif;padding:6px 8px;min-height:34px;white-space:nowrap}header .toList:hover{border-color:currentColor}@media(max-width:500px){header{height:auto;min-height:42px;gap:4px}header .toList{padding:4px 5px;font-size:12px}header strong{letter-spacing:.08em;font-size:17px}header button{font-size:12px;padding:5px 6px}header .bar{gap:4px}}</style></head>
-<body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　体験版</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
+header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;color:inherit;border:1px solid #83788677;border-radius:4px;text-decoration:none;font:12px/1.6 system-ui,sans-serif;padding:6px 8px;min-height:34px;white-space:nowrap}header .toList:hover{border-color:currentColor}@media(max-width:500px){header{height:auto;min-height:42px;gap:4px}header .toList{padding:4px 5px;font-size:12px}header strong{letter-spacing:.08em;font-size:17px}header button{font-size:12px;padding:5px 6px}header .bar{gap:4px}}.scene.lake{background-image:url(lake.webp);transform:scale(1.014)}.digit.tideDigits{grid-template-columns:repeat(4,1fr)}.tideDigits button{font-variant-numeric:tabular-nums;color:#c8eceb}.lake~.pin span{border-color:#8cb5b6;background:#091617e8}.lake~.pin span:before{color:#c2ffff}
+</style></head>
+<body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第二章収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
 <footer><span id=status></span><div class=bar id=foot></div></footer></main><dialog></dialog>
-<script src="studio.js" data-game="chouroku"></script><script>
+<script src="studio.js?v=2" data-game="chouroku"></script><script>
 const NS=globalThis.NSStore||localStorage;
 
 'use strict'
-const $=q=>document.querySelector(q),V=$('#view'),M=$('#msg'),O=$('#ops'),D=$('dialog'),label=['作業部屋','紫陽館・正門','受付','花嫁控室','暗室','礼拝堂','礼拝堂','記念写真','白縫'],B=(t,fn,c='',off=false)=>'<button class="'+c+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+t+'</button>',go=(t,key,c)=>B(t,"jump('"+key+"')",c),grid=a=>'<div class="grid">'+a.join('')+'</div>'
+const $=q=>document.querySelector(q),V=$('#view'),M=$('#msg'),O=$('#ops'),D=$('dialog'),label=['作業部屋','紫陽館・正門','受付','花嫁控室','暗室','礼拝堂','礼拝堂','記念写真','白縫','黒瀬渡船場','渡船詰所','湖底の暗室','船頭'],B=(t,fn,c='',off=false)=>'<button class="'+c+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+t+'</button>',go=(t,key,c)=>B(t,"jump('"+key+"')",c),grid=a=>'<div class="grid">'+a.join('')+'</div>'
 let s=null,slots={},persist=true,ctx,bus,playing=false,beat=0,timer,code=[0,0,0],mode='title',lastPic=-1
 try{slots=JSON.parse(NS.getItem('chouroku.v1'))||{}}catch{persist=false}
 function write(){try{NS.setItem('chouroku.v1',JSON.stringify(slots))}catch{persist=false}}
@@ -24,15 +25,15 @@ for(let f of [49,49.4]){let a=ctx.createOscillator(),g=ctx.createGain();a.freque
 ctx.resume();playing=!playing;bus.gain.value=playing?.35:0;$('#audio').textContent=playing?'音 ON':'音 OFF';clearInterval(timer)
 if(playing){score();timer=setInterval(score,1150)}}catch{$('#audio').textContent='音 非対応'}}
 function tone(a,b,d,g=.14,t=0,w='sine'){if(!playing)return;let o=ctx.createOscillator(),m=ctx.createGain(),now=ctx.currentTime+t;o.type=w;o.frequency.value=a;o.frequency.exponentialRampToValueAtTime(b,now+d);m.gain.setValueAtTime(.0001,now);m.gain.exponentialRampToValueAtTime(g,now+.023);m.gain.exponentialRampToValueAtTime(.0001,now+d);o.connect(m);m.connect(bus);o.start(now);o.stop(now+d)}
-function score(){if(document.hidden)return;let dark=s?.pic===6,melody=dark?[98,104,98,0,147,104,0,0]:[392,0,293.66,311.13,0,0,196,0,233,0,220,0,146.83,0,0,0],a=melody[beat++%melody.length];if(a){tone(a,a,4,.085);tone(a*2,a*2,2,.028,.03);tone(a/2,a/2,4,.06)}}
+function score(){if(document.hidden)return;let dark=s?.pic===6||s?.pic===12,melody=dark?[98,104,98,0,147,104,0,0]:[392,0,293.66,311.13,0,0,196,0,233,0,220,0,146.83,0,0,0],a=melody[beat++%melody.length];if(a){tone(a,a,4,.085);tone(a*2,a*2,2,.028,.03);tone(a/2,a/2,4,.06)}}
 function fx(k){if(k==='bell'){tone(923,915,3,.24);tone(1364,1350,2,.11)}else if(k==='fear'){for(let a of [70,83,119,236])tone(a,a/2,1.7,.085,0,'triangle')}else if(k==='shot'){tone(1200,90,.16,.14,0,'sawtooth');tone(380,70,.23,.16,.15,'triangle')}else tone(380,80,.075,.09,0,'triangle')}
 function popup(title,content,btn='',x=true){D.innerHTML='<h2>'+title+'</h2>'+content+btn+(x?B('閉じる','D.close()'):'');if(!D.open)D.showModal();D.scrollTop=0}
-function pic(i,cl=''){if(i===8)return pic(0,'veil')+'<div class=portrait></div>';return '<div class="scene '+(i<4?'a':'b')+' '+cl+'" style="background-position:'+((i%2)*100)+'% '+(i%4>=2?100:0)+'%"></div>'}
+function pic(i,cl=''){if(i>=9)return '<div class="scene lake" style="background-position:'+(((i-9)%2)*100)+'% '+(i>=11?100:0)+'%"></div>';if(i===8)return pic(0,'veil')+'<div class=portrait></div>';return '<div class="scene '+(i<4?'a':'b')+' '+cl+'" style="background-position:'+((i%2)*100)+'% '+(i%4>=2?100:0)+'%"></div>'}
 function renderStage(i,top,who,msg,ops,extra='',cl=''){V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}}
-function home(){D.close();s=null;mode='title';renderStage(1,'序章　／　第一章','写真修復の依頼','「この写真から、花嫁を消してください」\n\n差出人は、花嫁本人だった。',(slots.auto?B('続きから','get(\'auto\')','main'):'')+B('はじめから','newGame()',slots.auto?'':'main')+grid([B('写真帖','gallery()'),B('遊び方','help()')]),'<div class=title><small>と む ら い ろ く</small><h1>弔録</h1><span>第一章　逆さ花嫁</span></div>');$('#status').textContent='怪異・死亡描写あり　／　音声は任意';$('#foot').innerHTML=B('結末記録','outcomes()')}
+function home(){D.close();s=null;mode='title';renderStage(1,'序章　／　第一章　／　第二章','写真修復の依頼','「この写真から、花嫁を消してください」\n\n差出人は、花嫁本人だった。',(slots.auto?B('続きから','get(\'auto\')','main'):'')+(canLake()?lakeBtn():B('第二章　解放条件','lakeGuide()'))+B('はじめから','newGame()',slots.auto?'':'main')+grid([B('写真帖','gallery()'),B('遊び方','help()')]),'<div class=title><small>と む ら い ろ く</small><h1>弔録</h1><span>逆さ花嫁　／　水底の渡し</span></div>');$('#status').textContent='怪異・死亡描写あり　／　音声は任意';$('#foot').innerHTML=B('結末記録','outcomes()')}
 function newGame(){if(slots.auto)popup('最初から','自動保存を更新します。手動保存と写真帖は残ります。',B('始める','startOver()','main'));else begin()}
 function begin(){D.close();s={id:'intro',pos:0,items:[],seen:[],flags:{},log:[],chapter:0,room:0,pic:0};mode='game';jump('intro')}
-function files(){let h=['auto',1,2,3,4,5,6,7,8,9,10].map((k,j)=>{let f=slots[k];return '<div class=row><small>'+(j?'記録 '+j:'自動')+'　'+(f?(f.chapter?'第一章':'序章')+'・'+label[f.pic]:'空き')+'</small></div>'+grid([B('読込',"get('"+k+"')",'',!f),B('保存','manual('+j+')','',!j||!s||mode!=='game')])}).join('');popup('保存・読込',h+'<p class=soft>'+(persist?'同じブラウザの中に保存します。別端末への移動には記録の書き出しをお使いください。':'ブラウザに保存できないため、閉じる前に記録を書き出してください。')+'</p>'+grid([B('書き出し','exportFile()'),B('取り込み',"document.querySelector('#data').click()")])+'<input id=data type=file accept=".json" hidden onchange="importFile(this)">')}
+function files(){let h=['auto',1,2,3,4,5,6,7,8,9,10].map((k,j)=>{let f=slots[k];return '<div class=row><small>'+(j?'記録 '+j:'自動')+'　'+(f?(f.chapter===2?'第二章':f.chapter?'第一章':'序章')+'・'+label[f.pic]:'空き')+'</small></div>'+grid([B('読込',"get('"+k+"')",'',!f),B('保存','manual('+j+')','',!j||!s||mode!=='game')])}).join('');popup('保存・読込',h+'<p class=soft>'+(persist?'同じブラウザの中に保存します。別端末への移動には記録の書き出しをお使いください。':'ブラウザに保存できないため、閉じる前に記録を書き出してください。')+'</p>'+grid([B('書き出し','exportFile()'),B('取り込み',"document.querySelector('#data').click()")])+'<input id=data type=file accept=".json" hidden onchange="importFile(this)">')}
 function saveOver(j){NS.backup?.('上書き前');put(j)}
 function startOver(){NS.backup?.('開始前');begin()}
 function manual(j){if(slots[j])popup('記録 '+j+' を上書き','この記録を現在の進行に置き換えます。',B('上書き','saveOver('+j+');files()'));else{put(j);files()}}
@@ -42,15 +43,15 @@ async function importFile(el){
  try{
  const v=await NS.readFile(el.files[0]);if(!NS.chouroku(v))throw Error();
  window.acceptData=()=>{try{NS.backup('弔録の取り込み前');NS.setItem('chouroku.v1',JSON.stringify(v));slots=v;home()}catch{popup('保存できません','空き容量とほかのタブの状態を確認してください。')}};
- popup('記録の取り込み','弔録の全保存欄と写真帖を置き換えます。結末 '+(v.ends?.length||0)+' / 3。',B('取り込む','acceptData()'))
+ popup('記録の取り込み','弔録の全保存欄と写真帖を置き換えます。結末 '+(v.ends?.length||0)+' / 6。',B('取り込む','acceptData()'))
  }catch{popup('読込エラー','自分で書き出した弔録の記録ファイル（1.5 MB以内）を選んでください。')}
 }
 
 function historyLog(){popup('会話履歴',s?.log.slice(-60).reverse().map(l=>'<p>'+l.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>').join('')||'まだ記録はありません。')}
-function help(){popup('遊び方','<p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
+function help(){popup('遊び方','<p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。第一章で生還すると第二章が開きます。第二章の時刻錠は数字を押して合わせます。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
 function gallery(){popup('写真帖',grid(label.map((t,i)=>B(slots.pics?.includes(i)?t:'未収録','enlarge('+i+')','',!slots.pics?.includes(i)))))}
 function enlarge(i){popup(label[i],'<div class=smallPic style="'+(i===8?'aspect-ratio:4/5':'')+'">'+pic(i)+'</div>',B('一覧へ','gallery()'))}
-function outcomes(){popup('第一章　結末記録',['写り込み','白紙の花嫁','ふたりの席'].map((t,j)=>'<p>〇'+['一','二','三'][j]+'　'+(slots.ends?.includes(j)?t:'未到達')+'</p>').join(''))}
+function outcomes(){popup('結末記録',['逆さ花嫁','水底の渡し'].map((name,i)=>'<h3>'+name+'</h3>'+(i?lakeEnds:['写り込み','白紙の花嫁','ふたりの席']).map((t,j)=>'<p>〇'+['一','二','三'][j]+'　'+(slots.ends?.includes(i*3+j)?t:'未到達')+'</p>').join('')).join(''))}
 const notes={
 '依頼状':'「六月十四日、紫陽館にて。この写真から、花嫁を消してください。明日の朝、迎えに伺います。　牧野 紗」\n封筒には、式場の正門の鍵が同封されていた。',
 '二眼レフ':'父の形見。磨りガラスを覗くと左右が逆になる。フィルムは残り一枚。',
@@ -143,9 +144,9 @@ s.id=id;s.pos=0;nodes[id].act?.();record();draw()
 }
 function dialogue(raw){if(s.id==='after'&&s.pos===0&&F().father)raw='白縫｜「お父上が最後に私の言葉を聞かなかった理由、今なら少しわかります。……あの、貴方様」';if(s.id==='encounter'&&s.pos===0&&F().bell)raw='牧野 紗｜「さっき、ベルを二度鳴らしてくれたの、あなた？　あれ、姉と私の合図だったんです。迎えに来たよ、って」';return raw}
 function record(){let a=dialogue(nodes[s.id].lines[s.pos]);if(a)s.log.push(a);s.log=s.log.slice(-100)}
-function next(){if(!s||s.id==='explore'||s.id.startsWith('end'))return;let n=nodes[s.id];if(n.opts)return;fx('tap');if(s.pos+1<n.lines.length){s.pos++;record();draw()}else jump(n.next)}
+function next(){if(s?.chapter===2){let a=lakeText(lakeScenes[s.page].opts);if(a.length===1)sail(a[0][1]);return}if(!s||s.id==='explore'||s.id.startsWith('end'))return;let n=nodes[s.id];if(n.opts)return;fx('tap');if(s.pos+1<n.lines.length){s.pos++;record();draw()}else jump(n.next)}
 M.onclick=next
-function draw(){
+function draw(){if(s.chapter===2)return lakeDraw();
 let n=nodes[s.id],p=s.id==='explore'?s.room:n.p;s.pic=p
 slots.pics??=[];if(!slots.pics.includes(p))slots.pics.push(p)
 let chapter=s.chapter?'第一章　逆さ花嫁':'序章　消してほしい人'
@@ -163,7 +164,7 @@ put('auto')
 function ending(i){
 slots.ends??=[];if(!slots.ends.includes(i))slots.ends.push(i)
 let titles=['写り込み','白紙の花嫁','ふたりの席'],retry=slots.check?B('対峙の前から再開',"get('check')",'main'):''
-renderStage(s.pic,i===0?'死亡　／　第一章':'第一章　終　／　体験版',titles[i],['次の依頼人は、私の写真に赤い丸をつけた。','依頼を果たした。代金の振込人は、四十年前に亡くなったはずの女性だった。','紫陽館での仕事を終えた。\nアルバムの次のページから、微かに水の匂いがする。'][i],retry+B('写真帖を見る','gallery()')+B('タイトルへ','home()'),'<div class=cap>結末　'+slots.ends.length+' ／ 3</div>')}
+renderStage(s.pic,i===0?'死亡　／　第一章':'第一章　終',titles[i],['次の依頼人は、私の写真に赤い丸をつけた。','依頼を果たした。代金の振込人は、四十年前に亡くなったはずの女性だった。','紫陽館での仕事を終えた。\nアルバムの次のページから、微かに水の匂いがする。'][i],(i>0?lakeBtn():'')+retry+B('写真帖を見る','gallery()')+B('タイトルへ','home()'),'<div class=cap>結末　'+slots.ends.filter(x=>x<3).length+' ／ 3</div>')}
 function explore(){
 let p=s.room,spots=rooms[p].map(([l,x,y,k])=>'<button class="pin '+(s.seen.includes(k)?'done':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="check(\''+k+'\')"><span>'+l+'</span></button>').join('')
 let words=['机に届いた包みを調べよう。', '鉄門は開いている。奥の正面扉に、磨かれたばかりの鍵穴がある。','薄く埃をかぶったカウンター。階段の奥には、控室と暗室へ続く廊下がある。','鏡の縁に灯った電球は、息を吐くたびにひとつずつ暗くなる。','水滴が落ちる。赤い光の中、何も写っていない紙が私の顔を映している。','空の席に、服を擦る音が満ちている。祭壇へ進む前に、手元の品を確かめよう。']
@@ -193,5 +194,146 @@ popup('暗室　／　薬品槽','<p>'+['一枚の印画紙をピンセットで
 }
 function dip(i,j){tone(490,100,.45,.12);if(i!==j)popup('露光失敗','<p>紙の上の影が消えた。新しい印画紙でやり直せる。</p>',B('もう一度','bath(0)'));else if(i===2){s.seen.push('bath');jump('print')}else bath(i+1)}
 document.addEventListener('keydown',e=>{if(!D.open&&e.key==='ArrowRight'&&!e.repeat)next()})
+const lakeEnds=['片道切符','欠席者','こちらを向いて']
+const clues={
+'依頼状・湖':'「母の顔は、このままで結構です。母が見ていたものを、写していただけませんか」伊東 修',
+'運航札':'黒瀬渡船　最終便の定刻は夜九時五十分。出航時刻は二十四時間表記、四桁で記す。',
+'赤い浮輪':'内側に小さく「修」。ロープは桟橋の下へ垂れていた。輪の幅は子供の肩ほど。',
+'裏の刻み':'桟橋の裏に二本の溝。「一つで乗せる。二つで岸へ返す」。鐘を三つ鳴らした跡だけが、深くえぐられている。',
+'乗船簿':'最終便　客十一名。伊東八重、ほか十名。船頭は人数に含めない。欄外に「写真の顔を数えて転記」。',
+'遅延票':'大雨のため最終便のみ十五分遅れ。暗室の錠はその夜の実際の出航時刻に合わせること。',
+'録音テープ':'女「修、そこから動いちゃ駄目よ」　子供「うん。お母さん、もうちょっと右」　シャッター音。直後に離岸の鐘が一つ。',
+'父の覚書':'「水位は上がり続けた。古い順に干し直す。鳥居の下の横木は、上の横木より先に水没する」',
+'連続写真':'水位が上がる間、船上の赤いコートの女性はずっと岸を向いている。全ての写真の右下に、同じ赤い弧。',
+'印画紙の余白':'父が白く塗りつぶした右端。桟橋の赤い浮輪の内側から、小さな指がレンズを支えている。撮影者は岸にいた。',
+'集合写真':'船客は十人。十一人目の顔は、八重が胸に抱いた額の中。写っているのは七歳の修。裏に「入学祝い」。',
+'未投函の葉書':'「修へ。明日、お前の写真を向こうのおばあちゃんに見せてくるね。カメラの紐は首にかけること。母より」',
+'裏声の録音':'遅回しにした波音の奥に、八重の声。「あの子の名前を呼ばないで。呼ばれたら、返事をする子だから」'
+}
+const lakeScenes={}
+function L(key,p,who,msg,opts=[],take=''){lakeScenes[key]={p,who,msg,opts,take}}
+const route=(a,b='次へ　〉')=>[[b,a]]
+const atPier=route('pier','桟橋に戻る'),atDesk=route('office','詰所を調べる'),atRed=route('red','暗室を調べる')
+L('mail',0,'二通目の依頼',()=>slots.ends.includes(2)?'紫陽館から持ち帰ったアルバムを開く。濡れていたのは、まだ何も貼っていない頁だった。':'紫陽館の報酬を振り込んだ女の名が、今朝届いた封筒にもあった。伊東八重。',route('letter'))
+L('letter',0,'伊東 修　／　依頼状','「母の顔は、このままで結構です。母が見ていたものを、写していただけませんか」\n\n添えられたのは、舟の上からこちらを見つめる女の写真だった。',route('call'),'依頼状・湖')
+L('call',8,'白縫','「裏をご覧なさいまし。……あら。貴方様のお父上も、同じ仕事を断っていらっしゃる」',route('father'))
+L('father',0,'修復不能','父の筆跡で、たった一行。\n『この子を写真の中へ入れるな』\n\n封筒の底から古い渡しの切符が落ちた。まだ、濡れている。',route('road'))
+L('road',9,'黒瀬湖　／　午後九時四十分','ダムの底に沈んだはずの桟橋が、湖面に突き出していた。岸から順に灯りが点る。最後の一つは、水の下で点いた。',route('pier','桟橋に降りる'))
+L('pier',9,'渡船場',()=>got('連続写真')?'岸を離れたはずの舟が、桟橋に鼻先をつけている。板の隙間から「あと、ひとり」と声がする。':'雨音に交じって、何かが桟橋の裏を叩いている。足を止めると、向こうも止まった。')
+L('sign',9,'軒下の運航札','黒瀬渡船　最終便　夜九時五十分。\n「時刻の記入は二十四時間制、四桁で」\n札の裏に、爪で数字を消した跡がある。',atPier,'運航札')
+L('ring',9,'浮輪','赤い塗料の下に「修」とある。ロープを引くと水底から小さな靴が浮いてきた。片方だけ。\n……もう片方は、私の足元に揃えてあった。',atPier,'赤い浮輪')
+L('under',9,'板の裏','腹ばいになる。板の裏一面に、同じ言葉が刻まれていた。\n「一つで乗せる。二つで岸へ返す」\n水面に映った私は、まだ立っている。',atPier,'裏の刻み')
+L('office',10,'渡船詰所','雨漏りの跡が机の上を蛇行している。マイクの赤いランプが、こちらの呼吸に合わせて明滅した。')
+L('book',10,'最終便　乗船簿','伊東八重、ほか十名。計十一名。船頭は除く。\n紙の端に父の字がある。\n「帳簿が流れたので、集合写真の顔を数えて転記した」',route('ink'),'乗船簿')
+L('ink',10,'十一行目','空欄にひとりでに墨がのっていく。伊、東、修。\n指で拭うと、爪の間から子供の笑い声が漏れた。',atDesk)
+L('clock',10,'止まった時計','針は定刻のまま。裏蓋に伝票が挟まっている。\n「大雨につき最終のみ十五分遅発。暗室の錠には実際の出航時刻を用いること」',atDesk,'遅延票')
+L('mic',10,'録音機　／　最終案内','女「修、そこから動いちゃ駄目よ」\n子供「うん。お母さん、もうちょっと右」\nカシャッ。……鐘が一つ。波音が遠ざかる。',route('static'),'録音テープ')
+L('static',10,'録音機','「もしもし。今、そこで聞いてる人」\n\n巻き戻しボタンを押した。\n「巻き戻さないで」',atDesk)
+L('slow',10,'録音機　／　半速','写真に合わせてテープを遅く回す。波音にしか聞こえなかったものが、女の囁きに変わった。\n「あの子の名前を呼ばないで。呼ばれたら、返事をする子だから」',atDesk,'裏声の録音')
+L('lock',10,'暗室の鍵','扉には四桁の時刻錠。真鍮の縁に「最終便　出航」と彫ってある。')
+L('unlock',11,'暗室','錠が外れた。暗室の戸を開けた途端、腰の高さまで黒い水が押し寄せた。\n\n瞬きをすると、靴底さえ乾いていた。',atRed)
+L('red',11,'湖底の暗室','吊るされた印画紙が揺れる。赤い電球の下でだけ、写真の中の水面が少しずつ上がっていく。')
+L('memo',11,'引き伸ばし機','父の整備日誌だ。\n「決壊の夜、水位は上がり続けた。鳥居の二本の横木を目印に、写真を古い順に干し直せ」',atRed,'父の覚書')
+L('sort',11,'三枚の印画紙','古い順に選んで、撮影された順番を復元する。\n同じ鳥居が写っている。山も舟も動いているのに、カメラの位置だけが変わらない。')
+L('series',11,'繋がった三枚','写真を揃えると、女の口元が動いた。\n「そ・こ・に・い・て」\n三枚とも、右下に同じ赤い弧が写り込んでいる。',route('noise'),'連続写真')
+L('noise',11,'水音','暗室の外で、舟が桟橋にぶつかった。\n白縫「お迎えです。……お乗りになる前に、この写真、端までご覧になりました？」',atRed)
+L('margin',11,'焼き直した余白','赤い弧の塗装に見覚えがある。桟橋の浮輪だ。父が塗り潰した端を焼き直す。輪の内側に、小さな指が二本。\nあの子は、ここでカメラを構えていた。',atRed,'印画紙の余白')
+L('faces',11,'集合写真','船上には十人。顔を数えると十一。\n八重が抱いているのは、子供の写真を収めた額だ。裏書きは「修　入学祝い」。',route('mistake'),'集合写真')
+L('mistake',8,'白縫','「お気づきですか。お父上が一つ多く数えた日から、あの舟は人数が揃うのを、ずうっと待っているのです」',atRed)
+L('post',10,'帳簿の底板','隙間に葉書が落ちている。「修へ。明日、お前の写真を向こうのおばあちゃんに見せてくるね。カメラの紐は首にかけること。母より」',atDesk,'未投函の葉書')
+L('boat',12,'沖から来た男','舟の底には、人の形に水の溜まった窪みが十一。ひとつだけが乾いている。\n船頭が濡れた人差し指をこちらに向けた。',route('count'))
+L('count',12,'船頭','「船頭を除いて、あの晩の客は、何人だった」',[['九人','lost'],['十人','proof'],['十一人','lost'],['一度、岸に戻る','pier']])
+L('proof',12,'船頭','「では、この顔は何だ」\n十一番目の顔が膨らんでいく。紙の奥から、男の声がした。\n「もしもし。僕、伊東修ですが」',[['写真の中の額を示す','voice'],['赤い浮輪を渡す','lost'],['修さんに返事を促す','lost']])
+L('voice',12,'伊東 修','「母はあの晩、舟と一緒に沈みました。僕は岸で、ずっと写真を撮っていた。……なのに、毎年、この晩になると名前を呼ばれるんです」',route('bell'))
+L('bell',12,'借りた鐘','船頭の手から鐘が落ちる。水の下で、十一行目の墨が蠢く。\n「名を呼べ。さもなくば、合図を」',[['鐘を一度鳴らす','lost'],['鐘を二度鳴らす','choice'],['修の名を呼ぶ','lost']])
+L('choice',12,'白縫','「帳簿の誤りを消せば、舟は去ります。でも、ご依頼は何でしたかしら」',()=>[['十一行目の名前を消す','erase2'],['調査に戻る','pier'],[complete()?'母の視線の先を焼き付ける':'まだ足りないものを聞く',complete()?'reverse':'advice']])
+L('advice',8,'白縫','「撮っていた方の居場所。お母様が写真を持っていた訳。それから、あの波音の中に隠れた声。どれも、お忘れなく」',atPier)
+L('reverse',11,'二重露光','二枚を重ねる。片方は修が撮った母の写真。もう片方は、母の胸にあった七歳の修の写真。\n白縫「どこに、あの子を置きますか」',[['母の隣、舟の中へ','lost'],['浮輪の内側、岸へ','shore'],['写真の外へ切り落とす','erase2']])
+L('shore',9,'シャッターの向こう','岸に立つ子の首に、カメラの紐を描き足した。\n\n八重がこちらを向く。初めて、彼女の目が私を通り越して、私の後ろを見た。',route('smile'))
+L('smile',9,'伊東 八重','「修。お母さん、ちゃんと笑えてた？」\n\n背中で、もう子供ではない男が、泣きながら笑った。\n「うん。ちょっと、右に寄りすぎてたけど」',route('receipt'))
+L('receipt',0,'翌朝','修さんから一枚の写真が届いた。七歳の彼が、こちらにカメラを向けている。撮影者の欄には、伊東八重。\n封筒の底に、濡れた切符が二枚。どちらも、帰りの分だった。',route('last'))
+L('last',8,'白縫','「貴方様。今度は、わたくしが撮って差し上げます」\n\nレンズを覗いた白縫の笑みが消えた。\n「……お父上。そこを、お退きください」',route('e5'))
+L('lost',12,'点呼','「はい」\n返事をしたのは、私の喉だった。乾いていた窪みに、足首から私が流れ込んでいく。船頭が、私の顔に切符鋏を入れた。',route('e3'))
+L('erase2',9,'消し跡','十一行目を砂消しで削る。湖が引いていく。\n翌朝、修さんから電話があった。\n「すみません。母の顔が、どうしても思い出せないんです」',route('e4'))
+L('e3',12,'片道切符','次の年、岸に立つ誰かを、私は十一番目の席から呼んでいた。')
+L('e4',0,'欠席者','依頼は取り下げられた。返送された写真には、額だけが浮かんでいる。')
+L('e5',9,'こちらを向いて','アルバムの湖が乾いた。水の退いた跡に、小さな町の地図が残った。')
+const got=k=>s.items.includes(k)
+const complete=()=>['印画紙の余白','未投函の葉書','裏声の録音'].every(got)
+const canLake=()=>slots.ends?.some(n=>n>0)
+const lakeBtn=()=>B('第二章　水底の渡し','askLake()','main')
+function lakeGuide(){popup('第二章　水底の渡し','第一章で生きて帰ると解放されます。すでにクリアした場合は、遊んだときと同じブラウザで開くか、保存・読込から弔録の記録を取り込んでください。')}
+function askLake(){
+ if(!canLake())return
+ popup('第二章　水底の渡し','自動保存を第二章の冒頭に更新します。手動保存・写真帖・結末記録は残ります。',B('第二章を始める','startLake()','main'))
+}
+function startLake(){
+ NS.backup?.('第二章の前');mode='game';s={chapter:2,id:'lake',page:'mail',pic:0,log:[],items:[],seen:[],digits:[0,0,0,0],order:[]};sail('mail')
+}
+const lakeText=v=>typeof v==='function'?v():v
+function sail(key){
+ D.close();let n=lakeScenes[key];s.page=key;s.pic=n.p
+ if(n.take&&!got(n.take))s.items.push(n.take)
+ if(!s.seen.includes(key))s.seen.push(key)
+ s.log.push(n.who+'｜'+lakeText(n.msg));s.log=s.log.slice(-100)
+ if(['boat','lost','static','noise','last'].includes(key))fx('fear')
+ else if(key==='choice'){fx('bell');tone(923,915,2,.16,.55)}
+ else fx(['series','shore','margin'].includes(key)?'shot':'tap')
+ lakeDraw()
+}
+function lakeBook(){popup('第二章　調査手帳',s.items.slice().reverse().map(k=>'<details><summary>'+k+'</summary><p>'+clues[k]+'</p></details>').join('')||'まだ何もない。')}
+function lakeHint(){
+ let t=!s.seen.includes('pier')?'まず、依頼状を最後まで。':!s.seen.includes('unlock')&&!got('運航札')?'桟橋の軒下に最終便の定刻が。':!s.seen.includes('unlock')&&!got('遅延票')?'詰所の時計を調べましょう。':!s.seen.includes('unlock')?'夜九時五十分を二十四時間制に直して、遅れた分だけ進めましょう。':!got('連続写真')&&!got('父の覚書')?'暗室の引き伸ばし機に日誌があります。':!got('連続写真')?'水は増えていきます。横木が二本見える時から、一本も見えなくなる時まで。':!got('集合写真')?'暗室の液槽に浮いているものを。':!got('乗船簿')?'詰所の帳簿が気になります。':!got('録音テープ')?'マイクに耳を寄せてみてください。':!got('裏の刻み')?'桟橋の板の裏には、舟を返す合図が。':!got('赤い浮輪')?'赤い弧。桟橋に似た形のものはありませんか？':!got('印画紙の余白')?'暗室の引き伸ばし機で写真の端を焼き直しましょう。':!got('未投函の葉書')?'乗船簿の下に、何か隠れていませんか。':!got('裏声の録音')?'もう一度、詰所で録音を。速さを変えてみては？':'船頭が数えているのは顔です。あの方の間違いを教えて差し上げて。'
+ popup('白縫への相談',t)
+}
+function lakeDial(i){s.digits[i]=(s.digits[i]+1)%10;fx('tap');lakeDraw()}
+function lakeOpen(){
+ if(s.digits.join('')==='2205')sail('unlock')
+ else{fx('fear');popup('開かない','金具の向こうで誰かが同じ数字を回している。運航札と遅延票を手帳で確かめよう。')}
+}
+function arrange(i){
+ if(i<0){s.order=[];lakeDraw();return}
+ if(s.order.includes(i))return
+ s.order.push(i);fx('tap')
+ if(s.order.length<3)return lakeDraw()
+ let ok=s.order.join('')==='201';s.order=[]
+ if(ok)return sail('series')
+ lakeDraw();fx('fear');popup('逆流','写真の水面が一度、下がった。水位は上がり続けたはずだ。')
+}
+function lakeDraw(){
+ let k=s.page,n=lakeScenes[k],ops='',extra='',end=['e3','e4','e5'].indexOf(k),top='第二章　／　水底の渡し'
+ const link=(t,id,cl='')=>B(t,"sail('"+id+"')",cl)
+ const pin=(t,id,x,y)=>'<button class="pin '+(s.seen.includes(id)?'done':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="sail(\''+id+'\')"><span>'+t+'</span></button>'
+ slots.pics??=[];if(!slots.pics.includes(s.pic))slots.pics.push(s.pic)
+ $('#foot').innerHTML=B('手帳 '+s.items.length,'lakeBook()')+B('相談','lakeHint()')+B('表題','home()')
+ if(k==='pier'){
+ extra=pin('運航札','sign',24,43)+pin('浮輪','ring',84,65)+pin('板の裏','under',49,82)
+ ops=link('詰所に入る','office')
+ if(got('連続写真'))ops+=['集合写真','乗船簿','録音テープ'].every(got)?link('舟に近づく','boat','main'):B('舟を調べる','lakeHint()')
+ }else if(k==='office'){
+ extra=pin('時計','clock',79,19)+pin('乗船簿','book',60,78)+pin('マイク','mic',24,56)
+ if(got('集合写真')&&got('乗船簿'))extra+=pin('底板','post',56,49)
+ ops=grid([link('桟橋へ','pier'),link('暗室へ',s.seen.includes('unlock')?'red':'lock')])
+ if(got('連続写真')&&got('録音テープ'))ops+=link('録音を半速で聞く','slow')
+ }else if(k==='lock'){
+ ops='<div class="digit tideDigits">'+s.digits.map((d,i)=>B(d,'lakeDial('+i+')')).join('')+'</div>'+grid([link('戻る','office'),B('錠を引く','lakeOpen()','main')])
+ }else if(k==='red'){
+ extra=pin('日誌','memo',18,41)+pin('吊り写真','sort',68,38)+pin('液槽','faces',60,80)
+ ops=link('詰所に戻る','office')
+ if(got('連続写真')&&got('赤い浮輪'))ops+=link('余白を焼き直す','margin')
+ }else if(k==='sort'){
+ let names=['下の横木だけ水没','上の横木まで水没','横木が二本とも見える']
+ ops=names.map((t,i)=>B((s.order.includes(i)?(s.order.indexOf(i)+1)+'　':'')+t,'arrange('+i+')','',s.order.includes(i))).join('')+grid([B('並べ直す','arrange(-1)'),link('戻る','red')])
+ }else if(end>=0){
+ slots.ends??=[];if(!slots.ends.includes(end+3))slots.ends.push(end+3)
+ top=end?'第二章　終':'死亡　／　第二章'
+ ops=link('対峙の直前から','boat')+link('調査に戻る','pier')+grid([B('結末記録','outcomes()'),B('タイトルへ','home()')])
+ extra='<div class=cap>第二章　結末 '+slots.ends.filter(i=>i>=3).length+' ／ 3</div>'
+ }else ops=lakeText(n.opts).map(([t,id])=>link(t,id)).join('')
+ if(n.take)extra+='<div class=cap>手帳　／　'+n.take+'</div>'
+ renderStage(s.pic,top,n.who,lakeText(n.msg),ops,extra)
+ put('auto');$('#status').textContent=persist?'自動保存':'端末保存不可'
+}
+
 home()
 </script></body></html>

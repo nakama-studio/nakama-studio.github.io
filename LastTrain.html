@@ -7,7 +7,7 @@ header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;colo
 <body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>終電監視員</strong><i>NIGHT LINE　/　409</i></div><div class=row><button onclick="audioToggle()" id=snd>音声 OFF</button><button onclick="guide()">勤務手帳</button></div></header>
 <div id=layout><section><div id=view></div><nav></nav><div id=actions></div></section><aside><div class=panel id=status></div><div class=panel id=info></div></aside></div>
 <footer><span id=trail></span><button onclick="records()">運行記録</button><button onclick="restart()">タイトル</button></footer></main><dialog></dialog>
-<script src="studio.js" data-game="train"></script><script>
+<script src="studio.js?v=2" data-game="train"></script><script>
 const NS=globalThis.NSStore||localStorage;
 
 const $=q=>document.querySelector(q),D=$('dialog'),V=$('#view'),A=$('#actions'),I=$('#info'),S=$('#status'),C=$('nav')
