@@ -1,0 +1,179 @@
+/* NAKAMA STUDIO — guest saves only */
+(()=>{
+'use strict';
+const keys=['chouroku.v1','last409ends','last409run','403reel','403run','studio.profile','studio.manual'];
+const all=['弔録','終電監視員','もういいよ。'],size=[3,5,3];
+
+const page=document.currentScript.dataset.game,mem=new Map(),prefix='',bk='studio.backups',changedKey='studio.changed';
+let oldTab=false,err='',available=true;
+try{localStorage.getItem(changedKey)}catch{available=false}
+function get(k){try{return available?localStorage.getItem(k):mem.get(k)??null}catch{return mem.get(k)??null}}
+function set(k,v){if(available){if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}else if(v==null)mem.delete(k);else mem.set(k,v)}
+const read=(k,d=null)=>{try{return JSON.parse(get(k))??d}catch{return d}};
+const snapshot=(p=prefix)=>Object.fromEntries(keys.map(k=>[k,get(p+k)]));
+const equal=(a,b)=>keys.every(k=>a[k]===b[k]);
+const stamp=t=>new Date(t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+
+let changed=Number(get(changedKey))||0;
+function noteChange(){changed=Math.max(Date.now(),changed+1);set(changedKey,String(changed));update()}
+function backup(reason,p=prefix){
+ if(oldTab)throw Error();const values=snapshot(p);if(!usable(values))throw Error();if(!Object.values(values).some(Boolean))return;
+ const k=p+'studio.backups',lst=read(k,[]);
+ if(lst.length&&equal(lst[0].values,values))return;
+ const item={time:Date.now(),reason,values};
+ set(k,JSON.stringify([item,...lst].slice(0,3)));
+}
+let backed=false;
+function put(k,v){
+ if(oldTab)throw Error('別のタブで記録が変わりました');
+ if(!valid(k,v)){err='保存形式を確認してください';update();throw Error()}
+ if(!keys.includes(k)||get(prefix+k)===v)return;
+ if(!usable(snapshot())){err='端末の記録を保護するため保存を停止しました';update();throw Error()}
+ if(!backed&&k!=='studio.profile'){try{backup('プレイ開始前');backed=true}catch{err='バックアップ用の空き容量が不足しています'}}
+ try{set(prefix+k,v);noteChange()}catch(e){err='端末の保存容量を確認してください';update();throw e}
+}
+
+window.NSStore={getItem(k){let v=get(k);if(valid(k,v))return v;err='読み込めない端末記録があります。';update();return null},setItem:put,removeItem:k=>put(k,null),backup,panelOpen:()=>panel.open,readFile,chouroku};
+function parse(d,k,f){try{return JSON.parse(d[k])??f}catch{return f}}
+function summary(d){
+ let c=parse(d,keys[0],{}),train=parse(d,keys[2],{}),room=parse(d,keys[4],{}),p=parse(d,keys[5],{});
+ let n=[c.ends,parse(d,keys[1],[]),parse(d,keys[3],[])].map((v,i)=>Array.isArray(v)?new Set(v.filter(x=>Number.isInteger(x)&&x>=0&&x<size[i])).size:0);
+ let sum=n.reduce((x,y)=>x+y,0),mins=Math.floor((Number(p.seconds)||0)/60);
+ return {n,sum,mins,detail:[c.auto?(['end0','end1','end2'].includes(c.auto.id)?'結末 '+(Number(c.auto.id.slice(-1))+1):c.auto.chapter?'第一章':'序章'):'',Number.isInteger(train.leg)?'区間 '+(train.leg+1):'',room.at?'探索中':''],title:sum===11?'夜明けの証人':n.every(Boolean)?'三夜の旅人':sum?'怪異の目撃者':'夜の訪問者'}
+}
+const schema={"nodes":{"intro":[4,0],"album":[4,0],"meet":[4,8],"reply":[1,8],"news":[2,8],"father":[2,8],"thread":[3,8],"again":[1,8],"lens":[1,0],"frame":[1,0],"drawer":[1,0],"depart":[3,1],"window":[1,1],"flower":[1,1],"enter":[2,2],"register":[3,2],"keys":[1,2],"unknown":[1,2],"stairs":[1,2],"bell":[1,2],"twice":[1,2],"mirror":[1,3],"letter":[3,3],"veil":[1,3],"unlocked":[1,3],"empty":[1,3],"cable":[1,4],"enlarger":[1,4],"light":[1,4],"print":[4,4],"reprint":[1,4],"paper":[1,5],"web":[1,5],"stand":[1,5],"repair":[1,5],"sewn":[3,8],"ready":[1,5],"altar":[1,5],"encounter":[3,5],"up":[2,6],"oath":[1,6],"focus":[1,6],"call":[1,5],"sister":[1,5],"death":[3,6],"erase":[3,8],"together":[4,5],"twins":[3,7],"after":[3,8],"explore":[1,0],"end0":[1,6],"end1":[1,8],"end2":[1,7]},"items":["依頼状","二眼レフ","白い糸","式次第","控室の鍵","鏡の伝言","姉の手紙","暗室の鍵","レリーズ","現像の覚え書き","試し焼き","礼拝堂の鍵","新聞の切り抜き","繋いだレリーズ"],"seen":["album","lens","frame","drawer","enter","window","flower","register","bell","keys","stairs","mirror","box","letter","veil","cable","bath","enlarger","light","altar","tripod","paper","web"]};
+const num=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const only=(v,n)=>obj(v)&&Object.keys(v).every(k=>n.includes(k));
+const exact=(v,n)=>only(v,n)&&Object.keys(v).length===n.length;
+const list=(v,m,fn)=>Array.isArray(v)&&v.length<=m&&v.every(x=>fn(x));
+const txt=v=>typeof v==='string'&&v.length<=512&&!/[<>&\u0000-\u0008]/.test(v);
+const logs=v=>list(v,120,txt);
+const flags=(v,n)=>only(v,n)&&Object.values(v).every(x=>typeof x==='boolean');
+const slots10=Array.from({length:10},(_,i)=>String(i+1));
+function frame(v,check=false){
+ if(!only(v,['id','pos','items','seen','flags','log','chapter','room','pic','checkpoint'])||
+ typeof v.id!=='string'||!Object.hasOwn(schema.nodes,v.id))return false;
+ const [len,p]=schema.nodes[v.id];
+ return num(v.pos,len-1)&&num(v.room,5)&&num(v.chapter,1)&&v.pic===(v.id==='explore'?v.room:p)&&
+ list(v.items,48,x=>schema.items.includes(x))&&list(v.seen,64,x=>schema.seen.includes(x))&&
+ flags(v.flags,['inside','father','bell'])&&logs(v.log)&&
+ (!check||v.id==='altar'&&v.room===5&&v.pos===0)&&
+ (!Object.hasOwn(v,'checkpoint')||!check&&frame(v.checkpoint,true))
+}
+function chouroku(v){
+ return only(v,[...slots10,'pics','ends','check','auto'])&&!!v.auto&&Object.entries(v).every(([k,x])=>
+ k==='pics'?list(x,9,n=>num(n,8)):k==='ends'?list(x,3,n=>num(n,2)):frame(x,k==='check'))
+}
+function train(t){
+ const eight=(v,m)=>list(v,8,n=>num(n,m))&&v.length===8;
+ return exact(t,'easy leg risk trust score log self deck base k views ok visits flip call memo announcement tip tipKind cam'.split(' '))&&
+ ['easy','self','flip','call'].every(k=>typeof t[k]==='boolean')&&num(t.leg,4)&&num(t.risk,2)&&num(t.trust,10)&&num(t.score,40)&&
+ logs(t.log)&&list(t.deck,4,n=>num(n,3))&&new Set(t.deck).size===4&&eight(t.base,1)&&
+ list(t.k,8,n=>n===-1||num(n,5))&&t.k.length===8&&eight(t.views,1e8)&&list(t.ok,8,n=>num(n,7))&&
+ num(t.visits,2)&&txt(t.memo)&&txt(t.announcement)&&num(t.tip,7)&&num(t.tipKind,5)&&num(t.cam,7)
+}
+const tape=v=>exact(v,['f','at'])&&['room','hide'].includes(v.at)&&flags(v.f,['boot','call','cord','photo','seen','shoe','won']);
+function manual(v){
+ return only(v,['403','train'])&&Object.entries(v).every(([game,book])=>only(book,slots10)&&Object.values(book).every(s=>
+ exact(s,['time','data'])&&num(s.time,8640000000000000)&&typeof s.data==='string'&&(game==='403'?tape:train)(JSON.parse(s.data))))
+}
+const validators=[chouroku,v=>list(v,5,x=>num(x,4)),train,v=>list(v,3,x=>num(x,2)),tape,
+ v=>only(v,['seconds','nickname'])&&(!('seconds' in v)||num(v.seconds,1e10))&&(!('nickname' in v)||txt(v.nickname)&&v.nickname.length<=16),manual];
+function valid(k,v){try{return v===null||typeof v==='string'&&v.length<=900000&&validators[keys.indexOf(k)](JSON.parse(v))}catch{return false}}
+function usable(d){return exact(d,keys)&&keys.every(k=>valid(k,d[k]))}
+async function readFile(file){
+ if(!file||!file.size||file.size>1500000)throw Error('size');
+ return JSON.parse(await file.text())
+}
+function download(name,v){
+ const a=document.createElement('a'),blob=new Blob([JSON.stringify(v)],{type:'application/json'});
+ if(blob.size>1500000)throw Error('size');
+ a.href=URL.createObjectURL(blob);a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function offer(data){
+ if(!available||!usable(data)||!Object.values(data).some(Boolean)||oldTab)throw Error('invalid');
+ startDialog('記録の取り込み');el('h3','現在の記録');el('p',explain(snapshot()));
+ el('h3','ファイルの記録');el('p',explain(data));
+ el('p','空き枠も含め３作品すべてを置き換えます。今の記録は端末に控えます。',panel,'warn');
+ action('３作品を置き換える',()=>{replace(data,'取り込み前');seconds=0;location.reload()},panel,'accent');
+ action('キャンセル',openPanel)
+}
+function transfer(){
+ el('h3','端末間の引き継ぎ');
+ el('p','３作品の進行・履歴・表示名をまとめて移せます。自分で書き出したファイルだけを使ってください。');
+ action('３作品を書き出す',()=>{flush();let data=snapshot();if(!usable(data)||!Object.values(data).some(Boolean)){alert('書き出す記録がありません。');return}download('Nakama-'+Date.now(),{format:'nakama-guest-v1',data})},panel,'accent');
+ const file=el('input');file.type='file';file.accept='.json,application/json';file.hidden=true;
+ file.onchange=async()=>{if(!file.files.length)return;try{
+ const v=await readFile(file.files[0]);if(!exact(v,['format','data'])||v.format!=='nakama-guest-v1')throw Error();
+ offer(v.data)
+ }catch{alert('読み込めません。３作品用の記録ファイル（1.5 MB以内）を選んでください。記録は変更していません。')}finally{file.value=''}};
+ action('３作品を取り込む',()=>file.click()).disabled=!available
+}
+function replace(d,reason,p=prefix){
+ if(oldTab||!available||!usable(d))throw Error('形式不明');
+ let before=snapshot(p);backup(reason,p);
+ try{keys.forEach(k=>set(p+k,d[k]));noteChange()}catch(e){keys.forEach(k=>set(p+k,null));keys.forEach(k=>set(p+k,before[k]));throw e}
+}
+const panel=document.createElement('dialog'),button=document.createElement('button');
+button.type='button';button.className='nsLaunch';button.onclick=()=>openPanel();
+panel.id='nsPanel';panel.setAttribute('aria-label','マイページ');
+document.addEventListener('keydown',e=>{if(panel.open)e.stopImmediatePropagation()},true);
+let css=document.createElement('style');css.textContent=`
+#nsPanel{background:#17151e;color:#f6eef9;box-sizing:border-box;width:min(94vw,480px);margin:auto;padding:20px;max-height:86svh;border:1px solid #716278;border-radius:9px;line-height:1.6;font:15px/1.65 system-ui,sans-serif;text-align:left}
+#nsPanel::backdrop{background:#080510d9}#nsPanel h2{font:22px serif;letter-spacing:.14em;margin:4px 0 12px;color:#f4dfff}
+#nsPanel h3{font-size:15px;color:#d9bcea;margin:18px 0 6px}#nsPanel p{font:14px/1.7 system-ui;margin:6px 0;color:#d7cfdb;white-space:pre-line}
+#nsPanel button,#nsPanel input{box-sizing:border-box;width:100%;font:14px system-ui;padding:10px;margin:4px 0;min-height:42px;background:#292330;color:#f7ebff;border:1px solid #61556c;border-radius:5px}
+#nsPanel .accent{color:#21182b;background:#dac3f1}#nsPanel .nsRow{display:flex;gap:7px;align-items:center}#nsPanel .nsRow button{flex:1}
+#nsPanel progress{width:100%;height:8px;accent-color:#c4a4e1}#nsPanel .warn{color:#ffc6a9}#nsPanel details{border-top:1px solid #54485e;margin:10px 0;padding-top:9px}#nsPanel summary{cursor:pointer}
+.nsLaunch{font:13px system-ui;min-height:36px;color:#e7d9f7;background:#241d32;border:1px solid #564661;padding:5px 9px;border-radius:4px;white-space:nowrap}#nsPanel button:disabled{opacity:.55}
+@media(max-width:510px){header:has(.nsLaunch){flex-wrap:wrap;height:auto;gap:6px;padding:8px 0}header .nsLaunch{font-size:12px;padding:5px 7px}header nav:has(.nsLaunch){gap:9px;flex-wrap:wrap}}
+`;document.head.append(css);document.body.append(panel);
+document.querySelector(page==='index'?'header nav':'header').append(button);
+function el(tag,text='',root=panel,cls=''){let x=document.createElement(tag);x.textContent=text;x.className=cls;root.append(x);return x}
+function action(t,cb,r=panel,cls=''){let x=el('button',t,r,cls);x.onclick=async()=>{x.disabled=true;try{await cb()}catch(e){err='処理できませんでした。記録形式と端末の空き容量をご確認ください。';openPanel()}finally{x.disabled=false}};return x}
+
+function update(){button.textContent=oldTab?'再読込が必要':!available||err?'保存を確認':'マイページ'}
+const profile=()=>JSON.parse(window.NSStore.getItem(keys[5]))||{};
+function explain(d){let a=summary(d);return all.map((n,j)=>n+'　'+a.n[j]+'/'+size[j]+'　'+a.detail[j]).join('\n')+'\nプレイ '+a.mins+' 分'}
+function startDialog(t){panel.replaceChildren();el('h2',t);if(!panel.open)panel.showModal();panel.scrollTop=0}
+function openPanel(){
+ startDialog('マイページ');let p=profile(),sum=summary(snapshot());
+ el('p',(p.nickname||'旅人')+'　／　'+sum.title+'　・　'+'ゲスト');
+ if(!available)el('p','端末への保存が無効です。ページを閉じると進行が失われます。',panel,'warn');
+ if(err)el('p',err,panel,'warn');
+ if(oldTab){el('p','別のタブで記録が変わりました。古いタブからの上書きを停止しました。');action('読み直す',()=>location.reload());return}
+
+ const change=el('details');el('summary','表示名を変更',change);let input=el('input','',change);input.placeholder='表示名（16文字まで）';input.value=p.nickname||'';input.maxLength=16;
+ action('保存',()=>{put(keys[5],JSON.stringify({...profile(),nickname:input.value.replace(/[<>&]/g,'').trim().slice(0,16)}));openPanel()},change);
+ el('h3','結末 '+sum.sum+' / 11　・　'+Math.floor(sum.mins/60)+' 時間 '+sum.mins%60+' 分');
+ all.forEach((n,i)=>{el('p',n+'　'+sum.n[i]+'/'+size[i]+'　'+sum.detail[i]);const bar=el('progress');bar.max=size[i];bar.value=sum.n[i]});
+ el('p','実績　'+(['四〇三号室の証人','最終列車の乗務員','一枚の弔い'].reverse().filter((t,i)=>sum.n[i]).join(' ／ ')||'未獲得'));
+ if(page==='403'||page==='train')manualSection();
+
+ transfer();
+ const backups=el('details');el('summary','端末のバックアップ（直近３件）',backups);
+ action('今の状態を控える',()=>{backup('手動記録');openPanel()},backups);
+ read(bk,[]).filter(b=>b&&usable(b.values)).forEach((b,i)=>{el('p',stamp(b.time)+'　'+b.reason+'\n'+explain(b.values),backups);action('この記録に戻す',()=>{if(confirm('３作品の端末記録を戻します。')){replace(b.values,'復元前');seconds=0;location.reload()}},backups).disabled=!available});
+ action('閉じる',()=>panel.close())
+}
+function manualSection(){
+ let det=el('details');el('summary','手動保存・読込（10枠）',det);
+ el('p','直近の自動保存地点を記録します。読み込んだら「続きから」を選んでください。',det);
+ const k=page==='403'?keys[4]:keys[2],book=JSON.parse(window.NSStore.getItem(keys[6]))||{},list=book[page]||{};
+ for(let i=1;i<=10;i++){let row=el('div','',det,'nsRow');el('span',String(i).padStart(2,'0'),row);
+ action('保存',()=>{if(list[i]&&!confirm('記録 '+i+' を上書きしますか？'))return;backup('上書き前');list[i]={time:Date.now(),data:get(prefix+k)};book[page]=list;put(keys[6],JSON.stringify(book));openPanel()},row).disabled=!get(prefix+k);
+ action(list[i]?stamp(list[i].time):'空き',()=>{if(!confirm('この進行を読み込みますか？'))return;backup('読込前');put(k,list[i].data);location.reload()},row).disabled=!list[i]}
+}
+let lastActivity=Date.now(),seconds=0;
+function flush(){if(!seconds||oldTab)return;let p=profile();p.seconds=(p.seconds||0)+seconds;seconds=0;put(keys[5],JSON.stringify(p))}
+if(page!=='index'){
+ for(let n of ['pointerdown','keydown'])document.addEventListener(n,()=>lastActivity=Date.now());
+ setInterval(()=>{if(!document.hidden&&!panel.open&&!oldTab&&Date.now()-lastActivity<120000&&++seconds>=30)flush()},1000);
+ window.addEventListener('pagehide',flush)
+}
+window.addEventListener('storage',e=>{if(e.key===null||e.key===changedKey||keys.includes(e.key)){oldTab=true;update();openPanel()}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&(Number(get(changedKey))!==changed))location.reload()});
+
+update()
+})();
