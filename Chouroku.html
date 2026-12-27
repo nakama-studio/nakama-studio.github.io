@@ -7,7 +7,7 @@ header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;colo
 .lakeTools{display:flex;gap:5px;flex-wrap:wrap}.lakeTools button{flex:1;white-space:nowrap;padding:7px 5px;font-size:14px!important;min-height:40px;border-color:#637f85;color:#cfebec;background:#112125}
 #ops .lakeTools{border-top:1px solid #44656c;padding-top:7px}
 </style></head>
-<body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第二章　増補版</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
+<body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第二章</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
 <footer><span id=status></span><div class=bar id=foot></div></footer></main><dialog></dialog>
 <script src="studio.js?v=3" data-game="chouroku"></script><script>
@@ -51,7 +51,7 @@ async function importFile(el){
 }
 
 function historyLog(){popup('会話履歴',s?.log.slice(-60).reverse().map(l=>'<p>'+l.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>').join('')||'まだ記録はありません。')}
-function help(){popup('遊び方','<p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。第一章で生還すると第二章が開きます。第二章の時刻錠は数字を押して合わせます。旧道に入ると同行者・道具箱・地図が使えます。旧版の途中記録は旧ルートを維持します。増補版は表題の第二章から。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
+function help(){popup('遊び方','<p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。第一章で生還すると第二章が開きます。第二章の時刻錠は数字を押して合わせます。旧道に入ると同行者・道具箱・地図が使えます。旧版の途中記録は旧ルートを維持します。旧道を探索するには、タイトル画面から第二章を始めてください。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
 function gallery(){popup('写真帖',grid(label.map((t,i)=>B(slots.pics?.includes(i)?t:'未収録','enlarge('+i+')','',!slots.pics?.includes(i)))))}
 function enlarge(i){popup(label[i],'<div class=smallPic style="'+(i===8?'aspect-ratio:4/5':'')+'">'+pic(i)+'</div>',B('一覧へ','gallery()'))}
 function outcomes(){popup('結末記録',['逆さ花嫁','水底の渡し'].map((name,i)=>'<h3>'+name+'</h3>'+(i?lakeEnds:['写り込み','白紙の花嫁','ふたりの席']).map((t,j)=>'<p>〇'+['一','二','三','四','五','六'][j]+'　'+(slots.ends?.includes(i*3+j)?t:'未到達')+'</p>').join('')).join(''))}
@@ -269,7 +269,7 @@ const lakeBtn=()=>B('第二章　水底の渡し　／　章の初めから','as
 function lakeGuide(){popup('第二章　水底の渡し','第一章で生きて帰ると解放されます。すでにクリアした場合は、遊んだときと同じブラウザで開くか、保存・読込から弔録の記録を取り込んでください。')}
 function askLake(){
  if(!canLake())return
- popup('第二章　水底の渡し','増補版を最初から始め、自動保存を更新します。前の続きは「続きから」で遊べます。手動保存・写真帖・結末記録は残ります。',B('第二章を始める','startLake()','main'))
+ popup('第二章　水底の渡し','第二章を最初から始め、自動保存を更新します。前の続きは「続きから」で遊べます。手動保存・写真帖・結末記録は残ります。',B('第二章を始める','startLake()','main'))
 }
 function startLake(){
  NS.backup?.('第二章の前');mode='game';s={chapter:2,id:'lake',page:'mail',pic:0,log:[],items:[],seen:[],digits:[0,0,0,0],order:[]};let trace=slots.trace||(slots.auto?.id?.startsWith('end')?slots.auto.flags:slots.check?.flags)||{}
