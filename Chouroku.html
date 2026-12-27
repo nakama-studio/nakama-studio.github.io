@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>弔録　｜　笑わぬ児童</title>
+<!doctype html><html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>弔録　｜　百年病棟</title>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 256x256" href="./chouroku.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="./chouroku-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./chouroku-180.png">
@@ -14,7 +14,7 @@ header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;colo
 #ops .lakeTools{border-top:1px solid #44656c;padding-top:7px}
 .scene.s0{background-image:url(school0.webp)}.scene.s1{background-image:url(school1.webp)}.scene.s2{background-image:url(school2.webp)}
 .scene:is(.s0,.s1,.s2){transform:scale(1.025)}
-#digits3{width:100%;font:22px monospace;letter-spacing:.3em;text-align:center;background:#0a1114;color:#eee;border:1px solid #81998d;padding:12px}dialog b{color:#d1bc89}dialog summary{cursor:pointer;padding:7px}
+#digits3,#digits4{width:100%;font:22px monospace;letter-spacing:.3em;text-align:center;background:#0a1114;color:#eee;border:1px solid #81998d;padding:12px}dialog b{color:#d1bc89}dialog summary{cursor:pointer;padding:7px}
 #view .detail{position:absolute;z-index:3;min-width:44px;min-height:44px;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:none;box-shadow:none;cursor:default;touch-action:manipulation;display:grid;place-items:center}
 .detail svg{width:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #0a080790)}
 .detail:is(.arc,.reel) svg{width:76%}
@@ -40,11 +40,13 @@ header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;colo
 .future .cover{display:grid;place-items:center;background:linear-gradient(90deg,#200f1a,#532238 9%,#371928 12%,#27141f);font-size:clamp(23px,4vw,45px);letter-spacing:.4em;color:#d4bb8f;transform-origin:left;animation:unseal 3s 1.1s both}
 @keyframes unseal{to{transform:rotateY(-157deg)}}
 @media(prefers-reduced-motion:reduce){.future .cover{display:none}#view .future{animation:none}}
+.scene.ward{background-image:url(ward.webp)}.scene.night{background-image:url(night.webp)}.scene.ward,.scene.night{transform:scale(1.022)}
+@media(max-width:480px){footer{flex-wrap:wrap}}
 </style></head>
-<body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第三章まで収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
+<body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第四章まで収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
 <footer><span id=status></span><div class=bar id=foot></div></footer></main><dialog></dialog>
-<script src="studio.js?v=4" data-game="chouroku"></script><script>
+<script src="studio.js?v=5" data-game="chouroku"></script><script>
 const NS=globalThis.NSStore||localStorage;
 
 'use strict'
@@ -65,25 +67,26 @@ function tone(a,b,d,g=.14,t=0,w='sine'){if(!playing)return;let o=ctx.createOscil
 function score(){if(document.hidden)return;if(s?.chapter===3){let a=[329.63,246.94,0,261.63,196,0,0,0,329.63,246.94,0,233.08,0,0,0,0][beat++%16];if(a){tone(a,a*.995,3,.055);tone(a*2,a*2,1,.025,.08);tone(a/4,a/4,4,.04)}return}if(s?.chapter===2&&s.pic>=13){let a=[146.83,0,220,0,0,155.56,0,0,130.81,0,196,0,0,138.59,0,0][beat++%16];if(a){tone(a,a*.992,4,.06);tone(a/2,a/2,5,.055,.08);tone(3*a,a*2.99,2,.016,.2)}return}let dark=s?.pic===6||s?.pic===12||s?.pic===19||s?.pic===21,melody=dark?[98,104,98,0,147,104,0,0]:[392,0,293.66,311.13,0,0,196,0,233,0,220,0,146.83,0,0,0],a=melody[beat++%melody.length];if(a){tone(a,a,4,.085);tone(a*2,a*2,2,.028,.03);tone(a/2,a/2,4,.06)}}
 function fx(k){if(k==='bell'){tone(923,915,3,.24);tone(1364,1350,2,.11)}else if(k==='fear'){for(let a of [70,83,119,236])tone(a,a/2,1.7,.085,0,'triangle')}else if(k==='shot'){tone(1200,90,.16,.14,0,'sawtooth');tone(380,70,.23,.16,.15,'triangle')}else tone(380,80,.075,.09,0,'triangle')}
 function popup(title,content,btn='',x=true){D.innerHTML='<h2>'+title+'</h2>'+content+btn+(x?B('閉じる','D.close()'):'');if(!D.open)D.showModal();D.scrollTop=0}
-function pic(i,cl=''){if(i>=13){let j=i-13;return '<div class="scene '+['shore','deep','cast','s0','s1','s2'][Math.floor(j/4)]+'" style="background-position:'+(j%2*100)+'% '+(j%4>=2?100:0)+'%"></div>'}if(i>=9)return '<div class="scene lake" style="background-position:'+(((i-9)%2)*100)+'% '+(i>=11?100:0)+'%"></div>';if(i===8)return pic(0,'veil')+'<div class=portrait></div>';return '<div class="scene '+(i<4?'a':'b')+' '+cl+'" style="background-position:'+((i%2)*100)+'% '+(i%4>=2?100:0)+'%"></div>'}
+function pic(i,cl=''){if(i>=13){let j=i-13;return '<div class="scene '+['shore','deep','cast','s0','s1','s2','ward','night'][Math.floor(j/4)]+'" style="background-position:'+(j%2*100)+'% '+(j%4>=2?100:0)+'%"></div>'}if(i>=9)return '<div class="scene lake" style="background-position:'+(((i-9)%2)*100)+'% '+(i>=11?100:0)+'%"></div>';if(i===8)return pic(0,'veil')+'<div class=portrait></div>';return '<div class="scene '+(i<4?'a':'b')+' '+cl+'" style="background-position:'+((i%2)*100)+'% '+(i%4>=2?100:0)+'%"></div>'}
 function renderStage(i,top,who,msg,ops,extra='',cl=''){V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}stageWhispers()}
 function accessible(f){
- return !!f&&(f.chapter===3?canSchool():f.chapter===2?canLake():true)
+ return !!f&&(f.chapter===4?canWard():f.chapter===3?canSchool():f.chapter===2?canLake():true)
 }
-function lockedInfo(n){
+function lockedInfo(n){if(n===4)return popup('第四章　百年病棟','第一章から順番に生還して、第三章「笑わぬ児童」を生き延びてください。死亡した結末は対象外です。')
  popup(n===3?'第三章　笑わぬ児童':'第二章　水底の渡し',
  '<p>'+(canLake()?'第二章「水底の渡し」で生還すると第三章が開きます。':'まず第一章「逆さ花嫁」で生還してください。'+(n===3?'その後、第二章「水底の渡し」で生還すると第三章が開きます。':''))+'</p><p>死亡した結末はクリアに含みません。各章で一度生還すれば十分です。解放後は以前の途中記録も読み込めます。</p>')
 }
 function home(){
  D.close();s=null;mode='title'
- const level=canSchool()?2:canLake()?1:0
- const title=['逆さ花嫁','水底の渡し','笑わぬ児童'][level]
- const message=['「この写真から、花嫁を消してください」\n\n差出人は、花嫁本人だった。','「母が見ていたものを、写していただけませんか」\n\n濡れた封筒に、古い渡しの切符が一枚。','「この子も笑わせてください」\n\n卒業写真の二十三人には、同じ一本の歯が欠けていた。'][level]
+ const level=canWard()?3:canSchool()?2:canLake()?1:0
+ const title=chapterTitles[level]
+ const message=['「この写真から、花嫁を消してください」\n\n差出人は、花嫁本人だった。','「母が見ていたものを、写していただけませんか」\n\n濡れた封筒に、古い渡しの切符が一枚。','「この子も笑わせてください」\n\n卒業写真の二十三人には、同じ一本の歯が欠けていた。','「お泊まりになるのは、あなたですから」\n\n面会札の患者欄には、三年前に死んだ父の名がある。'][level]
  let actions=accessible(slots.auto)?B('続きから',"get('auto')",'main'):''
  actions+=B('序章から始める','newGame()',!level&&!actions?'main':'')
  actions+=level?lakeBtn():B('第二章　／　解放条件','lockedInfo(2)')
- actions+=level===2?B('第三章　笑わぬ児童　／　章の初めから','ask3()','main'):B('第三章　／　解放条件','lockedInfo(3)')
- renderStage([1,19,25][level],'序章　／　第一章　／　第二章　／　第三章',['第一章','第二章','第三章'][level]+'　'+title,message,actions+grid([B('写真帖','gallery()'),B('遊び方','help()')]),'<div class=title><small>と む ら い ろ く</small><h1>弔録</h1><span>'+title+'</span></div>')
+ actions+=level>=2?B('第三章　笑わぬ児童　／　章の初めから','ask3()','main'):B('第三章　／　解放条件','lockedInfo(3)')
+ actions+=level===3?B('第四章　百年病棟　／　章の初めから','ask4()','main'):B('第四章　／　解放条件','lockedInfo(4)')
+ renderStage([1,19,25,37][level],'序章　／　第一章　／　第二章　／　第三章　／　第四章',['第一章','第二章','第三章','第四章'][level]+'　'+title,message,actions+grid([B('写真帖','gallery()'),B('遊び方','help()')]),'<div class=title><small>と む ら い ろ く</small><h1>弔録</h1><span>'+title+'</span></div>')
  $('#status').textContent='怪異・死亡描写あり　／　音声は任意'
  $('#foot').innerHTML=B('結末記録','outcomes()')
 }
@@ -97,7 +100,7 @@ function saveLockedAuto(){
 }
 function newGame(){if(slots.auto)popup('最初から','自動保存を更新します。手動保存と写真帖は残ります。未解放の章の自動保存は空き枠に移し、満杯ならファイルに書き出します。',B('始める','startOver()','main'));else begin()}
 function begin(){D.close();s={id:'intro',pos:0,items:[],seen:[],flags:{},log:[],chapter:0,room:0,pic:0};mode='game';jump('intro')}
-function files(){let h=['auto',1,2,3,4,5,6,7,8,9,10].map((k,j)=>{let f=slots[k];return '<div class=row><small>'+(j?'記録 '+j:'自動')+'　'+(f?(f.chapter===3?'第三章':f.chapter===2?'第二章':f.chapter?'第一章':'序章')+'・'+label[f.pic]:'空き')+'</small></div>'+grid([B(f&&!accessible(f)?'解放条件':'読込',"get('"+k+"')",'',!f),B('保存','manual('+j+')','',!j||!s||mode!=='game')])}).join('');popup('保存・読込',h+record11()+'<p class=soft>'+(persist?'同じブラウザの中に保存します。別端末への移動には記録の書き出しをお使いください。':'ブラウザに保存できないため、閉じる前に記録を書き出してください。')+'</p>'+grid([B('書き出し','exportFile()'),B('取り込み',"document.querySelector('#data').click()")])+'<input id=data type=file accept=".json" hidden onchange="importFile(this)">')}
+function files(){let h=['auto',1,2,3,4,5,6,7,8,9,10].map((k,j)=>{let f=slots[k];return '<div class=row><small>'+(j?'記録 '+j:'自動')+'　'+(f?(f.chapter===4?'第四章':f.chapter===3?'第三章':f.chapter===2?'第二章':f.chapter?'第一章':'序章')+'・'+label[f.pic]:'空き')+'</small></div>'+grid([B(f&&!accessible(f)?'解放条件':'読込',"get('"+k+"')",'',!f),B('保存','manual('+j+')','',!j||!s||mode!=='game')])}).join('');popup('保存・読込',((s||slots.auto)?.chapter>=2?B('引き継いだ物語','showTrail()'):'')+h+record11()+'<p class=soft>'+(persist?'同じブラウザの中に保存します。別端末への移動には記録の書き出しをお使いください。':'ブラウザに保存できないため、閉じる前に記録を書き出してください。')+'</p>'+grid([B('書き出し','exportFile()'),B('取り込み',"document.querySelector('#data').click()")])+'<input id=data type=file accept=".json" hidden onchange="importFile(this)">')}
 function saveOver(j){NS.backup?.('上書き前');put(j)}
 function startOver(){NS.backup?.('開始前');begin()}
 function manual(j){if(slots[j])popup('記録 '+j+' を上書き','この記録を現在の進行に置き換えます。',B('上書き','saveOver('+j+');files()'));else{put(j);files()}}
@@ -107,15 +110,15 @@ async function importFile(el){
  try{
  const v=await NS.readFile(el.files[0]);if(!NS.chouroku(v))throw Error();
  window.acceptData=()=>{try{NS.backup('弔録の取り込み前');NS.setItem('chouroku.v1',JSON.stringify(v));slots=v;home()}catch{popup('保存できません','空き容量とほかのタブの状態を確認してください。')}};
- popup('記録の取り込み','弔録の全保存欄と写真帖を置き換えます。結末 '+(v.ends?.length||0)+' / 15。',B('取り込む','acceptData()'))
+ popup('記録の取り込み','弔録の全保存欄と写真帖を置き換えます。結末 '+(v.ends?.length||0)+' / 20。',B('取り込む','acceptData()'))
  }catch{popup('読込エラー','自分で書き出した弔録の記録ファイル（1.5 MB以内）を選んでください。')}
 }
 
 function historyLog(){popup('会話履歴',s?.log.slice(-60).reverse().map(l=>'<p>'+l.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>').join('')||'まだ記録はありません。')}
-function help(){popup('遊び方','<p>第三章は校内図で移動し、✧で資料を集めます。解答欄の下で過去の資料も確認できます。</p><p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。第一章で生還すると第二章、第二章で生還すると第三章が開きます。死亡した結末は対象外です。第二章の時刻錠は数字を押して合わせます。旧道に入ると同行者・道具箱・地図が使えます。旧版の途中記録は旧ルートを維持します。旧道を探索するには、タイトル画面から第二章を始めてください。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
+function help(){popup('遊び方','<p>第三章で生還すると第四章が開きます。保存・読込の「引き継いだ物語」で過去の足跡を確認できます。</p><p>第三章は校内図で移動し、✧で資料を集めます。解答欄の下で過去の資料も確認できます。</p><p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。第一章で生還すると第二章、第二章で生還すると第三章が開きます。死亡した結末は対象外です。第二章の時刻錠は数字を押して合わせます。旧道に入ると同行者・道具箱・地図が使えます。旧版の途中記録は旧ルートを維持します。旧道を探索するには、タイトル画面から第二章を始めてください。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
 function gallery(){popup('写真帖',grid(label.map((t,i)=>B(slots.pics?.includes(i)?t:'未収録','enlarge('+i+')','',!slots.pics?.includes(i)))))}
 function enlarge(i){popup(label[i],'<div class=smallPic style="'+(i===8?'aspect-ratio:4/5':'')+'">'+pic(i)+'</div>',B('一覧へ','gallery()'))}
-function outcomes(){popup('結末記録',['逆さ花嫁','水底の渡し','笑わぬ児童'].map((name,i)=>'<h3>'+name+'</h3>'+(i===2?schoolEnds:i?lakeEnds:['写り込み','白紙の花嫁','ふたりの席']).map((t,j)=>i>0&&j===5&&!slots.ends?.includes(i===1?8:14)?'':'<p>〇'+['一','二','三','四','五','六'][j]+'　'+(slots.ends?.includes([0,3,9][i]+j)?t:'未到達')+'</p>').join('')).join(''))}
+function outcomes(){popup('結末記録',chapterTitles.map((name,i)=>'<h3>'+name+'</h3>'+(i===3?wardEnds:i===2?schoolEnds:i?lakeEnds:['写り込み','白紙の花嫁','ふたりの席']).map((t,j)=>i>0&&j===(i===3?4:5)&&!slots.ends?.includes([0,8,14,19][i])?'':'<p>〇'+['一','二','三','四','五','六'][j]+'　'+(slots.ends?.includes([0,3,9,15][i]+j)?t:'未到達')+'</p>').join('')).join(''))}
 const notes={
 '依頼状':'「六月十四日、紫陽館にて。この写真から、花嫁を消してください。明日の朝、迎えに伺います。　牧野 紗」\n封筒には、式場の正門の鍵が同封されていた。',
 '二眼レフ':'父の形見。磨りガラスを覗くと左右が逆になる。フィルムは残り一枚。',
@@ -208,9 +211,9 @@ s.id=id;s.pos=0;nodes[id].act?.();record();draw()
 }
 function dialogue(raw){if(s.id==='after'&&s.pos===0&&F().father)raw='白縫｜「お父上が最後に私の言葉を聞かなかった理由、今なら少しわかります。……あの、貴方様」';if(s.id==='encounter'&&s.pos===0&&F().bell)raw='牧野 紗｜「さっき、ベルを二度鳴らしてくれたの、あなた？　あれ、姉と私の合図だったんです。迎えに来たよ、って」';return raw}
 function record(){let a=dialogue(nodes[s.id].lines[s.pos]);if(a)s.log.push(a);s.log=s.log.slice(-100)}
-function next(){if(s?.chapter===3)return advance3();if(s?.chapter===2){let a=lakeText(lakeScenes[s.page].opts);if(a.length===1)sail(a[0][1]);return}if(!s||s.id==='explore'||s.id.startsWith('end'))return;let n=nodes[s.id];if(n.opts)return;fx('tap');if(s.pos+1<n.lines.length){s.pos++;record();draw()}else jump(n.next)}
+function next(){if(s?.chapter===4)return advance4();if(s?.chapter===3)return advance3();if(s?.chapter===2){let a=lakeText(lakeScenes[s.page].opts);if(a.length===1)sail(a[0][1]);return}if(!s||s.id==='explore'||s.id.startsWith('end'))return;let n=nodes[s.id];if(n.opts)return;fx('tap');if(s.pos+1<n.lines.length){s.pos++;record();draw()}else jump(n.next)}
 M.onclick=next
-function draw(){if(s.chapter===3)return schoolDraw();if(s.chapter===2)return lakeDraw();
+function draw(){if(s.chapter===4)return draw4();if(s.chapter===3)return schoolDraw();if(s.chapter===2)return lakeDraw();
 let n=nodes[s.id],p=s.id==='explore'?s.room:n.p;s.pic=p
 slots.pics??=[];if(!slots.pics.includes(p))slots.pics.push(p)
 let chapter=s.chapter?'第一章　逆さ花嫁':'序章　消してほしい人'
@@ -225,7 +228,7 @@ renderStage(p,chapter,who,body,ops,'',p===6?'omen':'')
 }
 put('auto')
 }
-function ending(i){
+function ending(i){if(i>0)rememberPath([[i,+!!s.flags.bell,+!!s.flags.father]])
 if(i>0)slots.trace={father:!!s.flags.father,bell:!!s.flags.bell,twins:i===2}
 slots.ends??=[];if(!slots.ends.includes(i))slots.ends.push(i)
 let titles=['写り込み','白紙の花嫁','ふたりの席'],retry=slots.check?B('対峙の前から再開',"get('check')",'main'):''
@@ -331,14 +334,15 @@ const lakeBtn=()=>B('第二章　水底の渡し　／　章の初めから','as
 function lakeGuide(){popup('第二章　水底の渡し','第一章で生きて帰ると解放されます。すでにクリアした場合は、遊んだときと同じブラウザで開くか、保存・読込から弔録の記録を取り込んでください。')}
 function askLake(){
  if(!canLake())return
- popup('第二章　水底の渡し','第二章を最初から始め、自動保存を更新します。前の続きは「続きから」で遊べます。手動保存・写真帖・結末記録は残ります。',B('第二章を始める','startLake()','main'))
+ popup('第二章　水底の渡し',trail(ancestors(1))+'第二章を最初から始め、自動保存を更新します。前の続きは「続きから」で遊べます。手動保存・写真帖・結末記録は残ります。',B('第二章を始める','startLake()','main'))
 }
 function startLake(){if(!canLake())return lockedInfo(2)
- NS.backup?.('第二章の前');mode='game';s={chapter:2,id:'lake',page:'mail',pic:0,log:[],items:[],seen:[],digits:[0,0,0,0],order:[]};let trace=slots.trace||(slots.auto?.id?.startsWith('end')?slots.auto.flags:slots.check?.flags)||{}
- s.seen.push('extended')
- if(trace.father)s.seen.push('oldFather')
- if(trace.bell)s.seen.push('oldBell')
- if(trace.twins??slots.ends.includes(2))s.seen.push('oldTwins')
+ NS.backup?.('第二章の前');mode='game'
+ const past=ancestors(1),[first,bell,father]=past[0]
+ s={chapter:2,id:'lake',page:'mail',pic:0,log:[],items:[],seen:['extended'],digits:[0,0,0,0],order:[],past}
+ if(father)s.seen.push('oldFather')
+ if(bell)s.seen.push('oldBell')
+ if(first===2)s.seen.push('oldTwins')
  sail('mail')
 }
 const lakeText=v=>typeof v==='function'?v():v
@@ -407,7 +411,7 @@ function lakeDraw(){
  ops=names.map((t,i)=>B((s.order.includes(i)?(s.order.indexOf(i)+1)+'　':'')+t,'arrange('+i+')','',s.order.includes(i))).join('')+grid([B('並べ直す','arrange(-1)'),link('戻る','red')])
  }else if(end>=0){
  slots.ends??=[];if(!slots.ends.includes(end+3))slots.ends.push(end+3)
- if(end){slots.lake3=end+3}top=end?'第二章　終':'死亡　／　第二章'
+ if(end){slots.lake3=end+3;rememberPath(fromLake(s,end+3))}top=end?'第二章　終':'死亡　／　第二章'
  ops=link('対峙の直前から','boat')+link('調査に戻る','pier')+grid([B('結末記録','outcomes()'),B('タイトルへ','home()')])
  if(end)ops+=B('第三章へ','ask3()','main');extra='<div class=cap>第二章　結末 '+slots.ends.filter(i=>i>=3&&i<9).length+' 件</div>'
  }else ops=lakeText(n.opts).map(([t,id])=>link(t,id)).join('')
@@ -713,11 +717,11 @@ const endings3=[
 ['「私に訊かなくていい」\n鉛筆を机に置く。千鶴はひどく途方に暮れた顔をした。私は教卓を降り、彼女の隣の床に座った。','一時間目が過ぎ、昼が過ぎた。先生が何度も戸を開けた。私たちはそのたびに、まだ考えています、と答えた。','千鶴｜「……私、お母さんのお葬式、行きたくないです」\n「うん」\n「でも、顔は見たい」\n「うん」','黄色い長靴が床を蹴った。大人の千鶴さんが、小さな自分の歩幅に合わせてゆっくり廊下を歩いていく。二人の背中を、私は撮らなかった。','後日、澪さんから葉書が届いた。〈もう手紙を寄越さないで、と伝えてくださってありがとう。追伸。干しぶどうは今も嫌いです〉','白縫｜「私もひとつ、今、決めました。貴方様をお待ちする間、眠ってもよろしいでしょうか」\n私は膝にアルバムを載せた。初めて、こちらが起きている番だった。','朝、私の膝に病院の面会札が一枚載っていた。患者氏名は父。続柄の欄に、私の字で〈親〉と書いてある。']]
 rooms3.push(['四枚の短冊に、数字の代わりに部屋の名がある。','点呼順','千鶴、春、澪、律。この順に、ひとり一桁を答える。','当番表','律＝放送室　澪＝講堂　千鶴＝写真部暗室　春＝図書室。使うのは各室で解いた番号。','切り取り線','窓から何番目に座る子か。その数だけ左から数えて、当番の部屋の答えから一桁を抜く。'])
 const limit3=()=>[4,8,11,12][s.votes.length]
-function ask3(){if(!canSchool())return lockedInfo(3);popup('第三章　笑わぬ児童','<p>第二章で最後に生還した結末を引き継ぎます。自動保存を更新するので、前の続きは先に手動保存してください。</p>',B('依頼状を開く','begin3()','main'))}
+function ask3(){if(!canSchool())return lockedInfo(3);popup('第三章　笑わぬ児童',trail(ancestors(2))+'<p>この物語を引き継ぎます。自動保存を更新するので、前の続きは先に手動保存してください。</p>',B('依頼状を開く','begin3()','main'))}
 function begin3(){if(!canSchool())return lockedInfo(3)
  NS.backup?.('第三章の前');mode='game'
- let prev=slots.lake3??slots.ends?.filter(i=>i>3&&i<9).at(-1)??0
- s={chapter:3,id:'school3',pic:0,r:0,step:0,part:0,done:0,seen:[],votes:[],extra:[],log:[],prev}
+ let past=ancestors(2),prev=past[1][0]
+ s={chapter:3,id:'school3',pic:0,r:0,step:0,part:0,done:0,seen:[],votes:[],extra:[],log:[],prev,past}
  go3(0)
 }
 function go3(step,part=0,r=s.r){
@@ -757,8 +761,9 @@ function schoolDraw(record=false){
  msg=endings3[r][p];pic3=[27,36,28,32,36,36][r];who=schoolEnds[r]
  if(p===endings3[r].length-1){
  slots.ends??=[];if(!slots.ends.includes(9+r))slots.ends.push(9+r)
- head='第三章　終　／　'+slots.ends.filter(i=>i>=9).length+' 件'
- ops=B('最後の学級会から','go3(7,0,11)','main')+B('校舎に戻る・会話を選び直す','go3(1,0,11)')+grid([B('結末記録','outcomes()'),B('表題','home()')])
+   if(r)rememberPath(fromSchool(s))
+ head='第三章　終　／　'+slots.ends.filter(i=>i>=9&&i<15).length+' 件'
+ ops=(r?B('第四章へ','ask4()','main'):'')+B('最後の学級会から','go3(7,0,11)','main')+B('校舎に戻る・会話を選び直す','go3(1,0,11)')+grid([B('結末記録','outcomes()'),B('表題','home()')])
  }}
  const [mark,detailText]=schoolDetail(r,step,p)
  overlay+=mark;msg+=detailText
@@ -925,6 +930,238 @@ function stageWhispers(){
  school&&s.step===7?'児童「……先生も、わかんないんだ」\nしばらくして、机を引く音がした。\n「じゃあ、ここ、あいてるよ。一緒に考えてもいいよ」':''
  if(voice)waitOnStage(15,()=>{tone(196,180,2,.04);M.textContent+='\n\n'+voice})
 }
+
+// A saved frame owns its ancestors. Each chapter also remembers its last completed run.
+const copyPath=x=>JSON.parse(JSON.stringify(x))
+const canWard=()=>canSchool()&&slots.ends.some(i=>i>=10&&i<=14)
+const chapterTitles=['逆さ花嫁','水底の渡し','笑わぬ児童','百年病棟']
+function lastOnly(lo,hi){let a=(slots.ends||[]).filter(i=>i>=lo&&i<=hi);return a.length===1?a[0]:0}
+function inferLake(id){
+ return [id,id===8?1:id===6?3:0,id===8?1:id===7?2:0,null,0]
+}
+function fromLake(f,id){
+ const has=k=>f.seen.includes(k)
+ let first=has('oldTwins')?2:has('extended')?1:lastOnly(1,2)
+ let gift=has('extended')?+has('oldBell'):null,asked=has('extended')?+has('oldFather'):null
+ const prior=f.past||[[first,gift,asked]]
+ let second=inferLake(id)
+ if(has('join')){
+  second=[id,has('killGin')?3:has('leaveGin')?2:has('tie')?1:second[1],has('leaveAya')?2:has('silence')?1:second[2],
+  ['oldFather','confide','silence','promise','giveName','holdHand'].filter(has).length-['deny','repeat','trade'].filter(has).length,
+  ['confide','deny','silence','repeat','promise','giveName','trade','holdHand','sisters','hidden2'].reduce((m,k,i)=>m+(has(k)?1<<i:0),0)]
+ }
+ return [...prior,second]
+}
+function schoolPast(f){
+ if(f.past)return f.past
+ return [[0,null,null],inferLake(f.prev>=4&&f.prev<=8?f.prev:0)]
+}
+function fromSchool(f){
+ return [...schoolPast(f),[9+f.r,...[0,1,2].map(i=>f.votes[i]??null),f.extra.reduce((n,i)=>n|(1<<i),0)]]
+}
+function rememberPath(path){
+ slots.paths??={};slots.paths[path.length]=copyPath(path)
+}
+function ancestors(n){
+ const f=slots.auto
+ if(f?.chapter>n&&f.past?.length>=n&&f.past[n-1][0])return copyPath(f.past.slice(0,n))
+ if(slots.paths?.[n])return copyPath(slots.paths[n])
+ if(n===1){
+  const t=slots.trace
+  return [[t?.twins===true?2:t?.twins===false?1:lastOnly(1,2),t?+!!t.bell:null,t?+!!t.father:null]]
+ }
+ if(n===2){
+  const id=slots.lake3||lastOnly(4,8)
+  if(f?.chapter===2&&f.page==='e'+id)return fromLake(f,id)
+  return [[lastOnly(1,2),null,null],inferLake(id)]
+ }
+ if(f?.chapter===3&&f.step===8&&f.r>0&&f.part===endings3[f.r].length-1)return fromSchool(f)
+ return [[0,null,null],inferLake(0),[lastOnly(10,14),null,null,null,0]]
+}
+function trustOf(path){
+ const b=path[1],c=path[2]
+ let t=b?.[3]??0
+ if(c){for(let i of [1,3])if(c[i]!=null)t+=c[i]?-1:1}
+ if(path[3])t+=path[3][2]?-1:1
+ return t
+}
+function trail(path){
+ const names=['写り込み','白紙の花嫁','ふたりの席',...lakeEnds,...schoolEnds,...wardEnds]
+ let html=path.map(([id],i)=>'<p>'+chapterTitles[i]+'　／　'+(id?names[id]:'旧記録・未詳')+'</p>').join('')
+ const b=path[1],c=path[2]
+ if(b){
+ let t=trustOf(path)
+ html+='<p>榊 源次　'+['不明','生還','岸で離脱','死亡'][b[1]]+'　／　榊 綾　'+['不明','生還','郵便局で離脱'][b[2]]+'<br>白縫　'+(b[3]==null&&c?.[1]==null?'不明':t>=2?'信頼':t<0?'警戒':'見守り')+'</p>'
+ }
+ return html||'<p>この章が物語の始まりです。</p>'
+}
+function showTrail(){
+ let f=s||slots.auto
+ let path=f?.past||(f?.chapter===3?schoolPast(f):f?.chapter===2?fromLake(f,0).slice(0,1):[])
+ popup('引き継いだ物語',trail(path)+'<p class=soft>この記録に至るまでの足跡です。旧版で記録されなかった出来事は不明のまま残ります。</p>')
+}
+
+const wardRooms=['百年病棟・正門','夜間受付','北回廊','十七号室','霊安室','病歴庫','手術室','物干し場']
+const wardEnds=['父の退院','百一人目','病院長代理','引受人なし','洗いざらしの朝']
+label.push(...wardRooms)
+const wardIntro=[
+ [0,'父の診察券','古い二眼レフからフィルムを抜いた。巻き芯の中に、細く丸めた面会札が入っていた。\n患者は三年前に死んだ父。続柄の「親」は私の字だ。'],
+ [0,'午前零時十七分','電話の向こうで、女が鉛筆を削っている。\n「お父さま、お預かりしております。今夜中に、ご家族の方のお着替えを一組」\n父の背広は処分した、と言うと女は笑った。'],
+ [0,'夜勤の女','「お父さまはそのままお帰りになれます。お泊まりになるのは、あなたですから」'],
+ [8,'白縫','「お尋ねになる前に申し上げます。わたくし、こちらの病院で一度、お父上をお見送りしております」\n病院で？　父は自宅の暗室で死んだ。第一発見者は私だ。'],
+ [37,'旧日向療養院','タクシーを降りてから雨が追いつくまで、三秒かかった。玄関の庇の下で白衣の女が、両手で湯呑みを温めていた。'],
+ [37,'小暮 ふみ','「お迎えですか。じゃ、私と反対ですね。私、ここから出たいんです」\n彼女の胸元に縫い付けられた名札には〈備品　第十七号〉とある。'],
+ [37,'小暮 ふみ','「外の人に一度だけ、私が息をしているところを撮ってもらいたくて。あの人たち、写真に写らないものは数に入れないから」']]
+const wardData=[
+ ['鉄門には面会札を差す溝が四本。押し込むたび、門の向こうで同じ音がする。','到着簿','北 ２３時５８分　南 ０時０６分\n東 ２３時５１分　西 ０時０２分。すべて同じ夜の記録。','送迎札','北＝４　東＝８　南＝２　西＝７。北の札だけがまだ温かい。','切符鋏','到着の早い者から順に、札の番号を並べる。日付の変わり目に注意。','面会門','最初のバスは東から来ました。','8472'],
+ ['呼び鈴の横に四人の当直札。鉛筆の削りかすが、細い螺旋を描いて床まで垂れている。','当直表','梅、松、桐、竹。四人が一人ずつ交代。桐の直後が梅。竹は梅より後。','置き手紙','「松さんへ。あなたは最初でも最後でもないから、鍵を預けておきます」\n裏に〈桐は最初の人〉。','鍵の束','梅＝６　松＝１　桐＝９　竹＝３。勤務開始の早い順に差し込む。','受付の鍵箱','桐、梅で始めると、松が入れる場所は一つです。','9613'],
+ ['患者の呼出灯が壁一面に並んでいる。灯りが消えるたび、どこかで枕を叩く音がする。','昼の灯','左から病室 １・３・４・７ が点灯。右端は８号室。','夜の灯','左から病室 ２・３・６・７ が点灯。名札は昼のまま、寝ている人だけが違う。','巡回規則','昼と夜で点灯状態が変わった病室だけ、廊下の奥から手前に向かって記入。入口に１号室。','防火扉','両方で点いた３と７は除きます。奥ほど部屋番号が大きいです。','6421'],
+ ['私の父が眠っていた。三年前よりずっと若い。枕元の吸い飲みには、私が子供のころ使っていた兎のシールが貼ってある。','病室時計','病室の時計は現在０時３１分。受付の正しい時計より８分遅い。','検温板','撮影は検温の１２分前。検温の２７分後に消灯。消灯してから現在まで、ちょうど９分。','フィルム缶','解錠には撮影時の受付の時刻を２４時間制で四桁。昨日の日付を刃物で削ってある。','枕元のカメラ','正しい現在時刻は０時３９分。そこから９分、２７分、１２分を戻して。','2351'],
+ ['三段の冷蔵庫。名札を入れる小窓だけが、人肌ほどに曇っている。','当直医の証言','「空なのは上段だ」。空の引き出しは一つ。三人の証言のうち本当は一つだけ。','看護師の証言','「下段には人がいます」。足元に脱いだばかりの靴が揃っている。','院長の証言','「上段は空ではない」。上＝２、中央＝５、下＝８。空の番号を先頭に、残りを上から順に。','冷蔵庫','医師と院長の言葉は正反対。看護師の言葉は必ず嘘です。','825'],
+ ['引き出しには病名の代わりに値段が書いてある。一年いくら、十年いくら。百年の札だけ、値段のところが空欄だった。','貸出原簿','梅から１２年、桐から２６年、竹から１８年、松から１５年を借りた。全員、同じ日に退院したことになっている。','返却票','桐に７年、竹に９年、松に５年、梅に４年を戻した。朱印はある。受け取った本人の署名はない。','封緘紙','未返却の年数の一の位だけを、受付の勤務順に並べる。端にふみの字で「私の一年は、いつ返してもらえますか」。','寄付者台帳','勤務順は桐、梅、松、竹。借りた年数から戻した分を引いて。','9809'],
+ ['手術台の上に引き伸ばし機が据えてある。照明の真下に影が二つ。どちらの影にも、首から上がない。','投影表','左の窓に病室で調べた撮影時刻。右の窓に病歴庫の四桁。左右とも先頭の０も一桁として数える。','焦点板','右だけを鏡に映して、桁の順を逆にする。左の数字は動かさない。','焼付台','向かい合う桁を足し、一の位だけを左から順に刻む。最後に〈零時を越えても繰り上げるな〉。','手術灯','２３５１の下に９０８９。各列の合計の末尾だけを読みます。','1330']]
+const wardStory=[
+ ['門の内側にも、同じ四枚の札が並んでいた。裏に署名欄がある。筆圧の強い父の署名が、四人分。','ふみ｜「あの方、帰りのバスを四台とも見送ったんですよ。最後の一台に乗りかけて、私の顔を見たら、また降りて」','停留所に残された小さな紙袋。中に洗いざらしの男物のシャツが二枚。襟に私の名前が刺繍してある。'],
+ ['受付の引き出しに、百枚の退院祝いが積まれていた。贈り主はそれぞれ違う。受取人は一人残らず、小暮ふみ。','夜勤の女｜「小暮さんは百人ぶんの命の恩人です。お一人につき、たった一年。ご親族にもお喜びいただいております」','ふみ｜「最初の一年は、私があげたんです。弟が学校を出られるように。……うちの弟、おいくつになりました？」','壁の集合写真に、白髪の院長がいる。白衣の胸に〈小暮〉。姉と同じ、片方だけ少し垂れた目をしていた。'],
+ ['北回廊の明かりが落ちる。一つ一つの扉の向こうから、子供が九九を唱える声がする。七の段に入って、急に年老いた。','放送｜「これより夜間の貸し出しを行います。ご本人に代わり、ご家族さまが承諾された場合も、拍手でお送りください」','九十九人が手を叩く。最後の一人は、隣で湯呑みを持ったまま、二本の親指だけを打ち合わせていた。','ふみ｜「拍手しないと弟が困るんです。あの子、昔から、人に嫌われるとすぐお腹をこわすから」'],
+ ['フィルムには、眠る父と、その脇に立つ白縫が写っていた。白縫は父の口に手を当て、何かを一つずつ摘み出している。','白縫｜「お父上に頼まれました。寝言で、貴方様のお名前をお呼びにならないように、と」','私は写真を裏返した。〈処置者　白縫〉。その下にもう一行、〈入院を申し込んだ者　白縫〉。','白縫｜「……そちらは、頼まれておりません」'],
+ ['空の引き出しの内側に、百本の爪痕がある。最初の一本は短い。残りの九十九本は、背丈を測るように少しずつ高くなっていた。','ふみ｜「この院にいた年月だけ、ここでは大きくなれるんです。外へ出ると、元の年に戻っちゃう。だから弟よりずっと小さな姉さんです」','引き出しの奥に一本のガラス瓶。ラベルには私の生年月日。その日付を、白縫は目を閉じたまま指先でなぞった。'],
+ ['台帳の表紙を剥ぐ。裏には小暮院長が、幼い字で書いた作文が貼られていた。\n〈ぼくはお医者になって、ねえさんに一年をかえします〉','頁をめくると同じ字が少しずつ大人になり、やがて活字に変わった。\n〈寄付者の同意は初回に限る。次年度以降は、院長が代行する〉','最後の筆跡は震えていた。〈姉に断られたとき、患者の家族にどう説明すればいい。私には、もう九十九軒もある〉','ふみ｜「お腹をこわしても、いいんですよね。あの子、もう大人ですものね」'],
+ ['灯りがついた。台の上に投影されたのは私の出生届だった。父の名前が、出生した子の欄にある。私の名前が届出人の欄にある。','夜勤の女｜「お父さまの退院には、ご自分より若い親御さんが必要です。こちらに署名を。小暮さんにも長くお世話になりましたから」','女がペンを差し出す。握りの所だけ、幼い子が握る太さに削り込んである。','ふみ｜「私のぶんは、私に訊いていただけますか」\n白縫の指が私の手首から離れた。']]
+const wardEndText=[
+ ['私の名前を書く。看護師が父の手を取り、ゆっくり歩かせる。出口で父が振り向いた。\n「お迎え、ご苦労さん。……ところで君は、どこの子だい」','父の背中が見えなくなったころ、私の手首に体温計が差し込まれた。目盛は生まれた年から今日まで。水銀が一息に下がった。','翌朝、父が死亡届を持って役所に来た。亡くなった方との続柄を訊かれ、父は窓口の前で、一日じゅう考えていた。'],
+ ['ふみが私の手からペンを取り上げた。「これで最後ですからね」\n病棟の明かりが一斉に灯る。拍手の音が、今度は外の町からも聞こえた。','町を出るバスの窓から、制服姿の姉弟が見えた。女の子が男の子の鞄を持ってあげている。','一年後、院長から立派な箱が届いた。紅白の砂糖菓子の間に、来年度の同意書が折り畳んであった。'],
+ ['院長の印を押して貸し出しを止めた。九十九軒の電話が鳴る。私は受話器を取り、一軒ずつ頭を下げた。','最後の家で、幼い子が言った。「お母さんのお誕生日、あしたなの。ケーキだけ一緒に食べたい」','日付の欄に、一日と書いた。\n次の電話が鳴るまでに、私は印鑑を自分の名前で作り直していた。'],
+ ['天井のコードを抜いた。機械が黙り、ふみが白衣を脱いだ。彼女の小さな足が濡れた床に二つ、確かな跡を残した。','「どちらまでお帰りですか」と尋ねて、失敗したと思った。百年前の住所を、今の町の誰も知らない。','今も月に一度、私は町の古い写真を持ってバス停へ行く。ふみは必ず端から端まで見て、私に礼を言う。\n一度だけ、私が帰ったあと、彼女が泣いているのを見た。'],
+ ['「小暮ふみさん。写真を一枚、撮ってもいいですか」\n手術台の向こうで、彼女は長いこと考えた。「今日は嫌です。髪が、ぺたんこだもの」','私はカメラをしまった。初めて断ったのだと気づいたのは、ふみが自分で自分の口を両手で塞いでからだった。','ふみ｜「あのね、弟に会いたい。でも、許したくないの。あの子が死ぬまで、私、怒っててもいいのかしら」','屋上で二人、洗濯物を干した。白いシャツの端を伸ばすたび、胸の刺繍が一針ずつほどけていく。最後に、私の名前の下から彼女の名前が現れた。','向こうの物干し竿で、白髪の老人が下手くそに頭を下げた。ふみはシャツを一枚、ちょうどその顔が隠れる高さに干した。\n「明日も来るなら、洗濯ばさみを持ってきて」','白縫｜「あの夜、ご入院をお願いしたのは、貴方様より先にお父上が生まれてしまわれては困る、と……そう思ったからです」','帰宅すると父の遺影が裏返っていた。裏蓋には、見たことのない屋敷の鍵が留めてある。\n鍵札には〈日向家　遺影は玄関にてお返しください〉。']]
+const choices4=[
+ [['湯呑みを預かり、ふみの話を待つ','ふみは空いた両手を初めてじっくり眺めた。「私、こんなに爪が伸びてたんですね」\n湯呑みの底に、縫い目が一本映った。'],['院長に電話して本人の身元を尋ねる','「備品の問い合わせは管財課へ」\n電話が切れる。ふみは「お忙しいところ、すみませんでした」と受話器に頭を下げた。']],
+ [['何を頼まれたのか、最後まで聞く','「せめて一度、親の立場で選んでほしい、と。……あの方は、誰に向かって言われたのでしょうね」\n私が黙っていると、白縫も黙って待ってくれた。'],['白縫の手からフィルムを取り返す','「ええ、当然でございます」\n痛いほど冷たいフィルムの端に、真新しい血が一滴。彼女の手は、紙で切れるのだ。']]]
+const wardSecrets=[
+ '白い糸をほどく。制服の裏側で二人ぶんの針目が出会っている。\n〈一人が縫って、一人が解けば、何度でも名前を替えられる〉\n最後の玉結びだけ、なぜか私の手を待っていた。',
+ '呼出器に耳を当てる。雑音の最後に、若いふみの声。\n「今日は嫌です」\nそこで誰かがテープを切った。つなぎ目は百か所あった。',
+ '空き瓶に息を吹き込むと、内側に父が撮った文字が現れた。\n〈本人が一度でも拒めば、代理の署名は失効する。断る練習は、失ってもいいものから〉']
+function wardEcho(i){
+ const [a,b,c]=s.past
+ if(i===1)return a[0]===2?'白いヴェールの端が受付の隙間へ吸い込まれた。二人がかりで糸を引いている。':a[0]===1?'受付に一人分の白い花が届いている。宛名は消えていた。':'誰かが縫いかけの白衣を忘れている。'
+ if(i===2)return ['廊下の呼出器に、聞き覚えのない声が残っている。','綾から留守電が入った。「下手な継ぎ方です。音と音の間に、まだ息が残ってる」','呼出器から切手が一枚出てきた。裏に、郵便局で別れた綾の筆跡で〈受取拒否〉。'][b[2]]
+ if(i===4)return ['誰のものか判別できない濡れた靴が一足。','源次が送ってくれた木箱の底に図面がある。「一番下は空だ。船底と同じで、音でわかる」','階段に乾いた木屑の足跡。あの日、岸へ戻った源次と同じ歩幅だった。','上段の小窓から、湖で死んだ源次が私を見ていた。あの靴を履いている。もう片方の手が、下段を押さえてくれていた。'][b[1]]
+ if(i===5)return ({10:'寄付者名簿に娘の欄だけがない。頁の間から黄色いゴムの匂いがする。',11:'欄外に、私の字で「よいことをした人」。手が勝手に赤鉛筆を探した。',12:'千鶴と交換した封筒がある。封を舐める音がした。',13:'千鶴から届いた早退届が、代筆の見本として綴られている。',14:'千鶴の絵葉書が挟まっている。「断るのにも練習がいります。私はまず、写真を断りました」'})[c[0]]||'台帳には誰かが押しつけた鉛筆の跡が残っている。'
+ if(i===3)return trustOf(s.past)>=2?'白縫は先に、私にフィルムを預けた。「裏の文字も、ご覧くださいませ」':'白縫が裏書きを手で隠した。私が見ていると気づいて、ゆっくり手を離す。'
+ return ''
+}
+function ask4(){
+ if(!canWard())return lockedInfo(4)
+ popup('第四章　百年病棟',trail(ancestors(3))+'<p>この物語を引き継ぎ、自動保存を更新します。別の経緯で進むには、対応する第三章の結末を読み込んでください。</p>',B('面会札を受け取る','begin4()','main'))
+}
+function begin4(){
+ if(!canWard())return lockedInfo(4)
+ NS.backup?.('第四章の前')
+ s={chapter:4,id:'ward',past:ancestors(3),pic:0,log:[],phase:0,r:0,p:0,done:0,seen:[],found:[],answers:[]}
+ mode='game';go4(0)
+}
+function go4(phase,p=0,r=s.r){
+ D.close();Object.assign(s,{phase,p,r});fx(phase===6?'fear':phase===3?'shot':'tap');draw4(true)
+}
+function note4(i){
+ let j=s.r*3+i
+ if(!s.seen.includes(j))s.seen.push(j)
+ go4(2,i)
+}
+function wardKey(i){return [1,2,4].indexOf(i)}
+function touch4(i){
+ if(wardKey(s.r)!==i)return
+ if(!s.found.includes(i))s.found.push(i)
+ go4(6,i)
+}
+function choice4(n,i){s.answers[n]=i;go4(5,i)}
+function ready4(){return s.found.length===3&&s.answers[0]===0&&(s.answers[1]===0||trustOf(s.past)>=2||s.past[2][0]===14)}
+function draw4(record=false){
+ const {phase:k,r,p,done:d}=s,t=wardData[r],next=B('次へ　〉','advance4()','pale')
+ let img=37+r,who=wardRooms[r],msg='',ops=next,extra='',top='第四章　／　百年病棟'
+ if(k===0){[img,who,msg]=wardIntro[p];if(!p&&s.past[2][0]===14)msg='朝、膝に残された面会札を何度も読み返した。裏の糊が乾くまで、指から病院の匂いが消えなかった。'}
+ if(k===1){
+  msg=t[0]+'\n'+wardEcho(r)
+  extra=[0,1,2].map((_,i)=>'<button class="pin '+(s.seen.includes(3*r+i)?'done':'')+'" style="left:'+[22,72,48][i]+'%;top:'+[32,38,77][i]+'%" onclick="note4('+i+')"><span>'+t[1+2*i]+'</span></button>').join('')
+  let x=wardKey(r)
+  if(x>=0&&!s.found.includes(x)&&[d>=4||s.past[0][0]===2,d>=5||s.past[1][2]===1,d>=6||s.past[1][1]===1][x]){
+   extra+=detail(['stitch','sound','vial'][x],'touch4('+x+')')
+   msg+='\n'+['白衣の裾が、机の下でほどけていく。','消灯した呼出器のひとつが、息を吸った。','結露の輪がひとつ、台の上に戻っている。'][x]
+  }
+  ops=(r===d?B(t[7]+'　／　解く','dial4()','main'):B(d===7?'手術台へ':'先へ　'+wardRooms[d],d===7?'go4(7,0,6)':'go4(1,0,'+d+')','main'))+grid([B('院内図','map4()'),B('白縫に相談','hint4()')])
+ }
+ if(k===2){who=t[1+p*2];msg=t[2+p*2];ops=B('戻る','go4(1)')}
+ if(k===3){
+  msg=wardStory[r][p]
+  if(r===3&&p===3&&s.past[0][2]===1)msg+='\n「お父上がわたくしの言う通りになさらなかった、最後の一度。……覚えていてくださったのですね」'
+  if(r===4&&p===2&&(s.past[1][4]&512))msg+='\n瓶に耳を寄せる。湖の写真館で聴いたあの子守歌が、一小節だけ先へ進んだ。'
+  if(r===5&&p===3&&(s.past[2][4]&4))msg+='\n私は千鶴さんが長靴を描いた日のことを話した。ふみは、自分の足元をじっと見つめた。'
+ }
+ if(k===4||k===5){
+  const n=r===1?0:1;who=n?'白縫':'小暮 ふみ'
+  msg=k===5?choices4[n][p][1]:n?'「今夜は、まだ私の話を聞いていただけますか」':'「……この湯呑み、いつまで持っていればいいんでしょう」'
+  if(k===4)ops=choices4[n].map(([x],i)=>B(x,'choice4('+n+','+i+')')).join('')
+ }
+ if(k===6){who=['名札の裏','継ぎ目','空き瓶'][p];msg=wardSecrets[p]}
+ if(k===7){
+  who='退院手続き';msg='署名欄の空白に、私の名前の最初の一画が滲む。ふみが手を伸ばした。\n「今度は私に訊いてください」'
+  ops=['父の親として署名する','ふみにペンを渡す','院長の印で停止する','投影機の電源を抜く','ふみに撮影の許可を求める'].slice(0,ready4()?5:4).map((x,i)=>B(x,'go4(8,0,'+i+')')).join('')+B('病棟を調べ直す','go4(1,0,6)')
+ }
+ if(k===8){
+  img=[40,38,42,37,44][r];who=wardEnds[r];msg=wardEndText[r][p]
+  if(p===wardEndText[r].length-1){
+   if(!slots.ends.includes(15+r))slots.ends.push(15+r)
+   if(r)rememberPath([...s.past,[15+r,...s.answers,s.found.reduce((n,i)=>n|(1<<i),0)]])
+   top=r?'第四章　終':'第四章　／　死亡'
+   ops=B('署名の前から','go4(7,0,6)')+B('病棟に戻る','go4(1,0,6)')+grid([B('結末記録','outcomes()'),B('表題','home()')])
+  }
+ }
+ if(msg.includes('｜'))[who,msg]=msg.split('｜')
+ s.pic=img;slots.pics??=[];if(!slots.pics.includes(img))slots.pics.push(img)
+ if(record){s.log.push(who+'｜'+msg);s.log=s.log.slice(-100)}
+ renderStage(img,top,who,msg,ops,extra)
+ $('#foot').innerHTML=B('手帳 '+s.seen.length,'book4()')+B('足跡','showTrail()')+B('表題','home()')
+ $('#status').textContent='謎 '+d+' / 7　'+(persist?'自動保存':'保存不可');put('auto')
+}
+function advance4(){
+ const {phase:k,r,p,done:d}=s
+ if(k===0)return p+1<wardIntro.length?go4(0,p+1):go4(1)
+ if(k===2||k===6)return go4(1)
+ if(k===3){
+  if(p+1<wardStory[r].length)return go4(3,p+1)
+  if(r===1||r===3)return go4(4)
+  return d===7?go4(7):go4(1,0,d)
+ }
+ if(k===5)return go4(1,0,Math.min(d,6))
+ if(k===8&&p+1<wardEndText[r].length)go4(8,p+1)
+}
+function map4(){
+ popup('旧日向療養院',grid(wardRooms.slice(0,Math.min(7,s.done+1)).map((x,i)=>B((s.done>i?'◆ ':'◇ ')+x,'go4(1,0,'+i+')')))+'<p>話を聞き直す</p>'+s.answers.map((_,i)=>B(i?'白縫':'小暮 ふみ','go4(4,0,'+(i?3:1)+')')).join(''))
+}
+function wardEvidence(i){
+ const t=wardData[i]
+ return [0,1,2].map(j=>s.seen.includes(3*i+j)?'<p><b>'+t[1+2*j]+'</b>\n'+t[2+2*j]+'</p>':'<p>未調査　'+t[1+2*j]+'</p>').join('')
+}
+function book4(){
+ popup('病棟の手帳',s.found.map(i=>'<p>'+wardSecrets[i]+'</p>').join('')+wardRooms.slice(0,Math.min(7,s.done+1)).map((x,i)=>'<details><summary>'+x+(i<s.done?'　'+wardData[i][9]:'')+'</summary>'+wardEvidence(i)+'</details>').join(''))
+}
+function hint4(){
+ if(repeated())return
+ const d=s.done
+ popup('白縫',d<7?wardData[d][8]:'「断っても、次の日が来る。そう思えたのはいつのことかしら」')
+}
+function dial4(err=''){
+ const d=s.done,q=wardData[d]
+ popup(q[7],'<form onsubmit="solve4();return false"><input id="digits4" aria-label="解答" inputmode="numeric" autocomplete="off" maxlength="'+q[9].length+'" placeholder="'+q[9].length+' 桁"><button class=main>確かめる</button></form>'+err+wardEvidence(d)+(d===5?[1]:d===6?[3,5]:[]).map(i=>'<details><summary>'+wardRooms[i]+'　'+wardData[i][9]+'</summary>'+wardEvidence(i)+'</details>').join(''),B('白縫に相談','hint4()'))
+}
+function solve4(){
+ const d=s.done
+ if($('#digits4').value.normalize('NFKC').trim()!==wardData[d][9]){fx('fear');return dial4('……廊下の奥で、鉛筆が折れた。')}
+ s.done++;go4(3,0,d)
+}
+detailArt.stitch=['白衣の縫い目',22,70,14,detailArt.strand[4]]
+detailArt.sound=['消えた灯',82,68,12,detailArt.reel[4]]
+detailArt.vial=['曇った硝子',20,63,12,'<path d="M40 10H60V32L72 46V88H28V46L40 32Z" fill="#aad4cb66" stroke="#d6e7d5" stroke-width="3"/><path d="M40 65H62" stroke="#ebe3bd" stroke-width="9"/>']
 
 home()
 </script></body></html>
