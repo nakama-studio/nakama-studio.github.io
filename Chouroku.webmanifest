@@ -1,0 +1,16 @@
+{
+  "id": "./Chouroku.html",
+  "name": "弔録",
+  "short_name": "弔録",
+  "lang": "ja",
+  "start_url": "./Chouroku.html",
+  "scope": "./Chouroku.html",
+  "display": "standalone",
+  "theme_color": "#201522",
+  "background_color": "#0b090e",
+  "icons": [
+    {"src": "./chouroku-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./chouroku-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "./chouroku-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
