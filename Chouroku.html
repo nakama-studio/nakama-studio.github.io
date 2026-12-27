@@ -61,6 +61,24 @@ main{max-width:100%;min-width:0}
 @media(max-width:440px){header{display:grid;grid-template-columns:auto 1fr auto;gap:6px}header strong{display:block;text-align:center}header .bar{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:5px}header .nsLaunch{grid-row:1;grid-column:3}header .toList{justify-self:start}footer{flex-wrap:wrap;gap:6px}footer .bar{flex-wrap:wrap}#view .pin{padding:0 2px}}
 #ops button{line-break:strict;text-wrap:balance}
 @media(max-width:380px),(min-width:801px) and (max-width:1120px){#ops button{font-size:14px;padding-left:5px;padding-right:5px}}
+
+#msg[data-face]:not([data-face=""])::before{content:"";float:right;display:block;width:80px;height:100px;margin:4px 0 8px 14px;background-position:center;background-size:cover;background-repeat:no-repeat;border:1px solid #987f68;box-shadow:0 0 0 3px #19141b,0 0 0 4px #51434b}
+@media(min-width:1120px){#msg[data-face]:not([data-face=''])::before{width:112px;height:140px}}#view[data-face="朔1"] .portrait:not(.glance),#msg[data-face="朔1"]::before{background-image:url(朔1.webp)}
+#view[data-face="朔2"] .portrait:not(.glance),#msg[data-face="朔2"]::before{background-image:url(朔2.webp)}
+#view[data-face="朔3"] .portrait:not(.glance),#msg[data-face="朔3"]::before{background-image:url(朔3.webp)}
+#view[data-face="朔4"] .portrait:not(.glance),#msg[data-face="朔4"]::before{background-image:url(朔4.webp)}
+#view[data-face="朔5"] .portrait:not(.glance),#msg[data-face="朔5"]::before{background-image:url(朔5.webp)}
+#view[data-face="朔6"] .portrait:not(.glance),#msg[data-face="朔6"]::before{background-image:url(朔6.webp)}
+#view[data-face="朔7"] .portrait:not(.glance),#msg[data-face="朔7"]::before{background-image:url(朔7.webp)}
+#view[data-face="朔8"] .portrait:not(.glance),#msg[data-face="朔8"]::before{background-image:url(朔8.webp)}
+#view[data-face="白縫1"] .portrait:not(.glance),#msg[data-face="白縫1"]::before{background-image:url(白縫1.webp)}
+#view[data-face="白縫2"] .portrait:not(.glance),#msg[data-face="白縫2"]::before{background-image:url(白縫2.webp)}
+#view[data-face="白縫3"] .portrait:not(.glance),#msg[data-face="白縫3"]::before{background-image:url(白縫3.webp)}
+#view[data-face="白縫4"] .portrait:not(.glance),#msg[data-face="白縫4"]::before{background-image:url(白縫4.webp)}
+#view[data-face="白縫5"] .portrait:not(.glance),#msg[data-face="白縫5"]::before{background-image:url(白縫5.webp)}
+#view[data-face="白縫6"] .portrait:not(.glance),#msg[data-face="白縫6"]::before{background-image:url(白縫6.webp)}
+#view[data-face="白縫7"] .portrait:not(.glance),#msg[data-face="白縫7"]::before{background-image:url(白縫7.webp)}
+#view[data-face="白縫8"] .portrait:not(.glance),#msg[data-face="白縫8"]::before{background-image:url(白縫8.webp)}
 </style></head>
 <body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　真・序章収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
@@ -94,7 +112,38 @@ function score(){if(document.hidden)return;if(s?.chapter===8&&s.pos<originParts8
 function fx(k){if(k==='bell'){tone(923,915,3,.24);tone(1364,1350,2,.11)}else if(k==='fear'){for(let a of [70,83,119,236])tone(a,a/2,1.7,.085,0,'triangle')}else if(k==='shot'){tone(1200,90,.16,.14,0,'sawtooth');tone(380,70,.23,.16,.15,'triangle')}else tone(380,80,.075,.09,0,'triangle')}
 function popup(title,content,btn='',x=true){D.innerHTML='<h2>'+title+'</h2>'+content+btn+(x?B('閉じる','D.close()'):'');if(!D.open)D.showModal();D.scrollTop=0}
 function pic(i,cl=''){if(i>=13){let j=i-13;return '<div class="scene '+['shore','deep','cast','s0','s1','s2','ward','night','annex','glass','chief','hinata','engawa','mirror','spool','loom','vow','dawn','binding'][Math.floor(j/4)]+'" style="background-position:'+(j%2*100)+'% '+(j%4>=2?100:0)+'%"></div>'}if(i>=9)return '<div class="scene lake" style="background-position:'+(((i-9)%2)*100)+'% '+(i>=11?100:0)+'%"></div>';if(i===8)return pic(0,'veil')+'<div class=portrait></div>';return '<div class="scene '+(i<4?'a':'b')+' '+cl+'" style="background-position:'+((i%2)*100)+'% '+(i%4>=2?100:0)+'%"></div>'}
-function renderStage(i,top,who,msg,ops,extra='',cl=''){V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}stageWhispers()}
+function stageFace(i,who,msg){
+ let main='',small=''
+ if(s){
+  const line=msg.split('\n')[0]
+  if(who==='白縫'&&line.startsWith('「')){
+   const id=[
+    [8,/もう、どなたからもお借り/],
+    [7,/九時半にして|そこは、見なかった|髪を整える|そちらは、頼まれて|次にフィルム/],
+    [6,/振り向かないで|振り返ってはなりません|ここからは、誰に|では、ご注文の通り|戸を閉めてください/],
+    [5,/あら。人に貸した|裏をご覧なさいまし。……あら/],
+    [4,/最後の一度|お父上が亡くなった|差し出せる年|病室で手を|いいえ、ほどかないで|あの晩、最初に|いつも、あなたが|仕事はもう|まだ、鏡を見る/],
+    [3,/痛いですよ|そのお顔。わたくしが|お返事がよろしい|今夜のお仕事を|お上手な方/],
+    [2,/素敵なお写真|お好きな食べ物|昨日を縫い留める|それから、もう一枚|お茶が入りました|ちょうど今の|^「はい」.*ちょっと笑った/]
+   ].find(a=>a[1].test(line))?.[0]||1
+   if(i===8)main='白縫'+id
+   else small='白縫'+id
+  }
+  // Only known beats. Other voices and the child's memories retain the original art.
+  const beat=[
+   [5,'最後のページに俺がいた。'],[4,'エンジンを切る。助手席のアルバムから'],
+   [1,'「この傷、どこまで'],[5,'糸を一本だけ引いた。'],[8,'「……朔」'],
+   [2,'「見てたのか」'],[6,'「依頼票を書いたのは、君か'],[5,'倒れているのは父の身体'],
+   [3,'「見つけたら、どうする気だった'],[7,'三十分。父が'],[8,'父が写したはずのないもの'],
+   [8,'「俺を作った日'],[6,'「生きたい」'],[7,'「じゃあ、そっちの話を'],[2,'「……今日も忙しく']
+  ].find(a=>line.startsWith(a[1]))
+  if(beat&&(who==='俺'||s.id==='album'||s.id==='depart'))small='朔'+beat[0]
+ }
+ V.setAttribute('data-face',main)
+ M.setAttribute('data-face',small)
+}
+
+function renderStage(i,top,who,msg,ops,extra='',cl=''){V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;stageFace(i,who,msg);O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}stageWhispers()}
 function accessible(f){
  return !!f&&(f.chapter===8?canOrigin():f.chapter===7?canLast():f.chapter===6?canThread():f.chapter===5?canHouse():f.chapter===4?canWard():f.chapter===3?canSchool():f.chapter===2?canLake():true)
 }
