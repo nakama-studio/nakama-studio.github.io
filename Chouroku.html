@@ -15,6 +15,12 @@ header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;colo
 .scene.s0{background-image:url(school0.webp)}.scene.s1{background-image:url(school1.webp)}.scene.s2{background-image:url(school2.webp)}
 .scene:is(.s0,.s1,.s2){transform:scale(1.025)}
 #digits3{width:100%;font:22px monospace;letter-spacing:.3em;text-align:center;background:#0a1114;color:#eee;border:1px solid #81998d;padding:12px}dialog b{color:#d1bc89}dialog summary{cursor:pointer;padding:7px}
+#view .detail{position:absolute;z-index:3;min-width:44px;min-height:44px;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:none;box-shadow:none;cursor:default;touch-action:manipulation;display:grid;place-items:center}
+.detail svg{width:100%;pointer-events:none;filter:drop-shadow(0 1px 2px #0a080790)}
+.detail:is(.arc,.reel) svg{width:76%}
+.detail:is(.palm,.glass,.chalk,.veil){opacity:.8}
+.detail.parasol{transform:translate(-50%,-50%) rotate(-9deg)!important}
+.detail:focus-visible{outline:1px dashed #e2cca7;outline-offset:1px}
 </style></head>
 <body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第三章まで収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
@@ -90,7 +96,7 @@ function historyLog(){popup('会話履歴',s?.log.slice(-60).reverse().map(l=>'<
 function help(){popup('遊び方','<p>第三章は校内図で移動し、✧で資料を集めます。解答欄の下で過去の資料も確認できます。</p><p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。第一章で生還すると第二章、第二章で生還すると第三章が開きます。死亡した結末は対象外です。第二章の時刻錠は数字を押して合わせます。旧道に入ると同行者・道具箱・地図が使えます。旧版の途中記録は旧ルートを維持します。旧道を探索するには、タイトル画面から第二章を始めてください。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
 function gallery(){popup('写真帖',grid(label.map((t,i)=>B(slots.pics?.includes(i)?t:'未収録','enlarge('+i+')','',!slots.pics?.includes(i)))))}
 function enlarge(i){popup(label[i],'<div class=smallPic style="'+(i===8?'aspect-ratio:4/5':'')+'">'+pic(i)+'</div>',B('一覧へ','gallery()'))}
-function outcomes(){popup('結末記録',['逆さ花嫁','水底の渡し','笑わぬ児童'].map((name,i)=>'<h3>'+name+'</h3>'+(i===2?schoolEnds:i?lakeEnds:['写り込み','白紙の花嫁','ふたりの席']).map((t,j)=>'<p>〇'+['一','二','三','四','五','六'][j]+'　'+(slots.ends?.includes([0,3,9][i]+j)?t:'未到達')+'</p>').join('')).join(''))}
+function outcomes(){popup('結末記録',['逆さ花嫁','水底の渡し','笑わぬ児童'].map((name,i)=>'<h3>'+name+'</h3>'+(i===2?schoolEnds:i?lakeEnds:['写り込み','白紙の花嫁','ふたりの席']).map((t,j)=>i>0&&j===5&&!slots.ends?.includes(i===1?8:14)?'':'<p>〇'+['一','二','三','四','五','六'][j]+'　'+(slots.ends?.includes([0,3,9][i]+j)?t:'未到達')+'</p>').join('')).join(''))}
 const notes={
 '依頼状':'「六月十四日、紫陽館にて。この写真から、花嫁を消してください。明日の朝、迎えに伺います。　牧野 紗」\n封筒には、式場の正門の鍵が同封されていた。',
 '二眼レフ':'父の形見。磨りガラスを覗くと左右が逆になる。フィルムは残り一枚。',
@@ -246,7 +252,7 @@ const clues={
 '父の覚書':'「水位は上がり続けた。古い順に干し直す。鳥居の下の横木は、上の横木より先に水没する」',
 '連続写真':'水位が上がる間、船上の赤いコートの女性はずっと岸を向いている。全ての写真の右下に、同じ赤い弧。',
 '印画紙の余白':'父が白く塗りつぶした右端。桟橋の赤い浮輪の内側から、小さな指がレンズを支えている。撮影者は岸にいた。',
-'集合写真':'船客は十人。十一人目の顔は、八重が胸に抱いた額の中。写っているのは七歳の修。裏に「入学祝い」。',
+'集合写真':'船客は十人。十一人目の顔は、八重が胸に抱いた額の中。写っているのは七歳の修。裏に「入学祝い」。\n台紙の裏に、乗船簿の罫線が青く移っていた。',
 '未投函の葉書':'「修へ。明日、お前の写真を向こうのおばあちゃんに見せてくるね。カメラの紐は首にかけること。母より」',
 '裏声の録音':'遅回しにした波音の奥に、八重の声。「あの子の名前を呼ばないで。呼ばれたら、返事をする子だから」'
 }
@@ -275,10 +281,10 @@ L('unlock',11,'暗室','錠が外れた。暗室の戸を開けた途端、腰�
 L('red',11,'湖底の暗室','吊るされた印画紙が揺れる。赤い電球の下でだけ、写真の中の水面が少しずつ上がっていく。')
 L('memo',11,'引き伸ばし機','父の整備日誌だ。\n「決壊の夜、水位は上がり続けた。鳥居の二本の横木を目印に、写真を古い順に干し直せ」',atRed,'父の覚書')
 L('sort',11,'三枚の印画紙','古い順に選んで、撮影された順番を復元する。\n同じ鳥居が写っている。山も舟も動いているのに、カメラの位置だけが変わらない。')
-L('series',11,'繋がった三枚','写真を揃えると、女の口元が動いた。\n「そ・こ・に・い・て」\n三枚とも、右下に同じ赤い弧が写り込んでいる。',route('noise'),'連続写真')
+L('series',11,'繋がった三枚','写真を揃えると、女の口元が動いた。\n「そ・こ・に・い・て」\n三枚とも、右下に同じ赤い弧が写り込んでいる。\n写真を机に置くと、詰所の方から録音機の回る音がした。',route('noise'),'連続写真')
 L('noise',11,'水音','暗室の外で、舟が桟橋にぶつかった。\n白縫「お迎えです。……お乗りになる前に、この写真、端までご覧になりました？」',atRed)
 L('margin',11,'焼き直した余白','赤い弧の塗装に見覚えがある。桟橋の浮輪だ。父が塗り潰した端を焼き直す。輪の内側に、小さな指が二本。\nあの子は、ここでカメラを構えていた。',atRed,'印画紙の余白')
-L('faces',11,'集合写真','船上には十人。顔を数えると十一。\n八重が抱いているのは、子供の写真を収めた額だ。裏書きは「修　入学祝い」。',route('mistake'),'集合写真')
+L('faces',11,'集合写真','船上には十人。顔を数えると十一。\n八重が抱いているのは、子供の写真を収めた額だ。裏書きは「修　入学祝い」。\n台紙の裏に、乗船簿の罫線が青く移っていた。',route('mistake'),'集合写真')
 L('mistake',8,'白縫','「お気づきですか。お父上が一つ多く数えた日から、あの舟は人数が揃うのを、ずうっと待っているのです」',atRed)
 L('post',10,'帳簿の底板','隙間に葉書が落ちている。「修へ。明日、お前の写真を向こうのおばあちゃんに見せてくるね。カメラの紐は首にかけること。母より」',atDesk,'未投函の葉書')
 L('boat',12,'沖から来た男','舟の底には、人の形に水の溜まった窪みが十一。ひとつだけが乾いている。\n船頭が濡れた人差し指をこちらに向けた。',route('count'))
@@ -286,7 +292,7 @@ L('count',12,'船頭','「船頭を除いて、あの晩の客は、何人だっ
 L('proof',12,'船頭','「では、この顔は何だ」\n十一番目の顔が膨らんでいく。紙の奥から、男の声がした。\n「もしもし。僕、伊東修ですが」',[['写真の中の額を示す','voice'],['赤い浮輪を渡す','lost'],['修さんに返事を促す','lost']])
 L('voice',12,'伊東 修','「母はあの晩、舟と一緒に沈みました。僕は岸で、ずっと写真を撮っていた。……なのに、毎年、この晩になると名前を呼ばれるんです」',route('bell'))
 L('bell',12,'借りた鐘','船頭の手から鐘が落ちる。水の下で、十一行目の墨が蠢く。\n「名を呼べ。さもなくば、合図を」',[['鐘を一度鳴らす','lost'],['鐘を二度鳴らす','choice'],['修の名を呼ぶ','lost']])
-L('choice',12,'白縫','「帳簿の誤りを消せば、舟は去ります。でも、ご依頼は何でしたかしら」',()=>[['十一行目の名前を消す','erase2'],['調査に戻る','pier'],[complete()?'母の視線の先を焼き付ける':'まだ足りないものを聞く',complete()?'reverse':'advice']])
+L('choice',12,'白縫','「帳簿の誤りを消せば、舟は去ります。でも、ご依頼は何でしたかしら」',()=>[['十一行目の名前を消す','erase2'],['調査に戻る','pier'],...(complete()?[['母の視線の先を焼き付ける','reverse']]:[])])
 L('advice',8,'白縫','「撮っていた方の居場所。お母様が写真を持っていた訳。それから、あの波音の中に隠れた声。どれも、お忘れなく」',atPier)
 L('reverse',11,'二重露光','二枚を重ねる。片方は修が撮った母の写真。もう片方は、母の胸にあった七歳の修の写真。\n白縫「どこに、あの子を置きますか」',[['母の隣、舟の中へ','lost'],['浮輪の内側、岸へ','shore'],['写真の外へ切り落とす','erase2']])
 L('shore',9,'シャッターの向こう','岸に立つ子の首に、カメラの紐を描き足した。\n\n八重がこちらを向く。初めて、彼女の目が私を通り越して、私の後ろを見た。',route('smile'))
@@ -337,7 +343,7 @@ function lakeHint(){
  return popup('白縫への相談',(seenLake('join')?'地図から移動できます。'+(j>0?names[j]+'　':'')+leads[j]:'桟橋から、写真に浮かんだ旧道へ進みましょう。')+'<p>集めた素材は道具箱で二つ選びます。</p>')
  }
  
- let t=!s.seen.includes('pier')?'まず、依頼状を最後まで。':!s.seen.includes('unlock')&&!got('運航札')?'桟橋の軒下に最終便の定刻が。':!s.seen.includes('unlock')&&!got('遅延票')?'詰所の時計を調べましょう。':!s.seen.includes('unlock')?'夜九時五十分を二十四時間制に直して、遅れた分だけ進めましょう。':!got('連続写真')&&!got('父の覚書')?'暗室の引き伸ばし機に日誌があります。':!got('連続写真')?'水は増えていきます。横木が二本見える時から、一本も見えなくなる時まで。':!got('集合写真')?'暗室の液槽に浮いているものを。':!got('乗船簿')?'詰所の帳簿が気になります。':!got('録音テープ')?'マイクに耳を寄せてみてください。':!got('裏の刻み')?'桟橋の板の裏には、舟を返す合図が。':!got('赤い浮輪')?'赤い弧。桟橋に似た形のものはありませんか？':!got('印画紙の余白')?'暗室の引き伸ばし機で写真の端を焼き直しましょう。':!got('未投函の葉書')?'乗船簿の下に、何か隠れていませんか。':!got('裏声の録音')?'もう一度、詰所で録音を。速さを変えてみては？':'船頭が数えているのは顔です。あの方の間違いを教えて差し上げて。'
+ let t=!s.seen.includes('pier')?'まず、依頼状を最後まで。':!s.seen.includes('unlock')&&!got('運航札')?'桟橋の軒下に最終便の定刻が。':!s.seen.includes('unlock')&&!got('遅延票')?'詰所の時計を調べましょう。':!s.seen.includes('unlock')?'夜九時五十分を二十四時間制に直して、遅れた分だけ進めましょう。':!got('連続写真')&&!got('父の覚書')?'暗室の引き伸ばし機に日誌があります。':!got('連続写真')?'水は増えていきます。横木が二本見える時から、一本も見えなくなる時まで。':!got('集合写真')?'暗室の液槽に浮いているものを。':!got('乗船簿')?'詰所の帳簿が気になります。':!got('録音テープ')?'マイクに耳を寄せてみてください。':!got('裏の刻み')?'桟橋の板の裏には、舟を返す合図が。':!complete()?'「修さんが見ていたものと、お母様が見ていたもの。……同じ一枚でも、立つ場所で違って見えるものです」':'船頭が数えているのは顔です。あの方の間違いを教えて差し上げて。'
  popup('白縫への相談',t)
 }
 function lakeDial(i){s.digits[i]=(s.digits[i]+1)%10;fx('tap');lakeDraw()}
@@ -371,15 +377,12 @@ function lakeDraw(){
  if(got('連続写真'))ops+=['集合写真','乗船簿','録音テープ'].every(got)?(!seenLake('extended')||seenLake('released')?link('舟に近づく','boat','main'):seenLake('join')?B('旧道の調査を再開','guidePath()','main'):link('写真に浮かんだ旧道へ','turn','main')):B('舟を調べる','lakeHint()')
  }else if(k==='office'){
  extra=pin('時計','clock',79,19)+pin('乗船簿','book',60,78)+pin('マイク','mic',24,56)
- if(got('集合写真')&&got('乗船簿'))extra+=pin('底板','post',56,49)
  ops=grid([link('桟橋へ','pier'),link('暗室へ',s.seen.includes('unlock')?'red':'lock')])
- if(got('連続写真')&&got('録音テープ'))ops+=link('録音を半速で聞く','slow')
  }else if(k==='lock'){
  ops='<div class="digit tideDigits">'+s.digits.map((d,i)=>B(d,'lakeDial('+i+')')).join('')+'</div>'+grid([link('戻る','office'),B('錠を引く','lakeOpen()','main')])
  }else if(k==='red'){
  extra=pin('日誌','memo',18,41)+pin('吊り写真','sort',68,38)+pin('液槽','faces',60,80)
  ops=link('詰所に戻る','office')
- if(got('連続写真')&&got('赤い浮輪'))ops+=link('余白を焼き直す','margin')
  }else if(k==='sort'){
  let names=['下の横木だけ水没','上の横木まで水没','横木が二本とも見える']
  ops=names.map((t,i)=>B((s.order.includes(i)?(s.order.indexOf(i)+1)+'　':'')+t,'arrange('+i+')','',s.order.includes(i))).join('')+grid([B('並べ直す','arrange(-1)'),link('戻る','red')])
@@ -387,12 +390,13 @@ function lakeDraw(){
  slots.ends??=[];if(!slots.ends.includes(end+3))slots.ends.push(end+3)
  if(end){slots.lake3=end+3}top=end?'第二章　終':'死亡　／　第二章'
  ops=link('対峙の直前から','boat')+link('調査に戻る','pier')+grid([B('結末記録','outcomes()'),B('タイトルへ','home()')])
- if(end)ops+=B('第三章へ','ask3()','main');extra='<div class=cap>第二章　結末 '+slots.ends.filter(i=>i>=3&&i<9).length+' ／ 6</div>'
+ if(end)ops+=B('第三章へ','ask3()','main');extra='<div class=cap>第二章　結末 '+slots.ends.filter(i=>i>=3&&i<9).length+' 件</div>'
  }else ops=lakeText(n.opts).map(([t,id])=>link(t,id)).join('')
  if(seenLake('join')&&maps.includes(k))ops+='<div class="lakeTools">'+B('地図','guidePath()')+B('道具箱','toolsBox()')+B('同行者','party()')+'</div>'
  if(['ropeAsk','recordAsk','askDate','mirror'].includes(k))extra+='<div class=cap>分岐　／　手動保存可</div>'
  if(n.take)extra+='<div class=cap>手帳　／　'+n.take+'</div>'
- renderStage(s.pic,top,n.who,lakeText(n.msg),ops,extra)
+ const [piece,aside]=lakeDetail(k)
+ renderStage(s.pic,top,n.who,lakeText(n.msg)+aside,ops,extra+piece)
  put('auto');$('#status').textContent=persist?'自動保存':'端末保存不可'
 }
 
@@ -442,7 +446,7 @@ A('safeBank',15,'あちら岸',()=>hasGin()?'源次が引き上げた縄には�
 A('shrine',15,names[2],'風のない石段で、紙の羽根が一斉に山を向く。紐の切れた鈴の下に「音を覚えた者より入れ」とある。')
 H('wheel',15,'赤い風車','紙の羽根に鉛筆で一文字ずつ「き」「し」「へ」。赤い紙をめくると、もう一枚は白い。そこに、擦れて真ん中で折れた線が二本並んでいた。','shrine','風車の紙','二本の線の間に、小さく「少し待つ」とある。')
 H('stone',15,'奉納石','「無事に帰れますように」。その下の小さな文字に見覚えがある。\n『娘がひとり、紙の中に残ってしまいました。どなたか、この子を外から呼んでやってください』\n父が彫った文字だ。','shrine','奉納文','写真館の主人から、紙の中の娘に。日付だけが削られている。')
-A('knock',15,'社の扉',()=>seenLake('oldBell')?'紫陽館で二度ベルを鳴らした、あの間隔を指が覚えている。今度は板の向こうから、先に二つ、音が帰ってきた。':'扉の奥で、小さな手が帰りの合図を待っている。扉の表に丸いくぼみが二つ。',()=>[...(seenLake('oldBell')?[['姉妹の合図を返す','sisters']]:[]),['一度だけ叩く','wrongBell'],['間をおいて二度叩く','school'],['続けて三度叩く','wrongBell'],['調べ直す','shrine']])
+A('knock',15,'社の扉',()=>seenLake('oldBell')?'紫陽館で二度ベルを鳴らした、あの間隔を指が覚えている。今度は板の向こうから、先に二つ、音が帰ってきた。':'扉の奥で、小さな手が帰りの合図を待っている。扉の表に丸いくぼみが二つ。',()=>[['一度だけ叩く','wrongBell'],['間をおいて二度叩く','school'],['続けて三度叩く','wrongBell'],['調べ直す','shrine']])
 A('wrongBell',15,'爪の音','何十本もの指が戸板をひっかいた。手を離すと、掌に小さな木片が刺さっていた。\n「帰す合図を教えてあげて」\n綾が白い紙を透かして見せた。','shrine')
 A('sisters',15,'二人の客','社の前に、見覚えのある白いヴェールが二枚。声のない笑い声だけを残して石段を降りていく。\n片方に、水門の見取り図が刺繍されていた。\n「今度はこちらが、お迎えに」','school','刺繍の地図')
 clues['刺繍の地図']='紫陽館の姉妹が残した抜け道。水門の機械を動かさずに鳥居へ出られる。'
@@ -480,7 +484,7 @@ A('crossed',20,'日向写真館',()=>got('写真館の鍵')?'郵便局の鍵が�
 A('studio',20,names[7],'鏡の中だけ、まだ昼間だった。左に立つと左の肩に、右に立つと右の肩に、背の低い誰かの手がかかる。')
 H('portrait',20,'丸額','父の家族写真を見つけた。母が座り、私が膝の上にいる。父は写っていない。撮影者だから、当然だ。\n……子供の私が、どれほど父の顔を見ながら笑っていたかを、初めて知った。','studio','家族写真','撮る人の顔は、被写体の瞳にも小さく残っている。')
 H('camera',20,'暗箱','レンズを外して中を覗く。黒い紙に、針で小さく「ひなた」と書いてある。文字の穴から入った月明かりが、私の指先に短い名前を映した。','studio','乾板','鏡に向けて露光すると、撮影者の側にいるものまで写る。')
-A('mirror',20,'鏡の前','背後の椅子に、誰かが座っている。ピントを合わせると、白縫が私の袖を掴んだ。\n「一緒に写ると、残ってしまいます。ほんの、少しだけですが」',()=>[...(closeTo()>=2?[['白縫の手を握ったまま撮る','holdHand']]:[]),['一人でシャッターを切る','alone'],['まだ撮らない','studio']])
+A('mirror',20,'鏡の前','背後の椅子に、誰かが座っている。ピントを合わせると、白縫が私の袖を掴んだ。\n「一緒に写ると、残ってしまいます。ほんの、少しだけですが」\n丸額の中で、子供の目が光った。',()=>[['一人でシャッターを切る','alone'],['まだ撮らない','studio']])
 A('holdHand',8,'硝子の裏側','初めて触れた彼女の手は、温かかった。驚いたのは向こうも同じだったらしい。\n「貴方様、紙のように冷たいお方だとばかり」\nシャッターの下りる一瞬、私たちは同じ椅子に座っていた。','hidden')
 A('hidden',20,'父の声　／　未納品','「白縫。お前がこいつの名前を忘れたときは、一度だけ、俺の写真を破っていい」\n父の声の向こうから、産声が聞こえた。白縫はその子を抱いて、私が眠れない夜にだけ聞く歌を歌っていた。','hidden2')
 A('hidden2',8,'白縫','「いつも、あなたが眠るところまでしか、わたくしの時間は続きませんでした。朝になって、目を開けるところが見たかった」\n彼女が私を初めて、貴方様と呼ばなかった。','exposed','朝の乾板')
@@ -567,7 +571,7 @@ const leads=['停留所で鉤と麻紐を探し、道具箱で組み合わせて
 function guidePath(){
  if(!seenLake('join'))return sail('turn')
  let i=stepTo(),unlocked=i<0?8:i
- popup('黒瀬村　／　調査地図','<p>'+(i<0?'道が開いた。桟橋の舟へ。':'次の目的地　'+names[i])+'</p>'+grid(maps.map((id,j)=>B((s.page===id?'● ':'')+journey[j],"sail('"+id+"')",'',j>unlocked+3||j===2&&!seenLake('unlock'))))+'<p>白縫　'+bond()+'　／　異変 '+s.seen.filter(x=>x.startsWith('ghost')).length+' / 16</p>')
+ popup('黒瀬村　／　調査地図','<p>'+(i<0?'道が開いた。桟橋の舟へ。':'次の目的地　'+names[i])+'</p>'+grid(maps.map((id,j)=>B((s.page===id?'● ':'')+journey[j],"sail('"+id+"')",'',j>unlocked+3||j===2&&!seenLake('unlock'))))+'<p>白縫　'+bond()+'</p>')
 }
 function bond(){return closeTo()>=2?'信頼':closeTo()>=0?'見守り':'警戒'}
 const travelTalk=[
@@ -587,9 +591,9 @@ function confer(i){
  popup(['榊 綾','榊 源次','白縫　／　'+bond()][i],'<div class=smallPic>'+pic([22,23,8][i])+'</div><p>'+t+'</p>',B('同行者へ','party()'))
 }
 function party(){
- popup('旅の記録',B('白縫　／　'+bond(),'confer(2)')+B('綾　／　'+(hasAya()?'話を聞く':'離脱'),'confer(0)','',!hasAya())+B('源次　／　'+(hasGin()?'話を聞く':seenLake('killGin')?'死亡':'離脱'),'confer(1)','',!hasGin())+'<p>紫陽館の記憶　'+[['oldFather','父の話'],['oldBell','姉妹の合図'],['oldTwins','ふたりの席']].filter(x=>seenLake(x[0])).map(x=>x[1]).join('・')+'</p>'+B('異変の記録','ghostLog()'))
+ popup('旅の記録',B('白縫　／　'+bond(),'confer(2)')+B('綾　／　'+(hasAya()?'話を聞く':'離脱'),'confer(0)','',!hasAya())+B('源次　／　'+(hasGin()?'話を聞く':seenLake('killGin')?'死亡':'離脱'),'confer(1)','',!hasGin())+'<p>紫陽館の記憶　'+[['oldFather','父の話'],['oldBell','姉妹の合図'],['oldTwins','ふたりの席']].filter(x=>seenLake(x[0])).map(x=>x[1]).join('・')+'</p>'+(s.seen.some(k=>k.startsWith('ghost'))?B('異変の記録','ghostLog()'):''))
 }
-function ghostLog(){popup('異変の記録',ghosts.map(([name,t],i)=>seenLake('ghost'+i)?'<details><summary>'+name+'</summary><p>'+t+'</p></details>':'<p>未遭遇</p>').join(''))}
+function ghostLog(){popup('異変の記録',ghosts.map(([name,t],i)=>seenLake('ghost'+i)?'<details><summary>'+name+'</summary><p>'+t+'</p></details>':'').join(''))}
 function water(i){
  let a=s.order
  if(i!==[2,1,0][a.length]){s.order=[];lakeDraw();fx('fear');popup('安全装置','圧が急上昇した。全ての堰が閉じた。下流から順番を見直そう。');return}
@@ -604,7 +608,7 @@ function villageOps(i,link){
  ()=>need('扉を調べる','knock'),
  ()=>need('点呼に応じる','question'),
  ()=>need('修の封筒を投函する','recordAsk',got('修の封筒')&&got('切れたテープ')),
- ()=>link('操作卓を使う','sluice')+(got('刺繍の地図')?link('姉妹の抜け道へ','passage'):''),
+ ()=>link('操作卓を使う','sluice'),
  ()=>need('白縫に耳を傾ける','askDate'),
  ()=>need('鏡の前でレリーズを使う','mirror',got('銀のレリーズ')&&got('乾板')),
  ()=>need('鐘を鳴らす','ringOut')
@@ -637,7 +641,7 @@ const rooms3=[
 ['黒板に「よいことをした人」。その下にチョークで描いた四角が二十四個。','座席表','窓から廊下へ一列に、澪・律・千鶴・春の四人が座る。記載順は席順と無関係。澪は端にいない。','交換日記','「わたしのすぐ窓側に澪ちゃん。春くんは律くんより廊下側。わたしは廊下の端じゃない」千鶴の署名。','名札','律＝６　澪＝１　春＝４　千鶴＝８。窓から読む。\n澪の札だけ、安全ピンが表に突き出している。'],
 ['電話の受話器が机の横でぶら下がり、振り子のように時を刻む。','掛時計','現在の表示は午後四時十二分。時計は本当の時刻より七分進んでいる。秒針は逆に動く。','電話交換票','掛時計を見た今から十八分前に保健室から着信。撮影終了からこの着信まで、ちょうど九分。','当直印','撮影終了の実時刻を二十四時間制、時・分各二桁で記入。日付の欄には父の筆跡で「不要」。'],
 ['スピーカーの網に細い髪の毛が編み込まれている。息を吹きかけると一斉に縮んだ。','切れた音源','Ａ「せー」→「の」　Ｂ「はい」→「せー」\nＣ「の」→「笑って」　Ｄ「笑って」→咳。\n矢印の前後が各断片の最初と最後の音。','録音箱','Ａ＝３　Ｂ＝５　Ｃ＝７　Ｄ＝２。隣り合う断片の端の音を重ねて一続きに。','逆転スイッチ','再生は最後の断片から先頭へ。番号も再生順で入力。\nレバーに髪が絡んで戻らない。'],
-['ベッドの上にへこみが二つ。片方に腰を下ろすと、もう片方が少し遠ざかった。','検温表','律　１５時２４分　３６度２分\n春　１５時３１分　３７度１分\n澪　１５時３５分　３６度８分\n千鶴　１５時４０分　３６度５分。','養護日誌','四人とも検温直後からきっかり十分、ここで安静。終了時刻ちょうどに退室。担任は写真に全員いたと言った。','薬包紙','撮影終了の瞬間に保健室にいた子だけ、入室順に体温を書く。小数点は省く。\n紙の中から乳歯がひとつ転がった。'],
+['ベッドの上にへこみが二つ。片方に腰を下ろすと、もう片方が少し遠ざかった。','検温表','律　１５時２４分　３６度２分\n春　１５時３１分　３７度１分\n澪　１５時３５分　３６度８分\n千鶴　１５時４０分　３６度５分。','養護日誌','四人とも検温直後からきっかり十分、ここで安静。終了時刻ちょうどに退室。担任は写真に全員いたと言った。','薬包紙','撮影終了の瞬間に保健室にいた子だけ、入室順に体温を書く。小数点は省く。\n紙の中から乳歯がひとつ転がった。包み直してポケットに入れる。裏に小さく「昇降口の姿見に返す」。'],
 ['客席は空だ。舞台を踏む音だけが、必ず一歩多く返ってくる。','立ち位置','客席から見て左から、赤・青・黄・白。胸の札はそれぞれ２・６・９・３。','演出帳','一度目の笛で両端の子が入れ替わる。二度目で赤と青が入れ替わる。三度目で中央の二人が入れ替わる。','緞帳の裏','笛は三度鳴った。舞台奥に立つ先生から見て左から、胸の番号を読む。\n縫い目の向こうから小さく「もういっぺん」。'],
 ['赤い灯の下、吊られた印画紙が舌のように反る。','乾板甲','上段　● ○ ●\n中段　○ ● ○\n下段　● ○ ○\n●は黒。角に父の屋号の焼印。','乾板乙','上段　● ○ ○\n中段　● ● ○\n下段　○ ○ ●\nこちらだけ上下が逆さだ。','焼付指示','乙を平面上で半回転して甲に重ねる。片方だけが黒い所を残せ。昇降口の靴箱の番号を使い、上段から各段左→右に読む。'],
 ['本の背に耳を当てる。見開き一頁ごとに誰かが寝返りを打っている。','貸出票','春「まひる」　澪「こもりうた」　律「からす」　千鶴「つきよ」。返却日は全員、卒業式の翌日。','栞の穴','澪は三文字目、律は二文字目、千鶴は一文字目、春は二文字目。表紙のひらがなを拾う。','分類表','ら＝３　ひ＝９　つ＝６　り＝４　も＝１　き＝２。六年一組の窓側から席順に並べる。'],
@@ -660,12 +664,12 @@ const after3=[
 ['鎖がほどける。門柱の陰に整列していた子供たちが、足元の白線に沿って一人ずつ校舎へ歩き出した。','列の最後にランドセルが一つ、背負う子を捜して跳ねている。千鶴さんが両腕を広げると、それは彼女をすり抜けて私の背中に収まった。','肩紐の内側に刺繍がある。〈遠野ちづる〉。私が名前を読み終える前に、背中から「はい」と返事がした。'],
 ['靴の中に畳んだ半紙がある。〈わらう練習　おうちの人に丸をもらいましょう〉。千鶴さんの欄にだけ、赤い丸が二重についている。','千鶴｜「母の丸と、先生の丸。二つもらわないと、うちは晩ご飯にならなかったんです」','背中で小さな腹の虫が鳴った。千鶴さんは一瞬だけ、ずいぶん嬉しそうな顔をした。「ほら。まだ、いる」'],
 ['机の横には細い紐。四人の机を貫いて窓際まで伸びている。軽く引くと、四つの椅子が同時に黒板を向いた。','律の作文｜「ぼくはきのう、みおさんをわらわせました。ぼくがやらなければ、つぎはぼくなので、じょうずにやりました」','裏には澪の字で〈くすぐったくなかったよ。明日も律くんがいい〉。\n千鶴さんは、その一行を長い時間かけて読んだ。'],
-['受話器から運動場の音がする。シャッター。九分間の、ひどく長い沈黙。そのあと、受話器を持ち替える音。','養護教諭｜「先生、まだ二人ここにいます。……ええ。写真が済んだのはわかりました。じゃあ、あの二人は誰ですか」','電話の向こうで、私の父が答えた。\n「焼くまでは、誰でもありません」\n白縫の手が伸び、電話線を根元から抜いた。'],
+['受話器から運動場の音がする。シャッター。九分間の、ひどく長い沈黙。そのあと、受話器を持ち替える音。','養護教諭｜「先生、まだ二人ここにいます。……ええ。写真が済んだのはわかりました。じゃあ、あの二人は誰ですか」','電話の向こうで、私の父が答えた。\n「焼くまでは、誰でもありません」\n白縫の手が伸び、電話線を根元から抜いた。\n校門の方で、ぱん、と傘の開く音がした。'],
 ['逆向きの咳は、笑い声に聞こえた。耳を近づけてもう一度聴く。二人の子が、マイクの高さを奪い合っている。','春｜「澪は今日しゃべれません。だから僕が読みます。六年一組、今日でやめたいこと。第一位、いいこと調べ」','もう一人の息がマイクのすぐそばで弾んだ。ひそひそ声。\n「二位も言って。二位、給食の干しぶどう」\nそれから二人は、本当に笑った。'],
 ['箱から小さな鏡が出てきた。春と澪がベッドの上で、丸い鏡を互いに向けている写真が貼ってある。','千鶴｜「二人分、空けて撮ったんです。あとで貼れるように。先生が隙間に座って、両腕を広げて」','鏡を曇らせると、指で書いた字が浮いた。〈はるくんは、わたしが休んでいいって言ったら、やっと熱を出せた〉'],
 ['緞帳が上がる。壇上には子供用の椅子が二十四脚。背板の裏に一枚ずつ、級友の悪いところを書いた紙が貼られていた。','一番多く名前を書かれた子は、一週間、朝礼で皆を笑わせる。誰も笑わなかった日は、名前を書いた子が代わる。','千鶴｜「だから、どんなにつまらなくても笑ってあげたんです。みんなで助け合ってるって、賞状もいただきました」\n拍手がした。私の両手が勝手に動いている。'],
 ['印画紙が黒ずむ。二人分の隙間。担任が差し出した両手の上に、それぞれ一枚の小さな顔写真。春は眠っている。澪は口を結んでいる。','白縫｜「この傷を、ご覧になって」\n澪の口元には三角の傷。依頼の写真で二十三人が浮かべていた笑みと、ぴたり重なった。','傷は唇ではなく、乳歯の抜けた跡だ。\n皆に配られた笑顔の持ち主が、たった一人、笑っていない。'],
-['本の間に、図書委員の澪が作った薄い本がある。題は『先生がお休みの日』。頁をめくるたび、授業を抜け出す子が一人ずつ増えていく。','最後に残った千鶴は、黒板の前で一人、朝の挨拶を繰り返していた。次の頁に、校庭から伸びてくる二本の腕。','千鶴｜「この本、ここで終わるんです。手を取るところだけ、自分で描いて、って。……色鉛筆、持って来ればよかった」'],
+['本の間に、図書委員の澪が作った薄い本がある。題は『先生がお休みの日』。頁をめくるたび、授業を抜け出す子が一人ずつ増えていく。','最後に残った千鶴は、黒板の前で一人、朝の挨拶を繰り返していた。次の頁に、校庭から伸びてくる二本の腕。','千鶴｜「この本、ここで終わるんです。手を取るところだけ、自分で描いて、って。……黄色の鉛筆、まだ教室にあるかな」'],
 ['扉の向こうで、遠野先生が誰かを叱っている。\n「自分の子供が可愛くないの。たかが写真の一枚でしょう」','父｜「だから、あなたのお子さんの分も、元の顔は残します」\n鍵穴を覗く。若い父が、私の知らない赤ん坊の靴を片手で握りしめていた。','白縫｜「……あの方、あれを買い直されたのね」\n尋ねるより早く、彼女が私の袖を引いた。階下から、靴を片方だけ履いた何かが上がってくる。'],
 ['千鶴｜「私が切ったのは一枚だけ。澪ちゃんが干しぶどうを鼻に詰めて笑ってる、あの写真。母に、これなら合格だって言われて」','千鶴｜「二十三枚に増やしたのは、写真屋さん。糊を塗ったのは、みんな。澪ちゃんの分になったら、もう誰も、手を出さなかった」','箱の底に、澪から千鶴に宛てた葉書があった。消印は先月。\n〈先生が亡くなっても、私を呼ばないでください。私はもう、そこの児童ではありません〉','千鶴さんが私の背中の鞄をそっと撫でた。\n「笑ってない子って、澪ちゃんのことだと、思いました？」'],
 ['一人ずつ名前を呼ぶ。天井から白い短冊が降りてくる。二十三枚の笑顔が床に積もった。最後に残ったのは、喪服を着た、小さな千鶴だった。','児童｜「先生。お母さんが死んだので、今日は早退してもいいですか」','教室の全員が私を見た。いつの間にか教卓の内側に立っている。手には、赤い鉛筆。\n後ろの黒板には、私の字で〈よいことをした人〉。']]
@@ -716,7 +720,6 @@ function schoolDraw(record=false){
  if(r===d)ops=B(tests3[d][0]+'　／　解く','lock3()','main')
  else if(r>d)msg+='\n先に「'+schoolRooms[d]+'」の謎を解こう。'
  else msg+='\n解いた番号　'+tests3[r][4]
- if(r<3&&d>=[4,8,11][r])ops+=B((e.includes(r)?'再読　':'異変　')+extras3[r][0],'go3(6,0)')
  if(d===12)ops+=B('教卓へ','go3(7,0,11)','main')
  else if(d===limit3())ops+=B('千鶴と話す','go3(4,0,'+(d-1)+')','main')
  else if(r!==d)ops+=B('次の謎へ　'+schoolRooms[d],'go3(1,0,'+d+')')
@@ -730,14 +733,16 @@ function schoolDraw(record=false){
  else if(step===6){who=extras3[r][0];msg=extras3[r][p+1]}
  else if(step===7){
  who='最後の学級会';msg='「先生。今日は早退してもいいですか」\n彼女の目は、私の手の中の赤鉛筆を追っている。'
- ops=['依頼どおり笑顔に直す','名簿から消す','担任を告発する','二人の秘密にする','早退届に丸をつける','鉛筆を置き、隣に座る'].map((x,i)=>B(i===5&&!free3()?'？？？　／　相談で条件を確認':x,'go3(8,0,'+i+')','',i===5&&!free3())).join('')+grid([B('調査に戻る','go3(1,0,11)'),B('相談','hint3(0)')])
+ ops=['依頼どおり笑顔に直す','名簿から消す','担任を告発する','二人の秘密にする','早退届に丸をつける','鉛筆を置き、隣に座る'].slice(0,free3()?6:5).map((x,i)=>B(x,'go3(8,0,'+i+')')).join('')+grid([B('調査に戻る','go3(1,0,11)'),B('相談','hint3(0)')])
  }else if(step===8){
  msg=endings3[r][p];pic3=[27,36,28,32,36,36][r];who=schoolEnds[r]
  if(p===endings3[r].length-1){
  slots.ends??=[];if(!slots.ends.includes(9+r))slots.ends.push(9+r)
- head='第三章　終　／　'+slots.ends.filter(i=>i>=9).length+' ・ 6'
+ head='第三章　終　／　'+slots.ends.filter(i=>i>=9).length+' 件'
  ops=B('最後の学級会から','go3(7,0,11)','main')+B('校舎に戻る・会話を選び直す','go3(1,0,11)')+grid([B('結末記録','outcomes()'),B('表題','home()')])
  }}
+ const [mark,detailText]=schoolDetail(r,step,p)
+ overlay+=mark;msg+=detailText
  if(msg.includes('｜'))[who,msg]=msg.split('｜')
  s.pic=pic3;slots.pics??=[];if(!slots.pics.includes(pic3))slots.pics.push(pic3)
  if(record){s.log.push(who+'｜'+msg);s.log=s.log.slice(-100)}
@@ -759,18 +764,17 @@ function advance3(){
  if(k===8&&p+1<endings3[r].length)go3(8,p+1)
 }
 function map3(){
- popup('旧小糸小学校','<p>✧ を調べて資料を集めます。◆ は解決済み、◇ は次の謎。異変は最後まで読むと記録されます。</p>'+grid(schoolRooms.slice(0,limit3()).map((x,i)=>B((s.done>i?'◆ ':s.done===i?'◇ ':'')+x+'　'+s.seen.filter(n=>Math.floor(n/3)===i).length+'/3','go3(1,0,'+i+')')))+
- '<h3>放課後の異変</h3>'+extras3.map(([x],i)=>s.done>=[4,8,11][i]?B((s.extra.includes(i)?'済　':'')+schoolRooms[i]+'・'+x,'go3(6,0,'+i+')'):'').join('')+
+ popup('旧小糸小学校','<p>✧ を調べて資料を集めます。◆ は解決済み、◇ は次の謎。</p>'+grid(schoolRooms.slice(0,limit3()).map((x,i)=>B((s.done>i?'◆ ':s.done===i?'◇ ':'')+x+'　'+s.seen.filter(n=>Math.floor(n/3)===i).length+'/3','go3(1,0,'+i+')')))+
  '<h3>会話を選び直す</h3>'+s.votes.map((x,i)=>B(choices3[i][x][0],'go3(4,0,'+[3,7,10][i]+')')).join(''))
 }
 function evidence3(i){return rooms3[i].slice(1).map((x,j)=>j%2?'':s.seen.includes(i*3+j/2)?'<p><b>'+x+'</b>\n'+rooms3[i][j+2]+'</p>':'<p>未調査　'+x+'</p>').join('')}
 function notes3(){
- popup('調査手帳　／　'+s.seen.length+' 件',schoolRooms.slice(0,limit3()).map((x,i)=>'<details '+(s.r===i&&s.step!==8?'open':'')+'><summary>'+x+(i<s.done?'　'+tests3[i][4]:'')+'</summary>'+evidence3(i)+'</details>').join(''))
+ popup('調査手帳　／　'+s.seen.length+' 件',s.extra.map(i=>B('再読　'+extras3[i][0],'go3(6,0,'+i+')')).join('')+schoolRooms.slice(0,limit3()).map((x,i)=>'<details '+(s.r===i&&s.step!==8?'open':'')+'><summary>'+x+(i<s.done?'　'+tests3[i][4]:'')+'</summary>'+evidence3(i)+'</details>').join(''))
 }
 function hint3(level){
  let d=s.done
- let msg=d===12?['三つの異変と三つの会話を校内図で見直せます。','異変を最後まで三つ読み、声を託す・一人で話してもらう・日付を伏せる、を選びます。'][level]:d===limit3()?'千鶴と話し、次の区画を開きましょう。':[tests3[d][2],tests3[d][3],'答え　'+tests3[d][4]][level]
- popup('白縫　／　'+(schoolRooms[d]||'学級会'),'<p>'+msg+'</p>',(level<(d===12?1:2)&&d!==limit3()?B(level===1?'答えを表示':'さらに聞く','hint3('+(level+1)+')'):'')+(s.step===1&&s.r===d?B('謎に戻る','lock3()'):''))
+ let msg=d===12?'「あの子は、ずいぶん長いこと、誰かの顔色を見てきたのでしょうね。……今は、あなたの顔を見ております」':d===limit3()?'千鶴と話し、次の区画を開きましょう。':[tests3[d][2],tests3[d][3],'答え　'+tests3[d][4]][level]
+ popup('白縫　／　'+(schoolRooms[d]||'学級会'),'<p>'+msg+'</p>',(d<12&&level<2&&d!==limit3()?B(level===1?'答えを表示':'さらに聞く','hint3('+(level+1)+')'):'')+(s.step===1&&s.r===d?B('謎に戻る','lock3()'):''))
 }
 
 function lock3(err=''){
@@ -782,6 +786,45 @@ function solve3(){
  let d=s.done,val=$('#digits3').value.normalize('NFKC').trim()
  if(val!==tests3[d][4]){fx('fear');return lock3('……違う。廊下の足音が、一つ近づいた。')}
  s.done++;go3(3,0,d)
+}
+
+// Scene details share the photograph's coordinates. Only completed discoveries enter the journal.
+const detailArt={
+ parasol:['傘の骨',75,67,19,`<path d="M50 3v79q-1 15 9 12t4-10" stroke="#b29a7d" stroke-width="3" fill="none"/><path d="M2 51Q7 15 50 10Q90 12 98 51Q88 45 75 52Q63 45 50 52Q37 45 25 52Q11 46 2 51" fill="#882536" stroke="#431c26" stroke-width="2"/><path d="M5 46Q23 16 50 11Q25 26 25 50M50 11V50M50 11Q75 25 75 50L93 44" stroke="#d99575" stroke-width="1.7" fill="none"/>`],
+ glass:['戸口の硝子',60,34,13,`<path d="M18 61L9 44Q10 37 15 42L28 53L19 21Q21 14 26 19L36 45L32 10Q36 4 40 10L45 42L48 13Q52 7 55 14L54 46L64 27Q70 24 69 33L62 60L56 72L55 88L29 84L28 73Z" fill="#d0d9c7" opacity=".61"/><path d="M31 62L51 53 58 66 39 71Z" fill="#f4ead2"/>`],
+ chalk:['黒板の擦れ',81,36,15,`<path d="M11 10L35 14 31 63Q49 69 46 79L8 78ZM58 18L79 16 81 56Q97 62 94 72L59 74ZM10 71L43 73M61 67L90 66" stroke="#f4ca59" fill="none" stroke-width="4" opacity=".78"/>`],
+ card:['帳簿の端',73,89,14,`<path d="M10 26L91 23 80 64 8 55Z" fill="#bcab81"/><path d="M19 32L36 33 34 47 16 46Z" fill="#914739"/><path d="M44 35H78M43 41H70" stroke="#604739" stroke-width="2"/>`],
+ reel:['録音機のつまみ',30,75,11,`<circle cx="50" cy="50" r="29" fill="#231e1a" stroke="#bb9570" stroke-width="4"/><path d="M49 26L40 42" stroke="#f1d693" stroke-width="5"/><circle cx="76" cy="18" r="6" fill="#f35d42"/>`],
+ arc:['印画紙の縁',54,42,10,`<path d="M26 22Q78 34 69 80" fill="none" stroke="#d54e38" stroke-width="10"/>`],
+ strand:['窓の白い筋',29,53,17,`<path d="M6 12Q97 35 47 65T92 93M8 21Q89 38 38 69T94 99" stroke="#ede3b9" fill="none" stroke-width="2.6" stroke-dasharray="9 4"/>`],
+ veil:['白い布',39,63,15,`<path d="M19 6Q24 21 4 75L32 69 37 87 50 80 68 92 91 81Q65 33 73 11L59 9 49 61 41 12Z" fill="#eee5d7" opacity=".68"/><path d="M6 69L30 63 39 80M55 75L69 85 88 77" stroke="#e8ddc6" fill="none" stroke-width="3"/>`],
+ palm:['鏡の曇り',14,65,15,null]
+}
+detailArt.palm[4]=detailArt.glass[4].split('/><path')[0]+'/>'
+function detail(id,action){
+ const [name,x,y,w,shape]=detailArt[id]
+ return '<button type="button" aria-label="'+name+'" class="detail '+id+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%" onclick="'+action+'"><svg aria-hidden="true" viewBox="0 0 100 100">'+shape+'</svg></button>'
+}
+function lakeDetail(k){
+ const show=(id,target,words)=>[detail(id,"sail('"+target+"')"),'\n'+words]
+ if(k==='ink'&&got('乗船簿')&&got('集合写真')&&!got('未投函の葉書'))return show('card','post','帳簿を閉じても、机の下で紙の揃う音がした。')
+ if(k==='static'&&got('録音テープ')&&got('連続写真')&&!got('裏声の録音'))return show('reel','slow','声が途切れた。巻き戻しの隣で、速さを変えるつまみが半目盛り震えている。')
+ if(k==='red'&&got('連続写真')&&got('赤い浮輪')&&!got('印画紙の余白'))return show('arc','margin','風は止んだ。左の一枚だけ、まだ端が濡れている。')
+ if(k==='knock'&&seenLake('oldBell')&&got('風車の紙')&&!got('刺繍の地図'))return show('veil','sisters','風車の紙を広げると、階段の下で、絹の擦れる音が二度。')
+ if(k==='dam'&&got('刺繍の地図')&&!seenLake('lower'))return show('strand','passage','窓のひびが、手元の刺繍と重なった。')
+ if((k==='mirror'||k==='studio'&&seenLake('alone'))&&closeTo()>=2&&!got('朝の乾板')&&got('家族写真'))return show('palm','holdHand','私は両手でカメラを持っている。鏡の中の左手は、誰のものだろう。')
+ return ['','']
+}
+function schoolDetail(r,step,p){
+ if(s.extra.includes(r))return ['','']
+ const show=(id,words)=>[detail(id,'go3(6,0)'),'\n'+words]
+ if(r===0&&step===1&&s.done>=4)return show('parasol','雨粒が布を叩く。さっきまでは、石畳に落ちる音だけだった。')
+ if(r===1&&s.done>=8&&s.seen.includes(17)){
+  if(step===1)return ['','\n歯がポケットの小銭に当たった。戸口の奥からも同じ音が返る。']
+  if(step===2&&p===2)return show('glass','……硝子に映った私は、何かを握っている。')
+ }
+ if(r===2&&step===1&&s.done>=11)return show('chalk','黒板を拭いた跡に、黄色い粉が残っている。')
+ return ['','']
 }
 
 home()
