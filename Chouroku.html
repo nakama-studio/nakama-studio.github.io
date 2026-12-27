@@ -21,6 +21,25 @@ header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;colo
 .detail:is(.palm,.glass,.chalk,.veil){opacity:.8}
 .detail.parasol{transform:translate(-50%,-50%) rotate(-9deg)!important}
 .detail:focus-visible{outline:1px dashed #e2cca7;outline-offset:1px}
+.portrait.glance{background-image:url(glance.webp)}
+#view :is(.looseThread,.remnant,.future){position:absolute;z-index:3;cursor:default;padding:0;border:0;box-shadow:none;background:transparent;min-height:44px;min-width:44px}
+#view .looseThread{right:4%;top:23%;width:13%;height:32%;transform:none}
+.looseThread:before,.looseThread:after{content:"";position:absolute;border:solid #eee6d5aa;border-width:0 1px 1px 0;border-radius:0 0 80% 0;right:0;top:10%;width:72%;height:45%;transform:rotate(22deg)}
+.looseThread:after{right:60%;top:47%;width:17%;height:18%;border-width:1px;border-radius:50%}
+.negative{position:absolute;inset:0;background-image:url(emulsion.webp);background-size:200% 200%;transform:scale(1.025)}
+#view .remnant{overflow:hidden;aspect-ratio:1.5;width:35%;bottom:1%;left:3%;opacity:.83;mask-image:radial-gradient(ellipse closest-side,#000 48%,transparent 100%)}
+#view .rem0{left:6%;bottom:-3%}
+#view .rem1{left:0;bottom:5%;width:40%}
+#view .rem2{left:auto;right:2%;bottom:8%;width:41%}
+.rem0 .negative{transform:scale(1.5) translateY(-18%)}
+.rem2 .negative{transform:scale(1.3)}
+#view .future{inset:0;width:100%;height:100%;z-index:6;background:#09060bbb;perspective:1100px;animation:reveal 1.2s both}
+.future .leaf,.future .cover{position:absolute;inset:12% 15%;border:2px solid #967c51;box-shadow:0 10px 30px #080510;overflow:hidden}
+.future .leaf{background:#b9a98e}
+.leaf .negative{inset:6% 5%}
+.future .cover{display:grid;place-items:center;background:linear-gradient(90deg,#200f1a,#532238 9%,#371928 12%,#27141f);font-size:clamp(23px,4vw,45px);letter-spacing:.4em;color:#d4bb8f;transform-origin:left;animation:unseal 3s 1.1s both}
+@keyframes unseal{to{transform:rotateY(-157deg)}}
+@media(prefers-reduced-motion:reduce){.future .cover{display:none}#view .future{animation:none}}
 </style></head>
 <body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第三章まで収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
@@ -47,7 +66,7 @@ function score(){if(document.hidden)return;if(s?.chapter===3){let a=[329.63,246.
 function fx(k){if(k==='bell'){tone(923,915,3,.24);tone(1364,1350,2,.11)}else if(k==='fear'){for(let a of [70,83,119,236])tone(a,a/2,1.7,.085,0,'triangle')}else if(k==='shot'){tone(1200,90,.16,.14,0,'sawtooth');tone(380,70,.23,.16,.15,'triangle')}else tone(380,80,.075,.09,0,'triangle')}
 function popup(title,content,btn='',x=true){D.innerHTML='<h2>'+title+'</h2>'+content+btn+(x?B('閉じる','D.close()'):'');if(!D.open)D.showModal();D.scrollTop=0}
 function pic(i,cl=''){if(i>=13){let j=i-13;return '<div class="scene '+['shore','deep','cast','s0','s1','s2'][Math.floor(j/4)]+'" style="background-position:'+(j%2*100)+'% '+(j%4>=2?100:0)+'%"></div>'}if(i>=9)return '<div class="scene lake" style="background-position:'+(((i-9)%2)*100)+'% '+(i>=11?100:0)+'%"></div>';if(i===8)return pic(0,'veil')+'<div class=portrait></div>';return '<div class="scene '+(i<4?'a':'b')+' '+cl+'" style="background-position:'+((i%2)*100)+'% '+(i%4>=2?100:0)+'%"></div>'}
-function renderStage(i,top,who,msg,ops,extra='',cl=''){V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}}
+function renderStage(i,top,who,msg,ops,extra='',cl=''){V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}stageWhispers()}
 function accessible(f){
  return !!f&&(f.chapter===3?canSchool():f.chapter===2?canLake():true)
 }
@@ -78,7 +97,7 @@ function saveLockedAuto(){
 }
 function newGame(){if(slots.auto)popup('最初から','自動保存を更新します。手動保存と写真帖は残ります。未解放の章の自動保存は空き枠に移し、満杯ならファイルに書き出します。',B('始める','startOver()','main'));else begin()}
 function begin(){D.close();s={id:'intro',pos:0,items:[],seen:[],flags:{},log:[],chapter:0,room:0,pic:0};mode='game';jump('intro')}
-function files(){let h=['auto',1,2,3,4,5,6,7,8,9,10].map((k,j)=>{let f=slots[k];return '<div class=row><small>'+(j?'記録 '+j:'自動')+'　'+(f?(f.chapter===3?'第三章':f.chapter===2?'第二章':f.chapter?'第一章':'序章')+'・'+label[f.pic]:'空き')+'</small></div>'+grid([B(f&&!accessible(f)?'解放条件':'読込',"get('"+k+"')",'',!f),B('保存','manual('+j+')','',!j||!s||mode!=='game')])}).join('');popup('保存・読込',h+'<p class=soft>'+(persist?'同じブラウザの中に保存します。別端末への移動には記録の書き出しをお使いください。':'ブラウザに保存できないため、閉じる前に記録を書き出してください。')+'</p>'+grid([B('書き出し','exportFile()'),B('取り込み',"document.querySelector('#data').click()")])+'<input id=data type=file accept=".json" hidden onchange="importFile(this)">')}
+function files(){let h=['auto',1,2,3,4,5,6,7,8,9,10].map((k,j)=>{let f=slots[k];return '<div class=row><small>'+(j?'記録 '+j:'自動')+'　'+(f?(f.chapter===3?'第三章':f.chapter===2?'第二章':f.chapter?'第一章':'序章')+'・'+label[f.pic]:'空き')+'</small></div>'+grid([B(f&&!accessible(f)?'解放条件':'読込',"get('"+k+"')",'',!f),B('保存','manual('+j+')','',!j||!s||mode!=='game')])}).join('');popup('保存・読込',h+record11()+'<p class=soft>'+(persist?'同じブラウザの中に保存します。別端末への移動には記録の書き出しをお使いください。':'ブラウザに保存できないため、閉じる前に記録を書き出してください。')+'</p>'+grid([B('書き出し','exportFile()'),B('取り込み',"document.querySelector('#data').click()")])+'<input id=data type=file accept=".json" hidden onchange="importFile(this)">')}
 function saveOver(j){NS.backup?.('上書き前');put(j)}
 function startOver(){NS.backup?.('開始前');begin()}
 function manual(j){if(slots[j])popup('記録 '+j+' を上書き','この記録を現在の進行に置き換えます。',B('上書き','saveOver('+j+');files()'));else{put(j);files()}}
@@ -115,7 +134,7 @@ const notes={
 const has=t=>s.items.includes(t)
 function take(...all){for(let t of all)if(!has(t)){s.items.push(t);s.log.push('入手　'+t);tone(587,590,1.4,.12)}}
 function book(){popup('調査手帳　／　'+s.items.length+' 件',s.items.slice().reverse().map(t=>'<details><summary>'+t+'</summary><p>'+notes[t]+'</p></details>').join('')||'机のアルバムを調べてください。')}
-function hint(){if(s.id==='intro'||s.id==='album'||s.id==='meet'||s.id==='reply'||s.id==='father'||s.id==='news'||s.id==='thread'){popup('机の上','<p>まずは、目の前の出来事を見届けよう。</p>');return}let t=!s.chapter?(!has('依頼状')?'机のアルバムを開いてください。':!has('二眼レフ')?'窓辺にあるカメラをお忘れなく。':'アルバムから声がしませんか。白い糸を受け取ったら式場へ向かいましょう。'):s.room===1?'正面扉を調べてください。':!has('控室の鍵')?'受付で芳名帳を読み、鍵掛けを調べましょう。':!has('暗室の鍵')?'控室の鏡と、式次第の日付を見比べて。月と日を並べ、右から読むのです。':!has('試し焼き')?'暗室の引き伸ばし機に覚え書きがあります。薬品槽を正しい順に使ってください。':!has('レリーズ')?'暗室に吊るされた写真の裏はご覧になりましたか。':!has('繋いだレリーズ')?'礼拝堂の三脚を調べましょう。糸なら、お貸ししたはずですよ。':'祭壇で何をするかは貴方様次第です。写す側の人間が、どこに立ちたかったかを考えて。';popup('白縫への相談','<p>'+t+'</p>')}
+function hint(){if(repeated())return;if(s.id==='intro'||s.id==='album'||s.id==='meet'||s.id==='reply'||s.id==='father'||s.id==='news'||s.id==='thread'){popup('机の上','<p>まずは、目の前の出来事を見届けよう。</p>');return}let t=!s.chapter?(!has('依頼状')?'机のアルバムを開いてください。':!has('二眼レフ')?'窓辺にあるカメラをお忘れなく。':'アルバムから声がしませんか。白い糸を受け取ったら式場へ向かいましょう。'):s.room===1?'正面扉を調べてください。':!has('控室の鍵')?'受付で芳名帳を読み、鍵掛けを調べましょう。':!has('暗室の鍵')?'控室の鏡と、式次第の日付を見比べて。月と日を並べ、右から読むのです。':!has('試し焼き')?'暗室の引き伸ばし機に覚え書きがあります。薬品槽を正しい順に使ってください。':!has('レリーズ')?'暗室に吊るされた写真の裏はご覧になりましたか。':!has('繋いだレリーズ')?'礼拝堂の三脚を調べましょう。糸なら、お貸ししたはずですよ。':'祭壇で何をするかは貴方様次第です。写す側の人間が、どこに立ちたかったかを考えて。';popup('白縫への相談','<p>'+t+'</p>')}
 const rooms={
 0:[['アルバム',38,83,'album'],['二眼レフ',66,47,'lens'],['古い肖像',87,30,'frame'],['引き出し',72,74,'drawer']],
 1:[['正面扉',53,64,'enter'],['灯る窓',82,34,'window'],['紫陽花',17,78,'flower']],
@@ -337,7 +356,7 @@ function sail(key){
  lakeDraw();if(travel)incident()
 }
 function lakeBook(){popup('第二章　調査手帳',s.items.slice().reverse().map(k=>'<details><summary>'+k+'</summary><p>'+clues[k]+'</p></details>').join('')||'まだ何もない。')}
-function lakeHint(){
+function lakeHint(){if(repeated())return;
  if(seenLake('extended')&&!seenLake('released')&&got('連続写真')&&got('集合写真')&&got('録音テープ')&&got('乗船簿')){
  let j=stepTo()
  return popup('白縫への相談',(seenLake('join')?'地図から移動できます。'+(j>0?names[j]+'　':'')+leads[j]:'桟橋から、写真に浮かんだ旧道へ進みましょう。')+'<p>集めた素材は道具箱で二つ選びます。</p>')
@@ -771,7 +790,7 @@ function evidence3(i){return rooms3[i].slice(1).map((x,j)=>j%2?'':s.seen.include
 function notes3(){
  popup('調査手帳　／　'+s.seen.length+' 件',s.extra.map(i=>B('再読　'+extras3[i][0],'go3(6,0,'+i+')')).join('')+schoolRooms.slice(0,limit3()).map((x,i)=>'<details '+(s.r===i&&s.step!==8?'open':'')+'><summary>'+x+(i<s.done?'　'+tests3[i][4]:'')+'</summary>'+evidence3(i)+'</details>').join(''))
 }
-function hint3(level){
+function hint3(level){if(level===0&&repeated())return;
  let d=s.done
  let msg=d===12?'「あの子は、ずいぶん長いこと、誰かの顔色を見てきたのでしょうね。……今は、あなたの顔を見ております」':d===limit3()?'千鶴と話し、次の区画を開きましょう。':[tests3[d][2],tests3[d][3],'答え　'+tests3[d][4]][level]
  popup('白縫　／　'+(schoolRooms[d]||'学級会'),'<p>'+msg+'</p>',(d<12&&level<2&&d!==limit3()?B(level===1?'答えを表示':'さらに聞く','hint3('+(level+1)+')'):'')+(s.step===1&&s.r===d?B('謎に戻る','lock3()'):''))
@@ -825,6 +844,86 @@ function schoolDetail(r,step,p){
  }
  if(r===2&&step===1&&s.done>=11)return show('chalk','黒板を拭いた跡に、黄色い粉が残っている。')
  return ['','']
+}
+
+// Ephemeral stage effects. The album and record eleven never replace a game frame.
+let clockId,asked=0,noticed=false,heard=false
+const survivedMemory=()=>noticed&&heard||[8,14].some(i=>slots.ends?.includes(i))
+function waitOnStage(seconds,fn){
+ let remaining=seconds*1000,last=performance.now()
+ clockId=setInterval(()=>{
+  const now=performance.now(),delta=now-last;last=now
+  if(document.hidden||D.open||document.querySelector('#nsPanel[open]')||delta>900)return
+  remaining-=delta
+  if(remaining<=0){clearInterval(clockId);fn()}
+ },200)
+}
+function revealMargin(){
+ noticed=true;fx('shot')
+ popup('台紙の裂け目','<p>白縫の瞳を追った先に、台紙から細い糸が出ていた。そっと引くと、爪ほどの紙片が落ちた。</p><p>〈焼き増し　十枚〉<br>〈撮影者控え　一枚〉</p><p>「あら。そちらからも、見えてしまうのですね」</p>')
+}
+function repeated(){
+ asked++
+ if(![3,4,5].includes(asked))return false
+ if(asked===5){heard=true;fx('fear')}
+ popup('白縫','<div class="smallPic">'+pic(8)+'</div><p>'+[
+ '「先ほども申し上げましたが……」\n白縫は途中で言葉を切り、私の顔をじっと見た。',
+ '「……覚えていらっしゃらないのですか？　このお尋ねにお答えするのは、これで四度目です」\n彼女は指を五本、広げていた。',
+ '「今度の貴方様は、少し忘れっぽいのですね」\n\n「ええ。そういうときのために、わたくしの分も一枚、最後に残してあるのです」'
+ ][asked-3]+'</p>')
+ return true
+}
+const oldRecord=[
+ [0,'午前零時十七分。\nこの部屋の柱には、まだ一本も傷がありません。あの方は机に頬をつけて、私の頁が乾くのを待っておいでです。'],
+ [0,'「子供ができたらさ、毎年ここに印をつけるんだ」\nあの方は柱を指で叩きました。私にはずいぶん高いところに思えました。'],
+ [8,'「そんなに大きくなるまで、ここにお住まいになるのですか」\n「ここにいるのは、たぶん君のほうだよ」'],
+ [0,'一枚目から十枚目まで、私は言われた通りに撮りました。椅子。窓。柱。まだ誰も使ったことのない、小さな靴。'],
+ [0,'最後の一枚だけ、私はカメラをあの方に向けました。\n「何に使うんだい」\n「いつか、この子に、お父さまがどんな顔で待っていたかを」'],
+ [8,'あの方は、とうとう笑ってくださいませんでした。\n\nそれでも私は、この一枚がいちばん好きです。']
+]
+function memoryPage(n){
+ if(!survivedMemory()||!oldRecord[n])return
+ const [image,words]=oldRecord[n];fx(n===4?'shot':'tap')
+ popup('撮影者控え　／　白縫','<div class="smallPic">'+pic(image)+'</div><p>'+words+'</p>',grid([B('記録へ戻る','files()'),n<5?B('次の一枚','memoryPage('+(n+1)+')','pale'):B('頁を閉じる','D.close()','pale')]),false)
+}
+function record11(){
+ return survivedMemory()?'<div class=row><small>記録 11　　撮影者　白縫<br>保存日時　貴方様がお生まれになる前</small></div>'+B('読込　／　撮影者控え','memoryPage(0)'):''
+}
+const deadNotes=[
+ '長椅子の陰に、私が倒れている。ネクタイの下から白い糸が一本、祭壇まで伸びていた。\n口の中には小さな閃光球。触れると「はい」と私の声がした。\n\n返事を待っていたのは、花嫁のほうだけではなかった。',
+ '舟縁から垂れた私の指が、水面を一度だけ叩いた。首から下がる片道切符には私の顔の形に鋏が入っている。\n\nもう片方の手が、鳴らなかった二度目の鐘を握っていた。',
+ '教卓に突っ伏しているのは私だ。赤鉛筆が唇の両端をなぞった跡がある。\n手元の注文票には〈一名追加〉。私の筆跡だ。\n\nあの子の顔を直したとき、次の一人を注文していた。'
+]
+function negative(i){
+ return '<div class="negative" style="background-position:'+(i%2*100)+'% '+(i>1?100:0)+'%"></div>'
+}
+function bodyNote(i){fx('fear');popup('先に来た人','<div class="smallPic">'+negative(i)+'</div><p>'+deadNotes[i]+'</p>')}
+function nextPrint(){
+ fx('shot')
+ V.insertAdjacentHTML('beforeend','<button class="future" aria-label="開いたアルバム" onclick="wardPrint()"><span class="leaf">'+negative(3)+'</span><span class="cover">弔録</span></button>')
+}
+function wardPrint(){
+ popup('面会終了','<div class="smallPic">'+negative(3)+'</div><p>病室の時計は零時十七分。ベッドから垂れた手に、私の二眼レフが絡んでいる。\n足首の札に私の名前。その下には、まだ来ていない明日の日付と、死亡確認の印。</p><p>裏には私の字で一行。\n「父が見舞いに来たら、眠っていると言ってください」</p>')
+}
+function stageWhispers(){
+ clearInterval(clockId);asked=0
+ if(!s){
+  if(slots.ends?.some(i=>i===13||i===14))waitOnStage(24,nextPrint)
+  return
+ }
+ const lake=s.chapter===2,school=s.chapter===3
+ if(s.pic===8&&(s.id==='reply'||lake&&s.page==='askDate'||school&&s.step===0&&s.part===8)){
+  V.querySelector('.portrait')?.classList.add('glance')
+  V.insertAdjacentHTML('beforeend','<button class="looseThread" aria-label="台紙の糸" onclick="revealMargin()"></button>')
+ }
+ let dead=s.id==='altar'||s.id==='explore'&&s.room===5?0:lake&&['boat','count'].includes(s.page)?1:school&&s.step===7?2:-1
+ if(dead>=0&&slots.ends?.includes([0,3,9][dead])){
+  V.insertAdjacentHTML('beforeend','<button class="remnant rem'+dead+'" aria-label="物陰の人影" onclick="bodyNote('+dead+')">'+negative(dead)+'</button>')
+ }
+ const voice=s.id==='oath'?'花嫁「……どうして、答えてくれないの？」\n糸が緩む。\n「そうか。あの子も、答えなかっただけなのね」':
+ lake&&s.page==='count'?'船頭「……聞こえんふりか。あの晩も、ひとりだけそうした」\n水面の私が口を開いた。舟の上にいる十人のほかに、岸から誰かがこちらを撮っている。':
+ school&&s.step===7?'児童「……先生も、わかんないんだ」\nしばらくして、机を引く音がした。\n「じゃあ、ここ、あいてるよ。一緒に考えてもいいよ」':''
+ if(voice)waitOnStage(15,()=>{tone(196,180,2,.04);M.textContent+='\n\n'+voice})
 }
 
 home()
