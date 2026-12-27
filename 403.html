@@ -4,7 +4,7 @@
 header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;color:inherit;border:1px solid #83788677;border-radius:4px;text-decoration:none;font:12px/1.6 system-ui,sans-serif;padding:6px 8px;min-height:34px;white-space:nowrap}header .toList:hover{border-color:currentColor}@media(max-width:500px){header{height:auto;min-height:42px;gap:4px}header .toList{padding:4px 5px;font-size:12px}header strong{letter-spacing:.08em;font-size:17px}header button{font-size:12px;padding:5px 6px}header .bar{gap:4px}}</style></head><body><main>
 <header><a class="toList" href="index.html" onclick="return confirm('作品一覧へ戻りますか？')">‹ 一覧</a><span><b>● REC</b>　<span id="time">00:00:00</span></span><button id="audio" onclick="sound()">音声 OFF</button><button id="menu" onclick="notes()">記録 ≡</button></header>
 <div id="view"></div><div id="text" aria-live="polite"></div><nav></nav><footer><span id="bag"></span><button onclick="homeAsk()">タイトルへ</button></footer>
-</main><dialog></dialog><script src="studio.js?v=10" data-game="403"></script><script>
+</main><dialog></dialog><script src="studio.js?v=11" data-game="403"></script><script>
 const NS=globalThis.NSStore||localStorage;
 
 const $=q=>document.querySelector(q),V=$('#view'),T=$('#text'),N=$('nav'),D=$('dialog')
