@@ -10,7 +10,7 @@ header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;colo
 .scene:is(.s0,.s1,.s2){transform:scale(1.025)}
 #digits3{width:100%;font:22px monospace;letter-spacing:.3em;text-align:center;background:#0a1114;color:#eee;border:1px solid #81998d;padding:12px}dialog b{color:#d1bc89}dialog summary{cursor:pointer;padding:7px}
 </style></head>
-<body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第三章　笑わぬ児童</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
+<body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　第三章まで収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
 <footer><span id=status></span><div class=bar id=foot></div></footer></main><dialog></dialog>
 <script src="studio.js?v=4" data-game="chouroku"></script><script>
@@ -21,8 +21,8 @@ const $=q=>document.querySelector(q),V=$('#view'),M=$('#msg'),O=$('#ops'),D=$('d
 let s=null,slots={},persist=true,ctx,bus,playing=false,beat=0,timer,code=[0,0,0],mode='title',lastPic=-1
 try{slots=JSON.parse(NS.getItem('chouroku.v1'))||{}}catch{persist=false}
 function write(){try{NS.setItem('chouroku.v1',JSON.stringify(slots))}catch{persist=false}}
-function put(k){slots[k]=JSON.parse(JSON.stringify(s));write()}
-function get(k){D.close();s=JSON.parse(JSON.stringify(slots[k]));if(s.checkpoint)slots.check=s.checkpoint;mode='game';draw()}
+function put(k){if(k==='auto')saveLockedAuto();slots[k]=JSON.parse(JSON.stringify(s));write()}
+function get(k){if(!slots[k])return;if(!accessible(slots[k]))return lockedInfo(slots[k].chapter);D.close();s=JSON.parse(JSON.stringify(slots[k]));if(s.checkpoint)slots.check=s.checkpoint;mode='game';draw()}
 function music(){try{if(!ctx){ctx=new AudioContext();bus=ctx.createGain();bus.connect(ctx.destination)
 let buf=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),data=buf.getChannelData(0),v=0
 for(let i=0;i<data.length;i++){v=.89*v+.11*(Math.random()*2-1);data[i]=v}
@@ -36,10 +36,37 @@ function fx(k){if(k==='bell'){tone(923,915,3,.24);tone(1364,1350,2,.11)}else if(
 function popup(title,content,btn='',x=true){D.innerHTML='<h2>'+title+'</h2>'+content+btn+(x?B('閉じる','D.close()'):'');if(!D.open)D.showModal();D.scrollTop=0}
 function pic(i,cl=''){if(i>=13){let j=i-13;return '<div class="scene '+['shore','deep','cast','s0','s1','s2'][Math.floor(j/4)]+'" style="background-position:'+(j%2*100)+'% '+(j%4>=2?100:0)+'%"></div>'}if(i>=9)return '<div class="scene lake" style="background-position:'+(((i-9)%2)*100)+'% '+(i>=11?100:0)+'%"></div>';if(i===8)return pic(0,'veil')+'<div class=portrait></div>';return '<div class="scene '+(i<4?'a':'b')+' '+cl+'" style="background-position:'+((i%2)*100)+'% '+(i%4>=2?100:0)+'%"></div>'}
 function renderStage(i,top,who,msg,ops,extra='',cl=''){V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}}
-function home(){D.close();s=null;mode='title';renderStage(25,'序章　／　第一章　／　第二章　／　第三章','第三章　笑わぬ児童','「この子も笑わせてください」\n\n卒業写真の二十三人には、同じ一本の歯が欠けていた。',(slots.auto?B('続きから','get(\'auto\')','main'):'')+B('第三章　笑わぬ児童　／　章の初めから','ask3()','main')+(canLake()?lakeBtn():B('第二章　解放条件','lakeGuide()'))+B('はじめから','newGame()',slots.auto?'':'main')+grid([B('写真帖','gallery()'),B('遊び方','help()')]),'<div class=title><small>と む ら い ろ く</small><h1>弔録</h1><span>笑わぬ児童</span></div>');$('#status').textContent='怪異・死亡描写あり　／　音声は任意';$('#foot').innerHTML=B('結末記録','outcomes()')}
-function newGame(){if(slots.auto)popup('最初から','自動保存を更新します。手動保存と写真帖は残ります。',B('始める','startOver()','main'));else begin()}
+function accessible(f){
+ return !!f&&(f.chapter===3?canSchool():f.chapter===2?canLake():true)
+}
+function lockedInfo(n){
+ popup(n===3?'第三章　笑わぬ児童':'第二章　水底の渡し',
+ '<p>'+(canLake()?'第二章「水底の渡し」で生還すると第三章が開きます。':'まず第一章「逆さ花嫁」で生還してください。'+(n===3?'その後、第二章「水底の渡し」で生還すると第三章が開きます。':''))+'</p><p>死亡した結末はクリアに含みません。各章で一度生還すれば十分です。解放後は以前の途中記録も読み込めます。</p>')
+}
+function home(){
+ D.close();s=null;mode='title'
+ const level=canSchool()?2:canLake()?1:0
+ const title=['逆さ花嫁','水底の渡し','笑わぬ児童'][level]
+ const message=['「この写真から、花嫁を消してください」\n\n差出人は、花嫁本人だった。','「母が見ていたものを、写していただけませんか」\n\n濡れた封筒に、古い渡しの切符が一枚。','「この子も笑わせてください」\n\n卒業写真の二十三人には、同じ一本の歯が欠けていた。'][level]
+ let actions=accessible(slots.auto)?B('続きから',"get('auto')",'main'):''
+ actions+=B('序章から始める','newGame()',!level&&!actions?'main':'')
+ actions+=level?lakeBtn():B('第二章　／　解放条件','lockedInfo(2)')
+ actions+=level===2?B('第三章　笑わぬ児童　／　章の初めから','ask3()','main'):B('第三章　／　解放条件','lockedInfo(3)')
+ renderStage([1,19,25][level],'序章　／　第一章　／　第二章　／　第三章',['第一章','第二章','第三章'][level]+'　'+title,message,actions+grid([B('写真帖','gallery()'),B('遊び方','help()')]),'<div class=title><small>と む ら い ろ く</small><h1>弔録</h1><span>'+title+'</span></div>')
+ $('#status').textContent='怪異・死亡描写あり　／　音声は任意'
+ $('#foot').innerHTML=B('結末記録','outcomes()')
+}
+function saveLockedAuto(){
+ if(!slots.auto||accessible(slots.auto))return
+ const same=Array.from({length:10},(_,i)=>i+1)
+ if(same.some(k=>JSON.stringify(slots[k])===JSON.stringify(slots.auto)))return
+ const free=same.find(k=>!slots[k])
+ if(free)slots[free]=slots.auto
+ else exportFile()
+}
+function newGame(){if(slots.auto)popup('最初から','自動保存を更新します。手動保存と写真帖は残ります。未解放の章の自動保存は空き枠に移し、満杯ならファイルに書き出します。',B('始める','startOver()','main'));else begin()}
 function begin(){D.close();s={id:'intro',pos:0,items:[],seen:[],flags:{},log:[],chapter:0,room:0,pic:0};mode='game';jump('intro')}
-function files(){let h=['auto',1,2,3,4,5,6,7,8,9,10].map((k,j)=>{let f=slots[k];return '<div class=row><small>'+(j?'記録 '+j:'自動')+'　'+(f?(f.chapter===3?'第三章':f.chapter===2?'第二章':f.chapter?'第一章':'序章')+'・'+label[f.pic]:'空き')+'</small></div>'+grid([B('読込',"get('"+k+"')",'',!f),B('保存','manual('+j+')','',!j||!s||mode!=='game')])}).join('');popup('保存・読込',h+'<p class=soft>'+(persist?'同じブラウザの中に保存します。別端末への移動には記録の書き出しをお使いください。':'ブラウザに保存できないため、閉じる前に記録を書き出してください。')+'</p>'+grid([B('書き出し','exportFile()'),B('取り込み',"document.querySelector('#data').click()")])+'<input id=data type=file accept=".json" hidden onchange="importFile(this)">')}
+function files(){let h=['auto',1,2,3,4,5,6,7,8,9,10].map((k,j)=>{let f=slots[k];return '<div class=row><small>'+(j?'記録 '+j:'自動')+'　'+(f?(f.chapter===3?'第三章':f.chapter===2?'第二章':f.chapter?'第一章':'序章')+'・'+label[f.pic]:'空き')+'</small></div>'+grid([B(f&&!accessible(f)?'解放条件':'読込',"get('"+k+"')",'',!f),B('保存','manual('+j+')','',!j||!s||mode!=='game')])}).join('');popup('保存・読込',h+'<p class=soft>'+(persist?'同じブラウザの中に保存します。別端末への移動には記録の書き出しをお使いください。':'ブラウザに保存できないため、閉じる前に記録を書き出してください。')+'</p>'+grid([B('書き出し','exportFile()'),B('取り込み',"document.querySelector('#data').click()")])+'<input id=data type=file accept=".json" hidden onchange="importFile(this)">')}
 function saveOver(j){NS.backup?.('上書き前');put(j)}
 function startOver(){NS.backup?.('開始前');begin()}
 function manual(j){if(slots[j])popup('記録 '+j+' を上書き','この記録を現在の進行に置き換えます。',B('上書き','saveOver('+j+');files()'));else{put(j);files()}}
@@ -54,7 +81,7 @@ async function importFile(el){
 }
 
 function historyLog(){popup('会話履歴',s?.log.slice(-60).reverse().map(l=>'<p>'+l.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</p>').join('')||'まだ記録はありません。')}
-function help(){popup('遊び方','<p>第三章は校内図で移動し、✧で資料を集めます。解答欄の下で過去の資料も確認できます。</p><p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。第一章で生還すると第二章が開きます。第二章の時刻錠は数字を押して合わせます。旧道に入ると同行者・道具箱・地図が使えます。旧版の途中記録は旧ルートを維持します。旧道を探索するには、タイトル画面から第二章を始めてください。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
+function help(){popup('遊び方','<p>第三章は校内図で移動し、✧で資料を集めます。解答欄の下で過去の資料も確認できます。</p><p>「次へ」または会話文をタップ。探索中は絵の上の ✧ を調べます。✓ は調査済みです。状況が変われば、同じ場所から別の物が見つかることもあります。</p><p>「手帳」で証拠を読み返せます。「相談」は現在の目的に合わせたヒントです。選択に時間制限はありません。</p><p>自動保存のほか、手動で10件保存できます。第一章で生還すると第二章、第二章で生還すると第三章が開きます。死亡した結末は対象外です。第二章の時刻錠は数字を押して合わせます。旧道に入ると同行者・道具箱・地図が使えます。旧版の途中記録は旧ルートを維持します。旧道を探索するには、タイトル画面から第二章を始めてください。死亡時は対峙の直前から再開できます。音を入れると雨音と音楽、効果音が流れます。</p>')}
 function gallery(){popup('写真帖',grid(label.map((t,i)=>B(slots.pics?.includes(i)?t:'未収録','enlarge('+i+')','',!slots.pics?.includes(i)))))}
 function enlarge(i){popup(label[i],'<div class=smallPic style="'+(i===8?'aspect-ratio:4/5':'')+'">'+pic(i)+'</div>',B('一覧へ','gallery()'))}
 function outcomes(){popup('結末記録',['逆さ花嫁','水底の渡し','笑わぬ児童'].map((name,i)=>'<h3>'+name+'</h3>'+(i===2?schoolEnds:i?lakeEnds:['写り込み','白紙の花嫁','ふたりの席']).map((t,j)=>'<p>〇'+['一','二','三','四','五','六'][j]+'　'+(slots.ends?.includes([0,3,9][i]+j)?t:'未到達')+'</p>').join('')).join(''))}
@@ -267,14 +294,15 @@ L('e4',0,'欠席者','依頼は取り下げられた。返送された写真に�
 L('e5',9,'こちらを向いて','アルバムの湖が乾いた。水の退いた跡に、小さな町の地図が残った。')
 const got=k=>s.items.includes(k)
 const complete=()=>['印画紙の余白','未投函の葉書','裏声の録音'].every(got)
-const canLake=()=>slots.ends?.some(n=>n>0&&n<9)
+const canLake=()=>!!slots.ends?.some(n=>n===1||n===2)
+const canSchool=()=>canLake()&&slots.ends.some(n=>n>=4&&n<=8)
 const lakeBtn=()=>B('第二章　水底の渡し　／　章の初めから','askLake()','main')
 function lakeGuide(){popup('第二章　水底の渡し','第一章で生きて帰ると解放されます。すでにクリアした場合は、遊んだときと同じブラウザで開くか、保存・読込から弔録の記録を取り込んでください。')}
 function askLake(){
  if(!canLake())return
  popup('第二章　水底の渡し','第二章を最初から始め、自動保存を更新します。前の続きは「続きから」で遊べます。手動保存・写真帖・結末記録は残ります。',B('第二章を始める','startLake()','main'))
 }
-function startLake(){
+function startLake(){if(!canLake())return lockedInfo(2)
  NS.backup?.('第二章の前');mode='game';s={chapter:2,id:'lake',page:'mail',pic:0,log:[],items:[],seen:[],digits:[0,0,0,0],order:[]};let trace=slots.trace||(slots.auto?.id?.startsWith('end')?slots.auto.flags:slots.check?.flags)||{}
  s.seen.push('extended')
  if(trace.father)s.seen.push('oldFather')
@@ -656,8 +684,8 @@ const endings3=[
 ['「私に訊かなくていい」\n鉛筆を机に置く。千鶴はひどく途方に暮れた顔をした。私は教卓を降り、彼女の隣の床に座った。','一時間目が過ぎ、昼が過ぎた。先生が何度も戸を開けた。私たちはそのたびに、まだ考えています、と答えた。','千鶴｜「……私、お母さんのお葬式、行きたくないです」\n「うん」\n「でも、顔は見たい」\n「うん」','黄色い長靴が床を蹴った。大人の千鶴さんが、小さな自分の歩幅に合わせてゆっくり廊下を歩いていく。二人の背中を、私は撮らなかった。','後日、澪さんから葉書が届いた。〈もう手紙を寄越さないで、と伝えてくださってありがとう。追伸。干しぶどうは今も嫌いです〉','白縫｜「私もひとつ、今、決めました。貴方様をお待ちする間、眠ってもよろしいでしょうか」\n私は膝にアルバムを載せた。初めて、こちらが起きている番だった。','朝、私の膝に病院の面会札が一枚載っていた。患者氏名は父。続柄の欄に、私の字で〈親〉と書いてある。']]
 rooms3.push(['四枚の短冊に、数字の代わりに部屋の名がある。','点呼順','千鶴、春、澪、律。この順に、ひとり一桁を答える。','当番表','律＝放送室　澪＝講堂　千鶴＝写真部暗室　春＝図書室。使うのは各室で解いた番号。','切り取り線','窓から何番目に座る子か。その数だけ左から数えて、当番の部屋の答えから一桁を抜く。'])
 const limit3=()=>[4,8,11,12][s.votes.length]
-function ask3(){popup('第三章　笑わぬ児童','<p>第二章の生還記録があれば、その余韻を引き継ぎます。記録がなくてもこの章から遊べます。自動保存を更新するので、前の続きは先に手動保存してください。</p>',B('依頼状を開く','begin3()','main'))}
-function begin3(){
+function ask3(){if(!canSchool())return lockedInfo(3);popup('第三章　笑わぬ児童','<p>第二章で最後に生還した結末を引き継ぎます。自動保存を更新するので、前の続きは先に手動保存してください。</p>',B('依頼状を開く','begin3()','main'))}
+function begin3(){if(!canSchool())return lockedInfo(3)
  NS.backup?.('第三章の前');mode='game'
  let prev=slots.lake3??slots.ends?.filter(i=>i>3&&i<9).at(-1)??0
  s={chapter:3,id:'school3',pic:0,r:0,step:0,part:0,done:0,seen:[],votes:[],extra:[],log:[],prev}
