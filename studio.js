@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const keys=['chouroku.v1','last409ends','last409run','403reel','403run','studio.profile','studio.manual'];
-const all=['弔録','終電監視員','もういいよ。'],size=[9,5,3];
+const all=['弔録','終電監視員','もういいよ。'],size=[15,5,3];
 
 const page=document.currentScript.dataset.game,mem=new Map(),prefix='',bk='studio.backups',changedKey='studio.changed';
 let oldTab=false,err='',available=true;
@@ -39,7 +39,7 @@ function summary(d){
  let c=parse(d,keys[0],{}),train=parse(d,keys[2],{}),room=parse(d,keys[4],{}),p=parse(d,keys[5],{});
  let n=[c.ends,parse(d,keys[1],[]),parse(d,keys[3],[])].map((v,i)=>Array.isArray(v)?new Set(v.filter(x=>Number.isInteger(x)&&x>=0&&x<size[i])).size:0);
  let sum=n.reduce((x,y)=>x+y,0),mins=Math.floor((Number(p.seconds)||0)/60);
- return {n,sum,mins,detail:[c.auto?(['end0','end1','end2'].includes(c.auto.id)?'結末 '+(Number(c.auto.id.slice(-1))+1):c.auto.chapter===2?'第二章':c.auto.chapter?'第一章':'序章'):'',Number.isInteger(train.leg)?'区間 '+(train.leg+1):'',room.at?'探索中':''],title:sum===17?'夜明けの証人':n.every(Boolean)?'三夜の旅人':sum?'怪異の目撃者':'夜の訪問者'}
+ return {n,sum,mins,detail:[c.auto?(['end0','end1','end2'].includes(c.auto.id)?'結末 '+(Number(c.auto.id.slice(-1))+1):c.auto.chapter===3?'第三章':c.auto.chapter===2?'第二章':c.auto.chapter?'第一章':'序章'):'',Number.isInteger(train.leg)?'区間 '+(train.leg+1):'',room.at?'探索中':''],title:sum===23?'夜明けの証人':n.every(Boolean)?'三夜の旅人':sum?'怪異の目撃者':'夜の訪問者'}
 }
 const schema={"nodes":{"intro":[4,0],"album":[4,0],"meet":[4,8],"reply":[1,8],"news":[2,8],"father":[2,8],"thread":[3,8],"again":[1,8],"lens":[1,0],"frame":[1,0],"drawer":[1,0],"depart":[3,1],"window":[1,1],"flower":[1,1],"enter":[2,2],"register":[3,2],"keys":[1,2],"unknown":[1,2],"stairs":[1,2],"bell":[1,2],"twice":[1,2],"mirror":[1,3],"letter":[3,3],"veil":[1,3],"unlocked":[1,3],"empty":[1,3],"cable":[1,4],"enlarger":[1,4],"light":[1,4],"print":[4,4],"reprint":[1,4],"paper":[1,5],"web":[1,5],"stand":[1,5],"repair":[1,5],"sewn":[3,8],"ready":[1,5],"altar":[1,5],"encounter":[3,5],"up":[2,6],"oath":[1,6],"focus":[1,6],"call":[1,5],"sister":[1,5],"death":[3,6],"erase":[3,8],"together":[4,5],"twins":[3,7],"after":[3,8],"explore":[1,0],"end0":[1,6],"end1":[1,8],"end2":[1,7]},"items":["依頼状","二眼レフ","白い糸","式次第","控室の鍵","鏡の伝言","姉の手紙","暗室の鍵","レリーズ","現像の覚え書き","試し焼き","礼拝堂の鍵","新聞の切り抜き","繋いだレリーズ"],"seen":["album","lens","frame","drawer","enter","window","flower","register","bell","keys","stairs","mirror","box","letter","veil","cable","bath","enlarger","light","altar","tripod","paper","web"]};
 const num=(v,max)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
@@ -59,6 +59,12 @@ function lakeFrame(v){
  list(v.digits,4,x=>num(x,9))&&v.digits.length===4&&list(v.order,2,x=>num(x,2))&&new Set(v.order).size===v.order.length
 }
 function frame(v,check=false){
+ if(!check&&v?.chapter===3){
+ if(!exact(v,['chapter','id','pic','r','step','part','done','seen','votes','extra','log','prev'])||v.id!=='school3'||!num(v.pic,36)||!num(v.r,11)||!num(v.step,8)||!num(v.part,8)||!num(v.done,12)||!num(v.prev,8)||!logs(v.log)||!list(v.seen,36,n=>num(n,35))||!list(v.votes,3,n=>num(n,1))||!list(v.extra,3,n=>num(n,2)))return false
+ let {step:k,r,part:p,done:d,votes:w}=v,cap=[4,8,11,12][w.length]
+ if(d>cap||d<[0,4,8,11][w.length]||r>=cap)return false
+ return [d===0,p===0,p<3,r===d-1&&p<(r===10?4:3),[3,7,10].includes(r)&&d>r&&p<5,[3,7,10].includes(r)&&d>r&&p<2&&w.length>[3,7,10].indexOf(r),r<3&&p<3,d===12,d===12&&r<6&&p<(r===5?7:3)][k]
+ }
  if(!check&&v?.chapter===2)return lakeFrame(v);
  if(!only(v,['id','pos','items','seen','flags','log','chapter','room','pic','checkpoint'])||
  typeof v.id!=='string'||!Object.hasOwn(schema.nodes,v.id))return false;
@@ -70,8 +76,8 @@ function frame(v,check=false){
  (!Object.hasOwn(v,'checkpoint')||!check&&frame(v.checkpoint,true))
 }
 function chouroku(v){
- return only(v,[...slots10,'pics','ends','check','auto','trace'])&&!!v.auto&&Object.entries(v).every(([k,x])=>
- k==='trace'?flags(x,['bell','father','twins']):k==='pics'?list(x,25,n=>num(n,24)):k==='ends'?list(x,9,n=>num(n,8)):frame(x,k==='check'))
+ return only(v,[...slots10,'pics','ends','check','auto','trace','lake3'])&&!!v.auto&&Object.entries(v).every(([k,x])=>
+ k==='lake3'?num(x,8)&&x>=4:k==='trace'?flags(x,['bell','father','twins']):k==='pics'?list(x,37,n=>num(n,36)):k==='ends'?list(x,15,n=>num(n,14)):frame(x,k==='check'))
 }
 function train(t){
  const eight=(v,m)=>list(v,8,n=>num(n,m))&&v.length===8;
@@ -154,7 +160,7 @@ function openPanel(){
 
  const change=el('details');el('summary','表示名を変更',change);let input=el('input','',change);input.placeholder='表示名（16文字まで）';input.value=p.nickname||'';input.maxLength=16;
  action('保存',()=>{put(keys[5],JSON.stringify({...profile(),nickname:input.value.replace(/[<>&]/g,'').trim().slice(0,16)}));openPanel()},change);
- el('h3','結末 '+sum.sum+' / 17　・　'+Math.floor(sum.mins/60)+' 時間 '+sum.mins%60+' 分');
+ el('h3','結末 '+sum.sum+' / 23　・　'+Math.floor(sum.mins/60)+' 時間 '+sum.mins%60+' 分');
  all.forEach((n,i)=>{el('p',n+'　'+sum.n[i]+'/'+size[i]+'　'+sum.detail[i]);const bar=el('progress');bar.max=size[i];bar.value=sum.n[i]});
  el('p','実績　'+(['四〇三号室の証人','最終列車の乗務員','一枚の弔い'].reverse().filter((t,i)=>sum.n[i]).join(' ／ ')||'未獲得'));
  if(page==='403'||page==='train')manualSection();
