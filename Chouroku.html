@@ -48,11 +48,12 @@ header{flex-wrap:wrap}header .toList{display:inline-flex;align-items:center;colo
 .scene.hinata{background-image:url(hinata.webp);transform:scale(1.024)}.scene.engawa{background-image:url(engawa.webp);transform:scale(1.024)}.scene.mirror{background-image:url(mirror.webp);transform:scale(1.024)}.scene.spool{background-image:url(spool.webp);transform:scale(1.024)}.scene.loom{background-image:url(loom.webp);transform:scale(1.024)} .scene.vow{background-image:url(vow.webp)}.scene.dawn{background-image:url(dawn.webp)}.scene.vow,.scene.dawn{transform:scale(1.024)}
 #word7{display:block;width:100%;min-width:0;padding:15px;text-align:center;letter-spacing:.18em;background:#1e181a;color:#fff5e4;border:1px solid #977b6c;border-radius:2px;font:19px serif}#word7:focus{outline:1px solid #edd3a8;outline-offset:2px}#answer7 button{margin-top:9px;width:100%}#note7{font-size:14px;color:#ebd4ae}
 .black7,.break7{position:absolute;inset:0;background:#040408}.break7{animation:light7 3.5s ease-out forwards;background:linear-gradient(#dfb989,#f9eed2)}@keyframes light7{from{opacity:1}to{opacity:.12}}@media(prefers-reduced-motion:reduce){.break7{animation:none;opacity:.12}}
+@keyframes fade7{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:no-preference){.black7.close7{animation:fade7 2s ease-in 1.5s both}}
 </style></head>
 <body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　終章まで収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
 <footer><span id=status></span><div class=bar id=foot></div></footer></main><dialog></dialog>
-<script src="studio.js?v=9" data-game="chouroku"></script><script>
+<script src="studio.js?v=10" data-game="chouroku"></script><script>
 const NS=globalThis.NSStore||localStorage;
 
 'use strict'
@@ -1877,7 +1878,9 @@ const stories7=[
  '三か月後　日向写真館｜父の店を継いだ。今朝、店先の風鈴をしまいながら、来年もここに吊るそうと思った。\n来年、か。少し笑った。\n昼過ぎ、ひとりの少女が折れた写真を持ってきた。',
  '少女｜「この写真、直せますか？」\n「ええ。少々、お時間をいただきますが」\n少女は帰り際、硝子戸のところで振り返った。「おじいちゃん、ほんとは、もっと変な顔で笑うの」',
  '私｜「じゃあ、そっちの話を聞かせてもらえるかな」\n椅子をもう一脚出した。話は夕方までかかった。\n店を閉め、引き出しの『弔録』を開く。最初の頁には、あの朝の証明写真。',
- '私｜「……今日も忙しくなりそうだ」\n「もう夕方でございますよ」\n思わず笑った。背後で、誰かが梨をふたつに切る音がした。']]
+ '私｜「……今日も忙しくなりそうだ」\n「もう夕方でございますよ」\n思わず笑った。背後で、誰かが梨をふたつに切る音がした。',
+ '日向写真館｜こん、こん。\n\n閉店の札を掛けたばかりの硝子戸を、誰かが叩いた。\n白縫が、梨をもうひと切れ、別の皿に取り分けた。',
+ '私｜鍵を回し、扉を開けた。\n「いらっしゃいませ」\n\n見知らぬ人が、両手で一枚の写真を差し出した。\n「……あの、この写真なんですが」']]
 const echo7=[
  ['一人分の席札。その隣だけ、糊がまだ乾いていない。','紗さんの筆跡で〈二人分、用意してあります〉。席が一つ、私のために空けてあった。'],
  ['机の上に、名前の消えた花瓶がある。','赤鉛筆が、勝手に私を先生と書いた。','空の封筒が二枚。重ねると子供の指の跡が揃う。','窓際の空席に〈今日は休みます〉という紙が置かれていた。','「まだ考えています」。千鶴の声に、チャイムが鳴り止んだ。'],
@@ -1931,7 +1934,11 @@ function needs7(){
 }
 function go7(phase,p=0,r=s.r){
  D.close();Object.assign(s,{phase,p,r})
- if(phase===9&&r===7&&p===1){
+ if(phase===9&&r===7&&p===12){
+  for(const t of [0,.32]){tone(212,99,.17,.29,t,'triangle');tone(650,340,.08,.092,t);tone(109,83,.22,.18,t+.014)}
+ }else if(phase===9&&r===7&&p===13){
+  tone(1250,720,.1,.06);tone(260,175,.45,.04,.14,'triangle')
+ }else if(phase===9&&r===7&&p===1){
   for(let i=0;i<4;i++)tone(1700+i*130,3250-i*240,.13,.034,i*.23,'sine')
  }else if(phase!==9||r!==7||p!==0)fx(phase===3&&!p?'shot':phase===6?'bell':'tap')
  draw7(true)
@@ -2010,6 +2017,8 @@ function draw7(record=false){
  if(k===9){
   img=[77,70,69,71,82,81,82,81][r];who='私';msg=stories7[r][p]
   if(r===7){img=p<2?81:p<4?77:p<6?82:p<8?84:83;if(p===0)extra='<div class="black7"></div>';if(p===1)extra='<div class="break7"></div>'}
+  if(r===7&&p===12)ops=B('扉を開ける','advance7()','main')
+  if(r===7&&p===13)extra='<div class="black7 close7"></div>'
   if(r===7&&p===3){
    const [a,b,c,d,e,f]=past
    msg+='\n'+[a[0]===2?'〈妹の前髪を直さずにいてくれた人〉':'',b[1]===1?'〈舟を降りるとき、必ず振り返って礼を言うやつ〉':b[2]===1?'〈今度、私が撮ると約束した人〉':'',c[0]>=12?'〈返事を急かさなかった大人〉':'',d[0]===20?'〈お留守です、って嘘を教えてくれた先生〉':d[0]>=19?'〈あの丘を下りて、また訪ねてくれた人〉':'',e[0]>=27?'〈右の靴を、僕に譲ってくれた人〉':'',f[0]>=33?'〈わたくしの椅子を用意してくださった方〉':''].filter(Boolean).slice(0,3).join('\n')

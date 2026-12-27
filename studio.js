@@ -109,11 +109,11 @@ function threadFrame(v){
  return [!d&&p<5,p===0,r===Math.floor(p/3)&&v.seen.includes(p),r===d-1&&p<[4,5,5,5,5,8][r],p<required,p<a.length,p<3&&v.found.includes(p),d===6&&!p,d===6&&p<(r===5?6:3),r===3&&v.reply===1&&!p][k]
 }
 function lastFrame(v){
- if(!exact(v,['chapter','id','past','pic','log','phase','r','p','done','seen','found','answers'])||v.id!=='last7'||!validPath(v.past,6)||!num(v.pic,84)||!logs(v.log)||!num(v.phase,10)||!num(v.r,7)||!num(v.p,11)||!num(v.done,3)||!list(v.seen,9,i=>num(i,8))||!list(v.found,3,i=>num(i,2))||!list(v.answers,3,i=>num(i,1)))return false
+ if(!exact(v,['chapter','id','past','pic','log','phase','r','p','done','seen','found','answers'])||v.id!=='last7'||!validPath(v.past,6)||!num(v.pic,84)||!logs(v.log)||!num(v.phase,10)||!num(v.r,7)||!num(v.p,13)||!num(v.done,3)||!list(v.seen,9,i=>num(i,8))||!list(v.found,3,i=>num(i,2))||!list(v.answers,3,i=>num(i,1)))return false
  const {phase:k,r,p,done:d,answers:a}=v
  if(a.length!==d+ +(k===5&&r===d)||new Set(v.seen).size!==v.seen.length||new Set(v.found).size!==v.found.length||v.found.some(i=>i>=d))return false
  if(k<9&&(r>2||r>d)||k>=7&&d!==3)return false
- return [!d&&p<6,!p,r===Math.floor(p/3)&&v.seen.includes(p),r===d&&p<[3,3,4][r],!p,p===a[r],!p&&v.found.includes(r),p<8,!p,p<[3,4,4,4,4,4,3,12][r],p<6][k]
+ return [!d&&p<6,!p,r===Math.floor(p/3)&&v.seen.includes(p),r===d&&p<[3,3,4][r],!p,p===a[r],!p&&v.found.includes(r),p<8,!p,p<[3,4,4,4,4,4,3,14][r],p<6][k]
 }
 function frame(v,check=false){
  if(!check&&v?.chapter===7)return lastFrame(v)
