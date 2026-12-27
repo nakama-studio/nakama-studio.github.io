@@ -33,7 +33,8 @@ function put(k,v){
  try{set(prefix+k,v);noteChange()}catch(e){err='端末の保存容量を確認してください';update();throw e}
 }
 
-window.NSStore={getItem(k){let v=get(k);if(valid(k,v))return v;err='読み込めない端末記録があります。';update();return null},setItem:put,removeItem:k=>put(k,null),backup,panelOpen:()=>panel.open,readFile,chouroku};
+const validAlias=v=>typeof v==='string'&&/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}々ー・A-Za-z0-9Ａ-Ｚａ-ｚ０-９]{1,8}$/u.test(v);
+window.NSStore={validAlias,getItem(k){let v=get(k);if(valid(k,v))return v;err='読み込めない端末記録があります。';update();return null},setItem:put,removeItem:k=>put(k,null),backup,panelOpen:()=>panel.open,readFile,chouroku};
 function parse(d,k,f){try{return JSON.parse(d[k])??f}catch{return f}}
 function summary(d){
  let c=parse(d,keys[0],{}),train=parse(d,keys[2],{}),room=parse(d,keys[4],{}),p=parse(d,keys[5],{});
@@ -143,8 +144,8 @@ function frame(v,check=false){
  (!Object.hasOwn(v,'checkpoint')||!check&&frame(v.checkpoint,true))
 }
 function chouroku(v){
- return only(v,[...slots10,'pics','ends','check','auto','trace','lake3','paths','origin8','read8'])&&!!v.auto&&Object.entries(v).every(([k,x])=>
- k==='origin8'?x?.chapter===8&&frame(x):k==='read8'?x===true:k==='paths'?only(x,['1','2','3','4','5','6'])&&Object.entries(x).every(([n,p])=>validPath(p,+n)):k==='lake3'?num(x,8)&&x>=4:k==='trace'?flags(x,['bell','father','twins']):k==='pics'?list(x,89,n=>num(n,88)):k==='ends'?list(x,43,n=>num(n,42)):frame(x,k==='check'))
+ return only(v,[...slots10,'alias','pics','ends','check','auto','trace','lake3','paths','origin8','read8'])&&!!v.auto&&Object.entries(v).every(([k,x])=>
+ k==='alias'?validAlias(x):k==='origin8'?x?.chapter===8&&frame(x):k==='read8'?x===true:k==='paths'?only(x,['1','2','3','4','5','6'])&&Object.entries(x).every(([n,p])=>validPath(p,+n)):k==='lake3'?num(x,8)&&x>=4:k==='trace'?flags(x,['bell','father','twins']):k==='pics'?list(x,89,n=>num(n,88)):k==='ends'?list(x,43,n=>num(n,42)):frame(x,k==='check'))
 }
 function train(t){
  const eight=(v,m)=>list(v,8,n=>num(n,m))&&v.length===8;
