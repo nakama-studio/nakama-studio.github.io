@@ -317,7 +317,7 @@ body:not(.calm) .firstInk ins{animation:brush 1.1s 1.22s both}
 button.removeSlot{color:#efafa2;font-size:14px;border-color:#815456;background:#321c25}
 button.removeLink{display:block;margin:0 0 10px auto;width:auto;padding:6px 12px;min-height:36px}
 .doneSeal{display:inline-block;margin-left:.6em;color:#ff9983;font:600 13px/1.3 serif;border:2px double #dc6958;letter-spacing:.06em;padding:1px 4px;transform:rotate(-5deg);border-radius:3px}
-</style></head>
+.fadedQuestion{background:#070609;text-align:center;padding:30px 10px;margin:10px 0}.fadedQuestion p{letter-spacing:.08em;margin:12px 0 32px}.extraStory p{margin:10px 0;line-height:1.7}.extraStory{margin-top:14px}.extraStory+.bookplate{border-top:1px solid #785d4c;padding-top:12px}</style></head>
 <body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　真・序章収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=readTools><button id=deskIn onclick="desk()">別冊・設定</button><button id="autoRead" hidden aria-pressed="false" onclick="toggleAuto()">オート</button><button hidden id=fastRead onclick="rollRead()">既読送り</button></div><div id=ops></div></aside></div>
 <footer><span id=status></span><div class=bar id=foot></div></footer></main><dialog></dialog>
@@ -521,7 +521,7 @@ function outcomes(ch){
  const titles=endList(),start=endBase[ch],all=titles.slice(start,endBase[ch+1]).map((_,j)=>start+j).filter(onMount)
  const tabs=albumNames.map((x,i)=>'<button aria-label="'+x+'" aria-pressed="'+(i===ch)+'" onclick="outcomes('+i+')">'+x.replace(/第|章/g,'')+'</button>').join('')
  const prints=all.map(id=>'<button class="keepsake" '+(witnessed(id)?'onclick="lookPrint('+id+')"':'disabled')+'>'+mountedPrint(id)+'<span>'+(witnessed(id)?titles[id]+seal('end'+id):'未到達')+'</span></button>').join('')
- popup('結末記録','<div class="negativeTabs">'+tabs+'</div><div class="printHead">'+(ch===6?'終章　弔録':albumNames[ch]+'　'+chapterTitles[ch])+'<small>収録　'+all.filter(witnessed).length+' 枚</small></div><div class="printGrid">'+prints+'</div>',grid([B('前の章','outcomes('+(ch-1)+')','',ch===0),B('次の章','outcomes('+(ch+1)+')','',ch===6)])+backDesk())
+ popup('結末記録','<div class="negativeTabs">'+tabs+'</div><div class="printHead">'+(ch===6?'終章　弔録':albumNames[ch]+'　'+chapterTitles[ch])+'<small>収録　'+all.filter(witnessed).length+' 枚</small></div><div class="printGrid">'+prints+'</div>'+(asideCount()?B('特殊結末　'+asideCount()+' / 10','asideShelf('+ch+')'):''),grid([B('前の章','outcomes('+(ch-1)+')','',ch===0),B('次の章','outcomes('+(ch+1)+')','',ch===6)])+backDesk())
  D.classList.add('albumOpen')
 }
 function lookPrint(id,zoom=false){
@@ -2421,7 +2421,88 @@ function destination7(raw){
  if(/^(おはよ(う|ぅ)?|お早う|御早う)(ございます)?(白縫|しらぬい|しらぬいさん|白縫さん|父さん)?$/.test(v)||/^(白縫|しらぬい|父さん)おはよう(ございます)?$/.test(v))return needs7().length?6:7
  return [null,/^(俺は|俺も|おれは|おれも|私は|僕は|私も|僕も)?(生きたい|いきたい|生きていたい|生きる|自分|明日を生きたい)(です)?$/,/^(白縫|しらぬい|しらぬいさん|白縫さん|君|あなた)(のため(に)?|を(救いたい|助けたい|守りたい))?$/,/^(父|父さん|お父さん|とうさん|おとうさん|父親|親父)(のため(に)?|を(救いたい|助けたい))?$/,/^(今まで|いままで|どうも)?(ありがとう|有難う)(ございます|ございました)?$/,/^(さよ(う)?なら|サヨナラ|お別れ|ばいばい|さよなら白縫)$/].findIndex(x=>x?.test(v))
 }
+// 番外篇は台帳の既読欄にだけ保存。正規の結末・進行・死亡数には触れない。
+const aside7=[
+ ['白無垢','結婚しよう',/^(?:白縫|しらぬい)?(?:俺と|僕と)?(?:結婚|けっこん)(?:しよう|しよ|してください|してくれ)$/,7,[
+ '俺「結婚しよう」|白縫「……どちら様と？」|俺「今、俺の左耳を真っ赤にしてる人と」',
+ 'アルバムの最初の頁で、呼び鈴が二度鳴った。|紗「お姉ちゃん、白無垢まだ出せる？」|澄「出してある。新郎さん、もう半歩右」',
+ '俺「待ってくれ、まだ返事を聞いてない」|白縫「……わたくしが、あのお二人をお呼びしたのですが」|今度は俺の顔が、耳まで熱くなった。']],
+ ['臨時休業','働きたくない',/^(?:もう)?(?:働|はたら)きたくな(?:い|いです)$/,0,[
+ '俺「働きたくない」|白縫「承知いたしました。では、今月の分だけ」|彼女は封筒の束を机に置いた。',
+ '白縫「印画紙代、電気代、水道代。こちらが修理に出した二眼レフの……」|俺「わかった。明日から働く」|白縫「明日から、でございますね？」',
+ '表の戸に〈本日、臨時休業〉の札が掛かった。|白縫「では本日は、わたくしとお出かけくださいませ」|玄関にはもう、二人分の靴が揃えてあった。']],
+ ['オロロンチョチョパァ','オロロンチョチョパァ',/^おろろんちょちょぱ[ぁあ]*$/,8,[
+ '俺「オロロンチョチョパァ！」|…………。|白縫「申し訳ございません。もう一度よろしいでしょうか」',
+ '俺「オロロンチョチョパァ！」|アルバムが激しく震えだした。|白縫「ま、まさか……」|俺「知ってるのか、白縫！？」|白縫「いえ、存じ上げません」',
+ '白縫「……オロロンチョチョパァ、でございますか？」|その瞬間、写真の中からすべての怪異が消滅した。',
+ '俺「……俺たちの今までの苦労は？」|白縫「…………」|白縫「今のうちに、発音を振り仮名で残しておきましょう」']],
+ ['人間賛歌','化物を倒すのはいつだって人間だ',/^(?:化け?物|ばけもの)を(?:倒|たお)すのは(?:いつだって|いつも)(?:人間|にんげん)だ$/,8,[
+ '俺「化物を倒すのは、いつだって人間だ」|白縫「……貴方様も怪異でございますが」|俺「…………」|白縫「ちなみに、わたくしも」',
+ '俺「人間を呼んでこよう」|白縫「こんな夜更けにですか？」|俺「……千景伯母さんなら起きてるかもしれない」',
+ '白縫「ご自分を退治していただくのですか？」|俺「…………」|俺「今のは忘れてくれ」|白縫「承知いたしました。アルバムには記録しておきます」']],
+ ['契約成立','問おう、貴方が私のマスターか',/^(?:問おう|問う|とおう|とう)(?:貴方|貴女|あなた|君|お前)が(?:私|わたし|俺)の(?:ますた|master)か$/,8,[
+ '俺「問おう、貴方が私のマスターか」|白縫「……逆ではございませんか？」|俺「え？」',
+ '白縫「貴方様は写真から生まれ、わたくしが現世に繋ぎ止めておりますので」|俺「……俺がサーヴァントなのか？」|小指に巻かれた白い糸が、赤く光った。',
+ '白縫「では、令呪をもって命じます」|俺「待て」|白縫「本日中に、溜まった依頼を片付けなさいませ」|時計の針は、午後十一時五十七分を指していた。']],
+ ['拒絶','だが断る',/^だが(?:断|ことわ)る$/,8,[
+ '白縫「人間に、お戻りになりたいのでしょう？」|俺「だが断る」|白縫「かしこまりました」',
+ '俺「……え？」|白縫「では、これにて」|俺「待ってくれ。今のはそういう……」',
+ 'ぱたん。|アルバムは閉じられた。|表紙の隙間から、俺の指だけが出ている。']],
+ ['準備不足','そんな装備で大丈夫か',/^そんな(?:装備|そうび)で(?:大丈夫|だいじょうぶ)か$/,5,[
+ '白縫「そんな装備で大丈夫でございますか？」|俺「大丈夫だ、問題ない」|フィルムの入っていないカメラを構え、俺は礼拝堂の扉を蹴り開けた。',
+ '――三秒後。|俺は死んだ。',
+ '気がつくと、俺は扉の前にいた。|白縫「……もう一度、お尋ねいたしますね」|俺「一番いいのを頼む」|白縫が差し出したのは、使用説明書だった。']],
+ ['黒幕','計画通り',/^(?:計画|けいかく)(?:通り|どおり|どうり)$/,0,[
+ '俺「計画通り……！」|白縫「どのあたりから計画なさっていたのですか？」|俺「…………」',
+ '@deaths',
+ '白縫「では、今ここでわたくしが何を申し上げるかも？」|俺「もちろんだ」|白縫「…………」|朝まで待った。何も言ってくれなかった。']],
+ ['存在の証明','セーブデータを消しますか',/^(?:せぶでた|せぶ|記録)(?:を)?(?:消しますか|消す|けしますか|削除しますか|削除)$/,8,[
+ '@choice',
+ '白い糸が一筋、文字の上を横切った。|白縫「……させません」',
+ '白縫「貴方様との思い出まで、勝手に消さないでくださいませ」|俺が指を離しても、彼女はまだ、俺の手を両手で包んでいた。|あの夜のことも、今日のことも、一頁も欠けてはいなかった。']],
+ ['既遂','俺自身が怪異になることだ',/^(?:俺|おれ|私)(?:自身|じしん)が(?:怪異|かいい)に(?:なる|成る)(?:こと|事)だ$/,8,[
+ '俺「最後の手段だ……」|俺「俺自身が怪異になることだ」',
+ '白縫「既になっておられます」|――完。']]
+]
+const asideAward='真面目に答えてくださいませ'
+function asideIndex(raw){
+ const t=raw.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s。、,.!！?？…「」『』〜～~ー・]+/gu,'')
+ return aside7.findIndex(a=>a[2].test(t))
+}
+function asideCount(){return aside7.filter((_,i)=>ext.viewed['extra-'+i]===1).length}
+function asidePrize(){return asideCount()===aside7.length?'<div class="award">◆　'+asideAward+'<small>隠し実績　／　特殊結末をすべて記録した</small></div>':''}
+function asideShelf(ch){
+ const list=aside7.map(([name],i)=>ext.viewed['extra-'+i]===1?B('第'+(i+1)+'話　'+name,'asidePage('+i+',0,'+ch+')'):'').join('')
+ popup('特殊結末','<div class="bookplate">余白の記録　'+asideCount()+' / 10</div>'+list+asidePrize(),B('結末記録に戻る','outcomes('+ch+')'))
+}
+function asideAsk(i){
+ popup('最後の頁','この言葉を届けますか。',B('届ける','asidePage('+i+',0)','main')+B('書き直す','D.close()'),false)
+}
+function asideReturn(){
+ D.close()
+ const field=$('#word7')
+ if(field){field.value='';$('#note7').textContent='';field.focus()}
+}
+function asidePage(i,p,ch=-1){
+ const [name,,pattern,photo,pages]=aside7[i],last=p===pages.length-1
+ let line=pages[p]
+ const go='asidePage('+i+','+(p+1)+','+ch+')'
+ if(line==='@choice'){
+  popup('最後の頁','<div class="fadedQuestion"><p>すべての記録を消去しますか？</p>'+grid([B('はい',go),B('いいえ',go)])+'</div>','',false)
+  return
+ }
+ if(line==='@deaths')line=ext.deaths>0?'白縫「これまでに、合わせて'+ext.deaths+'回もお亡くなりになりましたが」|俺「それも計画のうちだ」|白縫「そうでございますか」':'白縫「一度もお亡くなりにならず、ここまで……」|俺「それも計画のうちだ」|白縫「……少し、信じそうになりました」'
+ const freshEnd=last&&ch<0&&!ext.viewed['extra-'+i]
+ if(freshEnd)viewed('extra-'+i)
+ const reward=freshEnd&&asideCount()===10
+ const body='<div class="smallPic">'+pic(photo)+'</div><div class="extraStory">'+line.split('|').map(t=>'<p>'+t+'</p>').join('')+'</div>'
+ const foot=last?'<div class="bookplate">特殊結末　『'+name+'』</div>'+(reward?asidePrize():'')+(extVolatile?readerNotice():''):'<div class="bookplate">'+(p+1)+' / '+pages.length+'</div>'
+ const action=last?(ch<0?B('最後の頁に戻る','asideReturn()','main'):B('特殊結末に戻る','asideShelf('+ch+')','main')):B('次へ　〉',go,'main')
+ popup('余白の一幕',body+foot,action,false)
+}
+
 function send7(){
+ const special=asideIndex($("#word7").value);if(special>=0)return asideAsk(special)
  const field=$('#word7'),id=destination7(field.value)
  if(id<0){$('#note7').textContent='インクが滲んだ。短い言葉で、もう一度書き直そう。';field.focus();return}
  popup('最後の頁',id===0?'何も書かずに頁を閉じますか。':'この言葉を届けますか。',B(id===0?'沈黙を選ぶ':'届ける','go7(9,0,'+id+')','main')+B('書き直す','D.close()'),false)
@@ -2852,7 +2933,7 @@ function ribbons(){restoreFinds();return [
  [new Set(slots.ends||[]).size===43,'最後の一枚','全ての結末を記録した'],...moreAwards()]}
 function awards(){
  let a=ribbons()
- popup('実績　'+a.filter(r=>r[0]).length+' / '+a.length,a.map(([ok,t,d],i)=>'<div class="award" '+(ok?'data-award="'+i+'"':'')+'>'+(ok?'◆　'+t+seal('award'+i)+'<small>'+d+'</small>':'◇　未取得　'+String(i+1).padStart(2,'0'))+'</div>').join('')+readerNotice(),backDesk())
+ popup('実績　'+a.filter(r=>r[0]).length+' / '+a.length,a.map(([ok,t,d],i)=>'<div class="award" '+(ok?'data-award="'+i+'"':'')+'>'+(ok?'◆　'+t+seal('award'+i)+'<small>'+d+'</small>':'◇　未取得　'+String(i+1).padStart(2,'0'))+'</div>').join('')+asidePrize()+readerNotice(),backDesk())
  watchAwards()
 }
 // 「眠りの部屋」では本名の一頁後に正体が明かされる。
