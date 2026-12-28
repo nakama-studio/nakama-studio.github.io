@@ -79,6 +79,84 @@ main{max-width:100%;min-width:0}
 #view[data-face="白縫6"] .portrait:not(.glance),#msg[data-face="白縫6"]::before{background-image:url(白縫6.webp)}
 #view[data-face="白縫7"] .portrait:not(.glance),#msg[data-face="白縫7"]::before{background-image:url(白縫7.webp)}
 #view[data-face="白縫8"] .portrait:not(.glance),#msg[data-face="白縫8"]::before{background-image:url(白縫8.webp)}
+body.cover{background:#0e0b11;display:block}
+.cover main{position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;min-height:100vh;min-height:100svh;padding:0;overflow:hidden}
+.cover main:after{content:'';position:absolute;inset:14px;top:14px;bottom:14px;right:14px;left:14px;border:1px solid #d7b89454;pointer-events:none;z-index:4}
+.cover header,.cover footer{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%;border:none;margin:0;padding:25px 3.5%;z-index:3;gap:8px;flex-wrap:wrap}
+.cover header>div:not(.bar),.cover header .bar button:nth-child(2),.cover #loc,.cover #msg,.cover #name,.cover #view:before{display:none}
+.cover header .bar{margin-left:auto}
+.cover header button,.cover header a.toList,.cover #foot button{border:none;background:transparent;font:14px "Yu Mincho","Noto Serif CJK JP",serif;color:#f2e3d6;text-shadow:1px 1px 4px #100d14;padding:6px 10px;min-height:38px}
+.cover header button:hover,.cover #foot button:hover{color:white;background:#af8b6933}
+.cover #layout{display:flex;align-items:center;flex:1 0 auto;padding:18px 0}
+.cover #view{position:absolute;top:0;left:0;width:100%;height:100%;border:0;z-index:0;background:#0d090f}
+.cover #view .scene{display:none}
+.cover #view:after{background:linear-gradient(0deg,#09060df7,transparent 27%,transparent 79%,#0a0711b0),linear-gradient(90deg,#0b080eee 0%,#100b13e8 21%,#110c16bc 34%,#0d091200 61%);box-shadow:inset 0 0 90px #0c0810c9}
+.frontArt{position:absolute;right:0;top:0;width:89%;height:100%;background:#0d090f;overflow:hidden}
+@media(min-aspect-ratio: 17/10){.frontArt{height:60vw;top:-3vw}}
+@media(max-aspect-ratio: 3/2){.frontArt{width:135vh;max-width:119%;right:-10%;height:79vw;min-height:80%;top:5%;-webkit-mask-image:linear-gradient(black 74%,transparent);mask-image:linear-gradient(black 74%,transparent)}}
+.cover aside{position:relative;z-index:2;display:block;border:none;background:none;margin:0 0 0 7%;padding:0;width:36%;max-width:540px}
+.cover #ops{display:block;text-align:center}
+.cover h1{font-weight:500;font-size:9.7vw;line-height:1.18;letter-spacing:.135em;margin:0 auto;padding-left:.135em;color:#ffeddc;text-shadow:0 0 30px #ffcf993b;position:relative;width:fit-content}
+.cover h1 i{position:absolute;right:-1.2em;bottom:12%;font:normal 12px/1.25 serif;writing-mode:vertical-rl;letter-spacing:2px;padding:4px 2px;background:#8d2935;color:#f8d6bc;border:1px solid #cb8b74;transform:rotate(5deg)}
+.reading{font-size:14px;letter-spacing:.58em;padding-left:.58em;color:#dcbc99}
+.motto{color:#f1dfd2;letter-spacing:.12em;font-size:15px;margin:24px 0 34px;line-height:1.9}
+.cover #ops .entry{position:relative;display:block;width:84%;max-width:330px;margin:auto;border:0;border-radius:0;font-size:18px;min-height:48px;padding:8px 0;letter-spacing:.24em;background:none;color:#ecded6;transition:color .25s,letter-spacing .3s}
+.cover #ops .entry.main,.cover #ops .entry:hover,.cover #ops .entry:focus-visible{background:linear-gradient(90deg,transparent,#76263bd1,transparent);color:#ffecd3;letter-spacing:.34em}
+.entry.main:before,.entry.main:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#dcb895,transparent)}
+.entry.main:after{top:auto;bottom:0}
+.entry span:before,.entry span:after{content:'◆';color:#e9bc97;font-size:9px;vertical-align:middle;padding:0 16px;opacity:0}
+.entry.main span:before,.entry.main span:after,.entry:hover span:before,.entry:hover span:after{opacity:1}
+.cover #ops .minor{margin-top:18px}
+.cover #ops .minor button{background:none;border:none;color:#dcc8b4;font-size:14px;padding:6px 13px;letter-spacing:.1em}
+.cover #ops .minor button:hover{color:#fff;text-decoration:underline}
+.cover footer{font-size:12px;color:#cbbfc1;letter-spacing:.05em}
+.cover #foot{display:flex;align-items:center}
+.cover #foot small{letter-spacing:.25em;font:11px Georgia;color:#dac0a4}
+.motes{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;pointer-events:none}
+.motes i{position:absolute;background:#ffe4c0;box-shadow:0 0 5px 1px #edcb98;border-radius:50%;width:2px;height:2px;opacity:0;animation:fall 11s linear infinite}
+@keyframes fall{0%{transform:translate(0,5vh)}40%{opacity:.78}100%{transform:translate(3vw,-20vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){.motes{display:none}}
+@media(max-width:740px),(max-aspect-ratio: 10/12){
+.cover main:after{top:7px;bottom:7px;left:7px;right:7px}
+.cover header,.cover footer{padding:12px 4%;gap:2px}
+.cover header button,.cover header a.toList,.cover #foot button{font-size:12px;padding:5px}
+.cover header .bar{gap:2px}
+.cover #layout{justify-content:center;align-items:flex-end;padding:0}
+.frontArt{width:114%;height:76vw;top:0;right:-7%;min-height:0}
+.cover #view:after{background:linear-gradient(#0e0916a8,transparent 16vw,transparent 36vw,#0d090f 75vw);box-shadow:inset 0 0 35px #0d090fa1}
+.cover aside{width:100%;max-width:445px;margin:0;padding-top:36vw}
+.cover h1{font-size:80px;line-height:1.1}
+.reading{font-size:11px}
+.motto{font-size:13px;margin:12px 0 18px}
+.cover #ops .entry{min-height:44px;font-size:16px;padding:6px 0}
+.cover #ops .minor{margin:6px 0}
+.cover #ops .minor button{font-size:13px;padding:4px 10px}
+.cover footer{justify-content:center;font-size:11px;flex-direction:column}
+.cover #foot small{font-size:10px}
+}
+@media(min-width:741px) and (min-aspect-ratio:3/2){.frontArt{-webkit-mask-image:linear-gradient(90deg,transparent,#000 27%);mask-image:linear-gradient(90deg,transparent,#000 27%)}}
+@media(max-width:740px),(max-aspect-ratio:10/12){
+.cover #layout{align-items:center}
+.cover aside{padding-top:49vw}
+.frontArt{width:144%;right:-22%;height:96vw}
+.cover #view:after{background:linear-gradient(#0e0916e8,transparent 20vw,transparent 44vw,#0d090f 94vw)}
+.cover h1{text-shadow:0 0 18px #0d090f,0 1px 4px #0d090f}
+.cover header{background:linear-gradient(#110a17a6,transparent)}
+.cover header span.toList{font-size:12px;padding:4px;border:none}
+}
+@media(max-width:365px){.cover header span.toList{display:none}.motto{font-size:12px;letter-spacing:.02em}}
+@media(max-height:540px) and (orientation:landscape){.cover aside{padding-top:0}.cover #view:after{background:linear-gradient(90deg,#0d0910f5,#0d091063)}.frontArt{width:100%;height:100%;right:0}.cover h1{font-size:56px}.motto{margin:6px auto}.cover header,.cover footer{padding:9px 4%}.cover #ops .entry{min-height:40px;padding:4px}.cover #ops .minor{margin:0}}
+.cover main header .bar{display:flex;gap:2px}
+.cover main header{flex-wrap:nowrap}
+@media(max-width:510px){.cover main header{padding:12px 4%;gap:2px}}
+@media(min-width:741px) and (min-aspect-ratio:10/12) and (max-aspect-ratio:3/2){.frontArt{width:105%;right:-13%;height:100%;top:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}}
+
+.cover #view .frontArt .scene{display:block;transform:scale(1.028)}
+.cover #view .frontArt.place .scene{filter:brightness(1.15) saturate(.85)}
+@media(max-width:740px),(max-aspect-ratio:10/12){
+ .cover #view .frontArt.place{width:116%;height:78vw;right:-8%;-webkit-mask-image:linear-gradient(black 72%,transparent);mask-image:linear-gradient(black 72%,transparent)}
+}
+@media(max-height:540px) and (orientation:landscape){.cover #view .frontArt.place{width:100%;height:100%;right:0}}
 </style></head>
 <body><main><header><a class="toList" href="index.html" >‹ 一覧</a><div><strong>弔録</strong><small>とむらいろく　　／　　真・序章収録</small></div><div class=bar><button id=audio onclick="music()">音 OFF</button><button onclick="historyLog()">履歴</button><button onclick="files()">保存・読込</button></div></header>
 <div id=layout><div id=view></div><aside><div id=loc></div><div id=name></div><div id=msg aria-live=polite></div><div id=ops></div></aside></div>
@@ -143,7 +221,7 @@ function stageFace(i,who,msg){
  M.setAttribute('data-face',small)
 }
 
-function renderStage(i,top,who,msg,ops,extra='',cl=''){V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;stageFace(i,who,msg);O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}stageWhispers()}
+function renderStage(i,top,who,msg,ops,extra='',cl=''){document.body.classList[s?'remove':'add']('cover');V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;M.textContent=msg;stageFace(i,who,msg);O.innerHTML=ops;if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}stageWhispers()}
 function accessible(f){
  return !!f&&(f.chapter===8?canOrigin():f.chapter===7?canLast():f.chapter===6?canThread():f.chapter===5?canHouse():f.chapter===4?canWard():f.chapter===3?canSchool():f.chapter===2?canLake():true)
 }
@@ -155,12 +233,18 @@ function lockedInfo(n){if(n===8)return popup('真・序章','終章でいずれ�
  popup(n===3?'第三章　笑わぬ児童':'第二章　水底の渡し',
  '<p>'+(canLake()?'第二章「水底の渡し」で生還すると第三章が開きます。':'まず第一章「逆さ花嫁」で生還してください。'+(n===3?'その後、第二章「水底の渡し」で生還すると第三章が開きます。':''))+'</p><p>死亡した結末はクリアに含みません。各章で一度生還すれば十分です。解放後は以前の途中記録も読み込めます。</p>')
 }
-function home(){
- D.close();s=null;mode='title'
+// Pick once per page load. Returning from play rechecks only the true ending.
+const coverLocations=[1,19,34,39,57,73,79]
+const launchLocation=coverLocations[Math.floor(Math.random()*coverLocations.length)]
+function coverArt(){
+ const trueEnding=slots.ends?.includes(42)
+ return '<div class="frontArt '+(trueEnding?'reunion':'place')+'" aria-hidden="true">'+pic(trueEnding?76:launchLocation)+'</div>'
+}
+function selectChapter(){
  const level=canLast()?6:canThread()?5:canHouse()?4:canWard()?3:canSchool()?2:canLake()?1:0
  const title=chapterTitles[level]
  const message=['「この写真から、花嫁を消してください」\n\n差出人は、花嫁本人だった。','「母が見ていたものを、写していただけませんか」\n\n濡れた封筒に、古い渡しの切符が一枚。','「この子も笑わせてください」\n\n卒業写真の二十三人には、同じ一本の歯が欠けていた。','「お泊まりになるのは、あなたですから」\n\n面会札の患者欄には、三年前に死んだ父の名がある。','「じゃ、あんたの後ろで、\nその写真を撮ったのは誰？」','〈取り除いてほしいもの　綴じ糸〉\n〈残してほしいもの　この人の明日〉','「すまない。鍵を、どこかに置いてきた」\n\n三年ぶりに、父が家に帰ってきた。'][level]
- let actions=accessible(slots.auto)?B('続きから',slots.alias?"get('auto')":"signName(()=>{write();get('auto')})",'main'):''
+ let actions=''
  if(canOrigin())actions+=B('真・序章　初めまして'+(slots.read8?'（読了）':''),'originMenu()','main')
  actions+=B('序章から始める','newGame()',!level&&!actions?'main':'')
  actions+=level?lakeBtn():B('第二章　／　解放条件','lockedInfo(2)')
@@ -169,9 +253,21 @@ function home(){
  actions+=level>=4?B('第五章　遺影屋敷　／　最初から','ask5()','main'):B('第五章　／　解放条件','lockedInfo(5)')
  actions+=level>=5?B('第六章　白縫　／　最初から','ask6()','main'):B('第六章　／　解放条件','lockedInfo(6)')
  actions+=level>=6?B('終章　弔録　／　最初から','ask7()','main'):B('終章　／　解放条件','lockedInfo(7)')
- renderStage([1,19,25,37,57,69,77][level],'全六章　／　序章・終章・真・序章',level===6?'終章　弔録':['第一章','第二章','第三章','第四章','第五章','第六章'][level]+'　'+title,message,actions+(slots.auto?B(slots.alias?'署名を変更　／　'+penName():'仮の名前をつける','signName()'):'')+grid([B('写真帖','gallery()'),B('遊び方','help()')]),'<div class=title><small>と む ら い ろ く</small><h1>弔録</h1><span>'+title+'</span></div>')
+ popup('章選択','<p style="white-space:pre-line">'+message+'</p>'+actions)
+}
+function home(){
+ D.close();s=null;mode='title'
+ const entry=(t,f,on=false)=>B('<span>'+t+'</span>',f,'entry'+(on?' main':''))
+ const resume=accessible(slots.auto)
+ let menu='<h1>弔録<i>日向</i></h1><div class="reading">とむらいろく</div><p class="motto">「この写真から、花嫁を消してください」</p>'
+ if(resume)menu+=entry('続きから',slots.alias?"get('auto')":"signName(()=>{write();get('auto')})",true)
+ menu+=entry('はじめから','newGame()',!resume)+entry('章選択','selectChapter()')
+ if(canOrigin())menu+=entry('真・序章','originMenu()')
+ menu+='<div class="minor">'+B('写真帖','gallery()')+' · '+B('結末記録','outcomes()')+' · '+B('遊び方','help()')+'</div>'
+ const dust=Array.from({length:34},(_,i)=>'<i style="left:'+((i*29)%99)+'%;top:'+((i*43)%98)+'%;animation-delay:-'+(i*4.7%11)+'s"></i>').join('')
+ renderStage(1,'','','',menu,coverArt()+'<div aria-hidden="true" class="motes">'+dust+'</div>')
  $('#status').textContent=persist?'怪異・死亡描写あり　／　音声は任意':'端末保存不可　／　閉じる前に書き出してください'
- $('#foot').innerHTML=B('結末記録','outcomes()')
+ $('#foot').innerHTML=(slots.auto?B(slots.alias?'署名変更　'+penName():'仮の名前をつける','signName()'):'')+'<small>© NAKAMA STUDIO</small>'
 }
 function saveLockedAuto(){
  if(!slots.auto||accessible(slots.auto))return
