@@ -12,7 +12,7 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 .hero .back.homeLake{inset:0 0 -38% 17%;background-image:url('vow.webp');background-position:0% 0%;filter:brightness(.95);background-size:201% 201%}
 @media(max-width:680px){.hero .back.homeLake{inset:0 0 25%;background-size:auto 201%;background-position:0% 0%}}
-</style></head><body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor"><path d="M20 1 38 22 20 43 2 22Z"/><circle cx="20" cy="22" r="13"/><path d="M24 11a11.7 11.7 0 1 0 7 16A12 12 0 0 1 24 11" fill="currentColor" stroke="none"/><path d="M27 12v12m-5-6h10"/></svg>NAKAMA STUDIO</a><nav><a href="#games">作品一覧</a><button onclick="info(3)">遊び方</button><button onclick="info(4)">更新履歴</button></nav></header>
+footer .archive-link{flex-basis:100%;width:fit-content;max-width:max-content;margin-right:auto;font-size:12px;color:#948d9e;padding:5px 0}footer .archive-link:focus-visible,footer .archive-link:hover{text-decoration:underline;color:#ead4ff}</style></head><body id="top"><header><a class="brand" href="#top"><svg viewBox="0 0 40 44" aria-hidden="true" fill="none" stroke="currentColor"><path d="M20 1 38 22 20 43 2 22Z"/><circle cx="20" cy="22" r="13"/><path d="M24 11a11.7 11.7 0 1 0 7 16A12 12 0 0 1 24 11" fill="currentColor" stroke="none"/><path d="M27 12v12m-5-6h10"/></svg>NAKAMA STUDIO</a><nav><a href="#games">作品一覧</a><button onclick="info(3)">遊び方</button><button onclick="info(4)">更新履歴</button></nav></header>
 <main><div class="hero"><div class="back quad homeLake"></div><div class="tint"></div><div class="intro">
 <div class="badge">終章　弔録</div>
 <h1><ruby>弔録<rt>とむらいろく</rt></ruby></h1>
@@ -24,7 +24,7 @@
 <article><a class="shot" href="LastTrain.html" aria-label="終電監視員を遊ぶ"><div class="art quad rail"></div><span>02</span></a><div class="copy"><div class="kind">監視ホラー</div><h3>終電監視員</h3><p>八両編成の最終列車。発車時の録画と今の車内を見比べているうちに、九両目から着信が入る。</p><div class="enter"><button onclick="info(1)">作品紹介</button><a href="LastTrain.html">遊ぶ　→</a></div></div></article>
 <article><a class="shot" href="Chouroku.html" aria-label="弔録を遊ぶ"><div class="art quad chapel"></div><span>03</span></a><div class="copy"><div class="kind">怪異探索アドベンチャー　·　真・序章収録</div><h3>弔録</h3><p>写真修復師と白縫が辿る六つの怪異。最後の頁に写った自分が、こちらにカメラを向けていた。あなたの言葉で、物語を結んでください。</p><div class="enter"><button onclick="info(2)">作品紹介</button><a href="Chouroku.html">遊ぶ　→</a></div></div></article>
 </div></section><p class="warn">怪異や死の描写、突然の接近演出を含みます。各作品の音声は初期設定でオフです。</p></main>
-<footer><span>© NAKAMA STUDIO</span><a href="#top">ページ上部へ ↑</a></footer>
+<footer><span>© NAKAMA STUDIO</span><a href="#top">ページ上部へ ↑</a><a class="archive-link" href="Chouroku_Wiki.html">弔録 攻略資料室　※ネタバレ注意</a></footer>
 <dialog><small>NAKAMA STUDIO</small><h2></h2><p></p><div class="controls"><button onclick="this.closest('dialog').close()">閉じる</button><a class="play" href="#games">遊ぶ</a></div></dialog>
 <script src="studio.js?v=13" data-game="index"></script><script>
 
@@ -36,3 +36,4 @@ const data=[
 ['更新履歴','弔録　｜　仮名を記す修復台帳を追加。物語の前後関係、暗室の手掛かり、スマホでの表示を調整しました。\n真・序章　｜　終章で結末を迎えると、白縫の視点であの夜を辿れます。本編とは別に自動保存します。\n終章　｜　弔録を追加。六章の足跡で変化する最後の頁と後日談を収録。\n第六章　｜　白縫を追加。切れた糸を辿り、六つの頁を修復します。\n第五章　｜　遺影屋敷を追加。屋敷の手帳を開き、あの夜の記憶を確かめてください。\n百年病棟　｜　旧館の探索・夜間巡回・院長との対話を追加。院内図から本筋に戻れます。\n第四章　｜　百年病棟を追加。過去の選択と同行者の行方をセーブごとに引き継ぎます。\n第三章　｜　笑わぬ児童を追加。第二章で生還すると第三章が開きます。\n第二章更新　｜　旧道と同行者を追加。以前の途中記録は旧ルートのまま遊べます。旧道を探索するには、タイトルの「第二章」から開始してください。\n第二章公開　｜　『弔録』に「水底の渡し」と３つの結末を追加。\n保存機能更新　｜　マイページから３作品の記録をまとめて移せます。ログイン不要・端末内保存。\n初版　｜　『もういいよ。』『終電監視員』『弔録』体験版の３作品を収録しました。']]
 function info(i){const d=document.querySelector('dialog'),a=d.querySelector('a'),[t,p,u]=data[i];d.querySelector('h2').textContent=t;d.querySelector('p').textContent=p;a.style.display=u?'inline-flex':'none';a.href=u||'#games';a.textContent='遊ぶ';d.showModal()}
 </script></body></html>
+
