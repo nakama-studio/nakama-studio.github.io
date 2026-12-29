@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>弔録（とむらいろく）</title>
+<!doctype html><html lang="ja"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://identitytoolkit.googleapis.com https://firestore.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>弔録（とむらいろく）</title>
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 256x256" href="./chouroku.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="./chouroku-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./chouroku-180.png">
@@ -396,7 +396,7 @@ function stageFace(i,who,msg){
  M.setAttribute('data-face',small)
 }
 
-function renderStage(i,top,who,msg,ops,extra='',cl=''){document.body.classList[s?'remove':'add']('cover');V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;O.innerHTML=ops;setText(msg,ops,extra);stageFace(i,who,msg);if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}stageWhispers();if(s)edgeVisitor();else if(midnightNow())afterHours();else nightWords();if(!s||(!top.includes('死亡')&&!top.includes('第三章　終')))deathScreen=false}
+function renderStage(i,top,who,msg,ops,extra='',cl=''){ledger?.stage(s?.chapter);document.body.classList[s?'remove':'add']('cover');V.innerHTML=pic(i,cl)+extra;$('#loc').textContent=top;$('#name').textContent=who;O.innerHTML=ops;setText(msg,ops,extra);stageFace(i,who,msg);if(lastPic!==i){V.classList.remove('flash');void V.offsetWidth;V.classList.add('flash');lastPic=i}stageWhispers();if(s)edgeVisitor();else if(midnightNow())afterHours();else nightWords();if(!s||(!top.includes('死亡')&&!top.includes('第三章　終')))deathScreen=false}
 function accessible(f){
  return !!f&&(f.chapter===8?canOrigin():f.chapter===7?canLast():f.chapter===6?canThread():f.chapter===5?canHouse():f.chapter===4?canWard():f.chapter===3?canSchool():f.chapter===2?canLake():true)
 }
@@ -430,7 +430,7 @@ function selectChapter(){
  actions+=level>=6?B('終章　弔録　／　最初から'+chapterMeter(6),'ask7()','main'):B('終章　／　解放条件','lockedInfo(7)')
  popup('章選択','<p style="white-space:pre-line">'+message+'</p>'+actions)
 }
-function home(){
+function home(){if(s&&ledger?.enabled())ledger.awards(ribbons());
  pendingCause=-1;heldChoice=null
  D.close();s=null;mode='title';beat=0
  const entry=(t,f,on=false)=>B('<span>'+t+'</span>',f,'entry'+(on?' main':''))
@@ -690,7 +690,7 @@ jump(k)
 }
 function lock(err=''){popup('鏡台の小箱','<p>真鍮の数字錠。数字を押すと一つ進む。</p><div class=digit>'+code.map((v,i)=>B(v,'turn('+i+')')).join('')+'</div><p class=gold>'+err+'</p>'+[has('鏡の伝言')?'鏡の伝言':'',has('式次第')?'式次第':''].filter(Boolean).map(t=>'<details><summary>'+t+'</summary><p>'+notes[t]+'</p></details>').join(''),B('錠を引く','unlock()','main'))}
 function turn(i){code[i]=(code[i]+1)%10;fx('tap');lock()}
-function unlock(){if(code.join('')==='416'){s.seen.push('box');jump('unlocked')}else lock('かすかな抵抗。錠は外れない。')}
+function unlock(){ledger.puzzle(0,0,code.join('')==='416');if(code.join('')==='416'){s.seen.push('box');jump('unlocked')}else lock('かすかな抵抗。錠は外れない。')}
 function bath(i){
 let seq=['現像液','停止液','定着液']
 popup('暗室　／　薬品槽','<p>'+['一枚の印画紙をピンセットで挟んだ。','薄い影が現れた。濃さがどんどん増していく。','像の変化が止まった。まだ明るい場所には出せない。'][i]+'</p><div class=meter><i style="width:'+i*33+'%"></i></div><p class=gold>'+seq.slice(0,i).join('　→　')+'</p>'+(has('現像の覚え書き')?'<details><summary>覚え書きを読む</summary><p>'+notes['現像の覚え書き']+'</p></details>':''),[2,0,1].map(j=>B(seq[j],'dip('+i+','+j+')')).join(''))
@@ -812,7 +812,7 @@ function lakeHint(){if(repeated())return;
  popup('白縫への相談',t)
 }
 function lakeDial(i){s.digits[i]=(s.digits[i]+1)%10;fx('tap');lakeDraw()}
-function lakeOpen(){
+function lakeOpen(){ledger.puzzle(1,0,s.digits.join('')==='2205');
  if(s.digits.join('')==='2205')sail('unlock')
  else{fx('fear');popup('開かない','金具の向こうで誰かが同じ数字を回している。運航札と遅延票を手帳で確かめよう。')}
 }
@@ -822,7 +822,7 @@ function arrange(i){
  s.order.push(i);fx('tap')
  if(s.order.length<3)return lakeDraw()
  let ok=s.order.join('')==='201';s.order=[]
- if(ok)return sail('series')
+ ledger.puzzle(1,1,ok);if(ok)return sail('series')
  lakeDraw();fx('fear');popup('逆流','写真の水面が一度、下がった。水位は上がり続けたはずだ。')
 }
 function lakeDraw(){
@@ -1251,7 +1251,7 @@ function lock3(err=''){
 }
 function solve3(){
  let d=s.done,val=$('#digits3').value.normalize('NFKC').trim()
- if(val!==tests3[d][4]){fx('fear');return lock3('……違う。廊下の足音が、一つ近づいた。')}
+ ledger.puzzle(2,d,val===tests3[d][4]);if(val!==tests3[d][4]){fx('fear');return lock3('……違う。廊下の足音が、一つ近づいた。')}
  s.done++;go3(3,0,d)
 }
 
@@ -1619,7 +1619,7 @@ function dial4(err=''){
 }
 function solve4(){
  const d=s.done
- if($('#digits4').value.normalize('NFKC').trim()!==wardData[d][9]){fx('fear');return dial4('……廊下の奥で、鉛筆が折れた。')}
+ ledger.puzzle(3,d,$('#digits4').value.normalize('NFKC').trim()===wardData[d][9]);if($('#digits4').value.normalize('NFKC').trim()!==wardData[d][9]){fx('fear');return dial4('……廊下の奥で、鉛筆が折れた。')}
  s.done++;go4(3,0,d)
 }
 detailArt.stitch=['白衣の縫い目',22,70,14,detailArt.strand[4]]
@@ -1696,7 +1696,7 @@ function wingRead(i){
 function wingSolve(order='',err=''){
  const w=s.wing,id=w.view,q=puzzles[id]
  if(order.length===q[6].length){
-  if(order===q[6]){
+  ledger.puzzle(4,id,order===q[6]);if(order===q[6]){
    if(!w.solved.includes(id))w.solved.push(id)
    fx('shot');return wingGo(id,3)
   }
@@ -1930,7 +1930,7 @@ function dial5(err=''){
  popup(name,(missing.length?'<p>まだ手掛かりが足りない。</p>'+[...new Set(missing.map(i=>Math.floor(i/3)))].map(i=>B(rooms5[i]+'を調べる','go5(1,0,'+i+')')).join(''):'<form onsubmit="solve5();return false"><input id="digits5" aria-label="解答" inputmode="numeric" autocomplete="off" maxlength="'+ans.length+'" placeholder="'+ans.length+' 桁"><button class=main>確かめる</button></form>'+err+'<details><summary>白縫に相談</summary><p>'+hint+'</p></details>')+notes5(a.filter(i=>s.seen.includes(i))))
 }
 function solve5(){
- if($('#digits5').value.normalize('NFKC').trim()!==tasks5[s.done][2]){fx('fear');return dial5('<p>合わない。向こう側で小さな舌打ちが聞こえた。</p>')}
+ ledger.puzzle(5,s.done,$('#digits5').value.normalize('NFKC').trim()===tasks5[s.done][2]);if($('#digits5').value.normalize('NFKC').trim()!==tasks5[s.done][2]){fx('fear');return dial5('<p>合わない。向こう側で小さな舌打ちが聞こえた。</p>')}
  s.done++;go5(3)
 }
 function confront5(){go5(s.proof===3?9:7,0,8)}
@@ -1941,7 +1941,7 @@ function evidence5(err=''){
 }
 function inspect5(i){popup('資料の確認',notes5([i]),B('これを示す','prove5('+i+')','main')+B('選び直す','evidence5()'))}
 function prove5(i){
- if(i!==doubts5[s.proof][2]){fx('fear');return evidence5('<p>「それで、僕の言ったことが嘘になる？」</p>')}
+ ledger.puzzle(6,s.proof,i===doubts5[s.proof][2]);if(i!==doubts5[s.proof][2]){fx('fear');return evidence5('<p>「それで、僕の言ったことが嘘になる？」</p>')}
  s.proof++;go5(8)
 }
 function advance5(){
@@ -2157,7 +2157,7 @@ function arrange6(input='',error=false){
 }
 function key6(input,j){if(s.r===3)tone([196,293.66,493.88,392][j],[196,293.66,493.88,392][j],1.1,.13);else fx('tap');arrange6(input+j)}
 function check6(input){
- if(input!==plates6[s.done][9]){fx('fear');return arrange6('',true)}
+ ledger.puzzle(7,s.done,input===plates6[s.done][9]);if(input!==plates6[s.done][9]){fx('fear');return arrange6('',true)}
  s.done++;go6(3)
 }
 function listen6(){
@@ -2429,7 +2429,7 @@ function arrange7(a='',err=false){
  popup(t[8],'<p aria-live="polite">'+(err?t[12]:[...a].map(j=>t[9][j]).join(' → ')||'順に選ぶ')+'</p>'+grid(t[9].map((v,j)=>B(v,"arrange7('"+a+j+"')",'',full||a.includes(String(j)))))+grid([B('一つ戻す',"arrange7('"+a.slice(0,-1)+"')",'',!a),B('確かめる',"solve7('"+a+"')",'main',!full)])+'<details><summary>作業メモ</summary><p>'+t[11]+'</p></details>'+evidence7(i))
 }
 function solve7(a){
- if(a!==pages7[s.r][10]){fx('fear');return arrange7('',true)}
+ ledger.puzzle(8,s.r,a===pages7[s.r][10]);if(a!==pages7[s.r][10]){fx('fear');return arrange7('',true)}
  go7(3)
 }
 function destination7(raw){
@@ -2510,7 +2510,7 @@ function asidePage(i,p,ch=-1){
  }
  if(line==='@deaths')line=ext.deaths>0?'白縫「これまでに、合わせて'+ext.deaths+'回もお亡くなりになりましたが」|俺「それも計画のうちだ」|白縫「そうでございますか」':'白縫「一度もお亡くなりにならず、ここまで……」|俺「それも計画のうちだ」|白縫「……少し、信じそうになりました」'
  const freshEnd=last&&ch<0&&!ext.viewed['extra-'+i]
- if(freshEnd)viewed('extra-'+i)
+ if(last&&ch<0)ledger.extra(i);if(freshEnd)viewed('extra-'+i)
  const reward=freshEnd&&asideCount()===10
  const body='<div class="smallPic">'+pic(photo)+'</div><div class="extraStory">'+line.split('|').map(t=>'<p>'+t+'</p>').join('')+'</div>'
  const foot=last?'<div class="bookplate">特殊結末　『'+name+'』</div>'+(reward?asidePrize():'')+(extVolatile?readerNotice():''):'<div class="bookplate">'+(p+1)+' / '+pages.length+'</div>'
@@ -2579,7 +2579,7 @@ function draw7(record=false){
   if(r===7&&past[5][0]!==34&&p===5)msg='白縫｜「もう、どなたからもお借りしておりませんよ」\n彼女は俺の脈を数えながら泣いた。\n「……九時半に、お店を開けていただけますか。最初のお写真は、わたくしがお願いしたいのです」'
   if(r===6&&p===1)msg+='\n'+(needs7()[0]||'')
   if(p===stories7[r].length-1){
-   if(!slots.ends.includes(35+r))slots.ends.push(35+r)
+   ledger.end(35+r);if(!slots.ends.includes(35+r))slots.ends.push(35+r)
    top='終章　／　'+ends7[r];ops=B('後日談へ','advance7()','main')
    if(r===6&&past[5][0]!==34)ops+=B('第六章から辿り直す','ask6()')
   }
@@ -2672,7 +2672,7 @@ const work8={
 function workOrigin(a='',miss=false){
  const [title,hint,opts,order,retry]=work8[leaves8[s.pos][2]]
  const full=a.length===order.length
- popup(title,'<p>'+hint+'</p><p aria-live="polite">'+(miss?retry:[...a].map(i=>opts[i]).join(' → '))+'</p>'+grid(opts.map((x,i)=>B(x,"workOrigin('"+a+i+"')",'',full||a.includes(String(i)))))+grid([B('やり直す','workOrigin()'),B('確かめる',a===order?'goOrigin(s.pos+1)':'workOrigin(\'\',true)','main',!full)]))
+ popup(title,'<p>'+hint+'</p><p aria-live="polite">'+(miss?retry:[...a].map(i=>opts[i]).join(' → '))+'</p>'+grid(opts.map((x,i)=>B(x,"workOrigin('"+a+i+"')",'',full||a.includes(String(i)))))+grid([B('やり直す','workOrigin()'),B('確かめる',"ledger.puzzle(9,"+Object.keys(work8).indexOf(leaves8[s.pos][2])+","+(a===order)+");"+(a===order?'goOrigin(s.pos+1)':'workOrigin(\'\',true)'),'main',!full)]))
 }
 function originMenu(){
  if(!canOrigin())return lockedInfo(8)
@@ -2730,7 +2730,7 @@ try{
  for(const k of ['skip','quiet','notify'])if(typeof saved[k]==='boolean')ext[k]=saved[k]
  for(const k of ['flags','read','viewed','stamps'])if(saved[k]&&typeof saved[k]==='object')ext[k]=saved[k]
 }catch{extVolatile=true}
-function saveReader(){try{localStorage.setItem(extKey,JSON.stringify(ext))}catch{extVolatile=true}}
+function saveReader(){ledger?.scan();try{localStorage.setItem(extKey,JSON.stringify(ext))}catch{extVolatile=true}}
 function badgeMark(id){if(!ext.flags[id]){ext.flags[id]=1;saveReader();scheduleScan()}}
 const witnessed=n=>!!slots.ends?.includes(n), collected=n=>!!slots.pics?.includes(n)&&(n!==8||knowsWhite())
 const endBase=[0,3,9,15,23,29,35,43]
@@ -2742,7 +2742,7 @@ let readerTick=Date.now()
 setInterval(()=>{
  const now=Date.now(),gap=now-readerTick;readerTick=now
  if(!s||document.hidden||gap>2600)return
- ext.sec++
+ ext.sec++;ledger?.seconds()
  if(ext.sec%15===0)saveReader()
 },1000)
 addEventListener('pagehide',saveReader)
@@ -2878,7 +2878,7 @@ function readerSettings(){
  ${B(playing?'音を切る':'音を入れる','music();readerSettings()')}
  <label>画面の動きを抑える<input type="checkbox" ${ext.quiet?'checked':''} onchange="ext.quiet=this.checked;setQuiet();saveReader()"></label>
  <label>既読送りを使う<input type="checkbox" ${ext.skip?'checked':''} onchange="skipPref(this.checked)"></label>
- <label>実績の解除通知<input type="checkbox" ${ext.notify?'checked':''} onchange="notifyPref(this.checked)"></label></div>
+ ${safeBook.controls()}<label>実績の解除通知<input type="checkbox" ${ext.notify?'checked':''} onchange="notifyPref(this.checked)"></label></div>
  <p class="subtle">「オート」は全文が出てから読む時間を取り、探索や選択肢で止まります。本文を押すか右矢印キーで全文を表示し、もう一度押すと進みます。既読の会話では「既読送り」で連続して進み、未読の行や選択肢で止まります。画面の動きを抑えると本文も一括表示になります。</p>`+readerNotice(),B('別冊へ','desk()'))
 }
 function readerNotice(){return '<p class="subtle">'+(extVolatile?'端末に追加記録を保存できません。':'設定・既読・実績・計測値も「保存・読込」から書き出せます。')+'</p>'}
@@ -3171,7 +3171,7 @@ function afterword(){
  popup('制作後記　／　もう一枚',stillArt(84)+'<p>写真を撮る人は、家族の写真にいちばん少なく写っている。そんな人のために、一枚ぶん、フィルムを余らせておきました。</p><p>最初の式場で、カメラのこちら側にいた人。息子の明日を撮り続けた父。そして、誰かの時間を綴じるばかりだった白縫。九時半の写真を撮るとき、朔にはどうしても、シャッターを押してから椅子まで走ってほしかったのです。</p><p>人間になって最初に手に入れたものが、肩の痛みや空腹だった彼に、これからは仕事の締切に追われたり、お茶を冷ましたりしてほしいと思います。</p><p>ここまで見届けてくださって、ありがとうございました。<br>日向写真館は、明日も開いています。</p>',backDesk())
 }
 let deathScreen=false
-function checkDeath(id){if([0,3,9,15,23,29].includes(id))holdToast()
+function checkDeath(id){ledger.end(id,pendingCause);if([0,3,9,15,23,29].includes(id))holdToast()
  if(!deathScreen&&!refreshSave&&[0,3,9,15,23,29].includes(id)){ext.deaths++;countCause(id);saveReader()}
  deathScreen=true
 }
@@ -3315,7 +3315,7 @@ function loadBook({v,r}){
   extVolatile=false
  }else ext.stamps={}
  if(playing&&bus)bus.gain.value=.007*ext.volume
- watchReturn();setQuiet();restoreFinds();saveReader();resetAwards();home()
+ ledger.pause();watchReturn();setQuiet();restoreFinds();ledger.baseline();saveReader();resetAwards();home()
 }
 function exportFile(){
  if(!slots.auto)return popup('書き出し','本編を始めると、記録を書き出せます。')
@@ -3433,7 +3433,7 @@ function showBadge(){
  toastTimer=setTimeout(()=>{el.remove();showBadge()},3100)
 }
 function scanAwards(){
- const a=ribbons()
+ const a=ribbons();ledger?.awards(a)
  const idle=!queued.length&&!$('#unlocked')
  a.forEach(([ok,name],i)=>{if(ok&&!badges[i]){badges[i]=true;if(ext.notify)queued.push(name)}})
  if(idle&&queued.length){clearTimeout(toastTimer);toastTimer=setTimeout(showBadge,1100)}
@@ -3627,7 +3627,7 @@ function whiteVerdict(){
 function openVerdict(){
  if(!canOrigin())return
  restoreFinds();const a=whiteVerdict(),w=ext.watch
- w.opened=1;saveReader()
+ ledger.result(a.title);w.opened=1;saveReader()
  const facts=[['結末',a.endings+' / 43'],['写真帖',a.albums+' / '+label.length],['死亡',ext.deaths+' 回'],['隠し調査など',a.hidden+' 件'],['相談',w.calls+' 回']]
  popup('白縫の手控え','<div class="diagnosis"><div class="wPhoto">'+pic(8)+'</div><small>日向写真館　／　白縫によるプレイヤー診断</small><h3>『'+a.title+'』</h3></div><div class="stationery"><small>貴方様へ</small>'+a.lines.map(t=>'<p>'+t+'</p>').join('')+'<p class="signatureW">白縫</p></div><details class="guide"><summary>記録の内訳</summary><div class="wFacts">'+facts.map(([key,v])=>'<span>'+key+'</span><b>'+v+'</b>').join('')+'</div><p>端末の記録が増えると、称号や手紙の内容も変わります。相談回数は手控えの追加後に「相談」「白縫に相談」を開いた回数です。以前の回数は含みません。</p></details>',backDesk())
 }
@@ -3635,5 +3635,269 @@ function annexWatch(){
  return (canOrigin()?B('白縫の手控え　／　診断'+(!ext.watch.opened?dot:''),'openVerdict()'):'')+letterButton()
 }
 
-watchReturn();resetAwards();setQuiet();home()
+const catalog={"secure": true, "awards": ["綴じ糸", "二人分の椅子", "家族写真", "隣の席", "糸の先", "五本の指", "先客", "面会時間", "縫い目", "頁の裏", "朝の光", "二客の茶", "最後の一枚", "初めての弔い", "帰り道", "放課後", "消えない声", "遺された顔", "帰郷", "弔録", "死に慣れた者", "見えてはいけないもの", "写真修復師", "同居人", "人として"], "quiz": [["鏡台の小箱"], ["運航札の錠", "連続写真"], ["門の鎖", "上履きの底", "日直の机", "電話のダイヤル", "巻き戻し", "白い薬箱", "緞帳の紐", "引き伸ばし機", "返却口", "非常扉", "鋏の箱", "最後の点呼"], ["面会門", "受付の鍵箱", "防火扉", "枕元のカメラ", "冷蔵庫", "寄付者台帳", "手術灯"], ["電話交換室", "旧昇降機", "洗濯場", "薬局", "透視室", "汽罐室", "面会室", "温室"], ["門の錠", "下駄箱", "遺影の時計", "乾板箱", "車掌の鞄", "二重の原版", "蔵の掛け金"], ["証拠 1", "証拠 2", "証拠 3"], ["空いた椅子", "製本室", "水の駅", "眠りの部屋", "白い織機", "父の撮影台"], ["二人を舟に乗せる", "三人に退院印を返す", "重なった場所に鋏を入れる"], ["最初のひと針を直す", "最後の一枚を撮る", "寝かしつける", "写真を貼る"]], "ends": ["写り込み", "白紙の花嫁", "ふたりの席", "片道切符", "欠席者", "こちらを向いて", "舟大工の靴", "局留めの声", "朝の家族写真", "みんないい顔", "欠席一名", "先生の赤鉛筆", "共犯者", "窓際の席", "卒業しない人", "父の退院", "百一人目", "病院長代理", "引受人なし", "洗いざらしの朝", "九十九軒の夜", "返却期限", "姉のいない家", "家督相続", "二度目の葬式", "留守を頼む", "水のない庭", "十枚目の家族", "ただいまの練習", "昨日の子", "針供養", "留守番の交代", "納期未定", "二人分の余白", "明日の予約", "無音", "借りた朝", "白い栞", "父の休日", "受取済", "俺の遺影", "薄明", "残照", "白無垢", "臨時休業", "オロロンチョチョパァ", "人間賛歌", "契約成立", "拒絶", "準備不足", "黒幕", "存在の証明", "既遂"], "causes": ["「はい」と答える", "花嫁だけにピントを合わせる", "「紗さん」", "九人", "十一人", "赤い浮輪を渡す", "修さんに返事を促す", "鐘を一度鳴らす", "修の名を呼ぶ", "依頼どおり笑顔に直す", "父の親として署名する", "ただいま、と答える", "父の一秒をもう一度焼く", "その他・判別不可", "その他・判別不可", "その他・判別不可", "その他・判別不可", "その他・判別不可", "その他・判別不可"], "chapters": ["序章", "逆さ花嫁", "水底の渡し", "笑わぬ児童", "百年病棟", "遺影屋敷", "白縫", "終章　弔録", "真・序章"], "titles": ["すべての朝を見届けた人", "白縫の頭痛の種", "怪異蒐集家", "指切りの常習犯", "不死身の修復師", "左耳の相棒", "光を拾う人", "余白の目撃者", "慎重な修復師", "寄り道の名人", "夜更けの写真師", "お帰りになる人", "明日を選ぶ人"], "death": [0, 3, 9, 15, 23, 29], "locations": [1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6], "keys": ["sister", "margin", "fifth", "shadow", "visitor", "reply6", "midnight", "letters", "phantom", "warned", "ink", "edge", "find-2-0", "find-2-1", "find-2-2", "find-2-3", "find-2-4", "find-2-5", "find-3-0", "find-3-1", "find-3-2", "find-4-0", "find-4-1", "find-4-2", "find-wing-0", "find-wing-1", "find-wing-2", "find-wing-3", "find-wing-4", "find-5-0", "find-5-1", "find-5-2", "find-5-3", "find-6-0", "find-6-1", "find-6-2", "find-7-0", "find-7-1", "find-7-2", "find-8-0", "find-8-1", "find-8-2", "find-8-3"], "labels": ["妹の写真", "台紙の糸", "五度目の問い", "先に来た人", "病棟の訪問者", "左耳の返事", "午前零時十七分", "白縫からの手紙", "撮影者不在", "四度目の正直", "署名の裏書き", "画面端の人影", "水底の渡し ／ 未投函の葉書", "水底の渡し ／ 裏声の録音", "水底の渡し ／ 印画紙の余白", "水底の渡し ／ 刺繍の地図", "水底の渡し ／ 隠し通路", "水底の渡し ／ 朝の乾板", "笑わぬ児童 ／ 雨の校門", "笑わぬ児童 ／ 昇降口", "笑わぬ児童 ／ 六年一組", "百年病棟 ／ 名札の裏", "百年病棟 ／ 継ぎ目", "百年病棟 ／ 空き瓶", "別棟 ／ 洗濯籠の糸", "別棟 ／ 棚の瓶", "別棟 ／ 透過光", "別棟 ／ 湯呑みの縁", "別棟 ／ 花びら", "遺影屋敷 ／ 濡れた足袋", "遺影屋敷 ／ 湯気", "遺影屋敷 ／ 柱の糸", "遺影屋敷 ／ 波紋", "白縫 ／ 手袋の縫い目", "白縫 ／ 車輪に挟まった紙片", "白縫 ／ 枕のほつれ", "終章　弔録 ／ 水面に浮く紙", "終章　弔録 ／ 赤い糸", "終章　弔録 ／ 靴紐", "真・序章 ／ 製本所の勘定書き", "真・序章 ／ 十一枚目の隅", "真・序章 ／ 片方の手袋", "真・序章 ／ 冷えた茶碗"]};
+const todayJ=()=>Math.floor((Date.now()+32400000)/86400000)
+const isoJ=n=>new Date(n*86400000).toISOString().slice(0,10)
+const zeros=n=>Array(n).fill(0)
+const blankDay=day=>({day,chapter:zeros(9),ending:zeros(53),cause:zeros(19),hidden:zeros(catalog.keys.length),result:0})
+const quizNames=catalog.quiz.flat(),quizCh=catalog.quiz.flatMap((g,i)=>g.map(()=>[1,2,3,4,4,5,5,6,7,8][i]))
+const clockJ=()=>Math.floor(((Date.now()+32400000)%86400000)/60000)
+function newRecord(day){return {...blankDay(day),first:clockJ(),last:clockJ(),elapsed:0,place:0,frame:0,won:zeros(25),ok:zeros(quizNames.length),miss:zeros(quizNames.length)}}
+function cleanRecord(x){
+ const d=newRecord(x.day)
+ if(!Number.isInteger(d.day)||d.day<19000||d.day>100000)throw Error()
+ for(const [k,max] of Object.entries({first:1439,last:1439,elapsed:86400,place:8,frame:255,result:13})){
+  if(!Number.isInteger(x[k])||x[k]<0||x[k]>max)throw Error()
+  d[k]=x[k]
+ }
+ for(const k of ['chapter','ending','cause','hidden','won','ok','miss']){
+  const max=['chapter','hidden','won'].includes(k)?1:99999
+  if(!Array.isArray(x[k])||x[k].length!==d[k].length||!x[k].every(n=>Number.isInteger(n)&&n>=0&&n<=max))throw Error()
+  d[k]=x[k].slice()
+ }
+ return d
+}
+const project='projects/chouroku/databases/(default)/documents'
+const endpoint='https://firestore.googleapis.com/v1/'+project
+const counters=['ending','cause','ok','miss'],bits=['chapter','hidden','won']
+const ints=['day','first','last','elapsed','place','frame','result']
+function encode(d){
+ const clean=cleanRecord(d),f={}
+ for(const k of ints)f[k]={integerValue:String(clean[k])}
+ for(const k of bits)f[k]={stringValue:clean[k].join('')}
+ for(const k of counters)f[k]={stringValue:clean[k].map(x=>String(Math.min(x,999)).padStart(3,'0')).join('')}
+ return f
+}
+function decode(f){
+ const d=newRecord(0)
+ for(const k of ints)d[k]=Number(f[k].integerValue)
+ for(const k of bits.concat(counters)){
+  const w=bits.includes(k)?1:3,v=f[k].stringValue
+  if(typeof v!=='string'||v.length!==w*d[k].length||!/^[0-9]+$/.test(v))throw Error('format')
+  d[k]=d[k].map((_,i)=>Number(v.slice(i*w,i*w+w)))
+ }
+ return cleanRecord(d)
+}
+const safeBook=(()=>{
+ const cfg={"projectId":"chouroku","apiKey":"AIzaSyB0dcjc_RS3j8Q8vkpfCpbvFBRAdB-DAzE"},dbName='chouroku.link.main',flag=dbName+'.agree'
+ let state={days:{}},db,key,on=false,epoch=0,busy=false,loading=false,token,until=0,again=0,chain=Promise.resolve(),message='',timer,controller
+ function agreed(){try{return localStorage.getItem(flag)==='yes'}catch{return false}}
+ const ready=()=>on&&agreed()
+ function status(text){message=text;const el=document.getElementById('cloudStatus');if(el)el.textContent=text}
+ function tx(kind,id,value){
+  return new Promise((resolve,reject)=>{
+   const t=db.transaction('store',kind),s=t.objectStore('store')
+   const req=kind==='readonly'?s.get(id):value===null?s.clear():s.put(value,id)
+   t.oncomplete=()=>resolve(req.result);t.onabort=t.onerror=()=>reject(Error('IDB'))
+  })
+ }
+ async function open(){
+  if(!db)db=await new Promise((resolve,reject)=>{
+   const r=indexedDB.open(dbName,1)
+   r.onupgradeneeded=()=>r.result.createObjectStore('store')
+   r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(Error('IDB'))
+  })
+ }
+ const check=v=>{if(!ready()||v!==epoch)throw Error('off')}
+ function save(){
+  const v=epoch
+  chain=chain.then(async()=>{
+   if(!ready()||v!==epoch)return
+   const iv=crypto.getRandomValues(new Uint8Array(12))
+   const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(state)))
+   check(v);await tx('readwrite','data',{iv,cipher})
+  }).catch(()=>{if(ready())status('端末への記録に失敗しました。')})
+  return chain
+ }
+ async function begin(){
+  if(loading||on)return
+  const v=++epoch;loading=true;status('準備中…')
+  try{
+   await open()
+   let k=await tx('readonly','key')
+   if(!k){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);if(epoch!==v)return;await tx('readwrite','key',k)}
+   const data=await tx('readonly','data')
+   const x=data?JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.iv},k,data.cipher))):{days:{}}
+   if(epoch!==v||!agreed())return
+   for(const i of Object.keys(x.days))if(+i<todayJ()-6)delete x.days[i]
+   state=x;key=k;on=true;controller=new AbortController()
+   ledger.baseline();status('協力中 ・ プレイすると送信します')
+   if(s)ledger.stage(s.chapter)
+   await save();flush()
+  }catch{if(epoch===v)status('保存機能を利用できません。集計は停止中です。')}
+  finally{if(epoch===v)loading=false}
+ }
+ async function change(yes){
+  if(yes){
+   if(!confirm('『弔録』の作者に匿名ID単位のプレイ履歴を送ります。設定の説明を確認し、集計に協力しますか？'))return
+   try{localStorage.setItem(flag,'yes')}catch{status('保存不可のため参加できません。');return}
+   await begin()
+  }else{
+   on=false;loading=false;epoch++;controller?.abort();clearTimeout(timer);token=null;key=null;again=0;state={days:{}}
+   try{localStorage.removeItem(flag);await chain;await open();await tx('readwrite','all',null);status('停止しました。端末の集計データを削除しました。')}
+   catch{status('停止しましたが端末データを削除できません。ブラウザの保存設定を確認してください。')}
+  }
+  if(document.getElementById('cloudStatus'))readerSettings()
+ }
+ async function request(url,opts){
+  return fetch(url,{...opts,signal:controller.signal,cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',redirect:'error'})
+ }
+ async function authenticate(v){
+  if(token&&until>Date.now()+90000)return
+  const a=state.refresh,k=encodeURIComponent(cfg.apiKey)
+  const res=await (a?request('https://securetoken.googleapis.com/v1/token?key='+k,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:a})}):
+   request('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+k,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'}))
+  if(!res.ok)throw Error('auth')
+  const t=await res.json(),uid=t.localId||t.user_id
+  check(v)
+  if(!/^[a-zA-Z0-9_-]{1,128}$/.test(uid||'')||state.uid&&state.uid!==uid)throw Error('auth')
+  state.uid=uid;state.refresh=t.refreshToken||t.refresh_token;token=t.idToken||t.id_token
+  if(!token||!state.refresh)throw Error('auth')
+  until=Date.now()+Number(t.expiresIn||t.expires_in)*1000;await save()
+ }
+ async function flush(exit=false){
+  if(!ready()||busy||Date.now()<again)return
+  const v=epoch;busy=true
+  try{
+   const work=Object.values(state.days).filter(d=>d.dirty&&d.day>=todayJ()-6&&(!d.sent||Date.now()-d.sent>=(exit?65000:180000))).sort((a,b)=>b.day-a.day)
+   if(!work.length)return
+   status('送信中…');await authenticate(v)
+   for(const d of work){
+    check(v)
+    const name=project+'/chourokuDays/'+d.day+'_'+state.uid
+    const fields=encode(d)
+    const body=JSON.stringify({writes:[{update:{name,fields},updateTransforms:[{fieldPath:'sentAt',setToServerValue:'REQUEST_TIME'}]}]})
+    const res=await request(endpoint+':commit',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body,keepalive:true})
+    check(v)
+    if(!res.ok){if(res.status===401)token=null;throw Error(String(res.status))}
+    d.sent=Date.now();d.dirty=JSON.stringify(encode(d))!==JSON.stringify(fields);await save()
+    check(v);status('送信成功 ・ '+new Date(d.sent).toLocaleTimeString('ja-JP'))
+   }
+  }catch(e){if(ready()&&v===epoch){again=Date.now()+300000;status(({403:'Firestore が書き込みを拒否しました。',auth:'匿名認証ができません。',429:'送信上限に達しました。'})[e.message]||'送信保留中です。後で再試行します。')}}
+  finally{busy=false}
+ }
+ function put(d){
+  if(!ready())return
+  d.dirty=true;state.days[d.day]=d
+  for(const i of Object.keys(state.days))if(+i<todayJ()-6)delete state.days[i]
+  save()
+  if(!timer)timer=setTimeout(()=>{timer=null;flush()},3500)
+ }
+ function controls(){
+  return '<div class="subtle"><b>プレイ履歴の共有　／　'+(agreed()?'オン':'オフ')+'</b><p>任意です。オンにすると匿名IDごとに日時（日本時間・分単位）、プレイ時間、進行地点、結末、死亡、診断、実績、発見、謎の正誤回数を Firebase に送ります。作者は日別履歴を閲覧できます。氏名・メール・回答文は集計しません。結末から回答内容を推測できる場合があります。</p><p>Firebaseは認証や不正利用防止にIPアドレス等を扱います。オフで以降の送信を止め、端末の集計用記録を削除します。送信済みの記録は期限を設けず保持します。</p><p role="status" id="cloudStatus">'+message+'</p>'+B(agreed()?'共有を停止・端末の集計記録を削除':'集計に協力する','safeBook.change('+(!agreed())+')')+'</div>'
+ }
+ addEventListener('storage',e=>{if((e.key===flag||!e.key)&&!agreed()){on=false;epoch++;controller?.abort();state={days:{}};key=token=null;status('別のタブで停止しました。')}})
+ setInterval(()=>flush(),60000)
+ addEventListener('online',()=>flush())
+ addEventListener('pagehide',()=>flush(true))
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)queueMicrotask(()=>flush(true))})
+ return {ready,record:day=>state.days[day],put,change,controls,start:()=>{if(agreed())begin()}}
+})()
+var ledger=(()=>{
+ let finish=-1,seen=-1,active=false,prior='',secs=0
+ const enabled=safeBook.ready
+ function update(fn){
+  if(!enabled())return
+  try{
+   const day=todayJ(),prev=safeBook.record(day),d=prev||newRecord(day)
+   const changed=fn(d),now=clockJ()
+   if(!prev||changed||d.last!==now){d.last=now;safeBook.put(d)}
+  }catch{}
+ }
+ function seconds(force=false){
+  if(!enabled()){secs=0;return}
+  if(!force&&active)secs++
+  if(secs&&(force||secs>=10)){
+   const n=secs;secs=0;update(d=>{if(s)d.chapter[d.place=s.chapter]=1;d.elapsed=Math.min(86400,d.elapsed+n);return true})
+  }
+ }
+ function puzzle(g,i,pass){
+  if(!enabled()||!active||refreshSave||!catalog.quiz[g]?.[i])return
+  const idx=catalog.quiz.slice(0,g).flat().length+i
+  update(d=>{bump(d,pass?'ok':'miss',idx);return true})
+ }
+ function awards(list){
+  if(enabled()&&active&&!refreshSave)update(d=>{let changed=false;list.forEach(([ok],i)=>{if(ok&&!d.won[i]){d.won[i]=1;changed=true}});return changed})
+ }
+ function bump(d,k,i){if(Number.isInteger(i)&&i>=0&&i<d[k].length)d[k][i]=Math.min(99999,d[k][i]+1)}
+ function flags(){
+  return catalog.keys.map(k=>+(!!ext.flags[k]||!!ext.watch[k]))
+ }
+ let waiting=new Set(),reading=false
+ function baseline(){try{prior=flags().join('');waiting.clear();reading=false}catch{}}
+ function pause(){reading=true;active=false}
+ function accept(d){let added=false;for(const i of waiting)if(!d.hidden[i]){d.hidden[i]=1;added=true}
+  waiting.clear();return added}
+
+ function scan(){
+  try{
+   const next=flags().join(''),old=prior;prior=next
+   if(reading||!enabled()||!old||old===next||refreshSave)return
+   for(let i=0;i<next.length;i++)if(old[i]==='0'&&next[i]==='1')waiting.add(i)
+   if(waiting.size&&(active||safeBook.record(todayJ())))update(accept)
+  }catch{}
+ }
+ function stage(ch){
+  try{
+   if(ch==null){seconds(true);active=false;seen=finish=-1;return}
+   active=true
+   const id=finish;finish=-1
+   const count=id>=0&&seen!==id&&!refreshSave
+   seen=id
+   const danger=pending
+   pending=-1
+   update(d=>{
+    let change=accept(d)||!d.chapter[ch]
+    d.chapter[ch]=1
+    const frame=Number.isInteger(s?.pic)&&s.pic>=0&&s.pic<=255?s.pic:0
+    change=change||d.place!==ch||d.frame!==frame
+    d.place=ch;d.frame=frame
+    if(count){
+     bump(d,'ending',id)
+     const n=catalog.death.indexOf(id)
+     if(n>=0)bump(d,'cause',danger>=0&&catalog.locations[danger]===n+1?danger:13+n)
+    }
+    return change||count
+   })
+   scan()
+  }catch{}
+ }
+ let pending=-1
+ function end(id,cause=-1){finish=id;pending=cause}
+ function extra(i){update(d=>{bump(d,'ending',43+i);return true})}
+ function result(t){const n=catalog.titles.indexOf(t)+1;if(n&&safeBook.record(todayJ()))update(d=>{if(!safeBook.record(todayJ()))return false;const changed=accept(d)||d.result!==n;d.result=n;return changed})}
+
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)seconds(true)})
+ return {baseline,pause,stage,scan,end,extra,result,enabled,puzzle,awards,seconds}
+})()
+
+ledger.baseline();watchReturn();resetAwards();setQuiet();home();safeBook.start()
+function invitePlayer(){
+ const seen='chouroku.link.main.asked.v1'
+ try{
+  if(localStorage.getItem('chouroku.link.main.agree')==='yes'||localStorage.getItem(seen))return
+ }catch{return}
+ popup('<span tabindex="-1" id="inviteTitle">作者からのお願い</span>',`
+ <div style="font-size:clamp(15px,2vw,17px);line-height:1.7">
+ <p>『弔録』を遊んでくださり、ありがとうございます。謎解きの難しさや物語の進み具合を見直すため、プレイ履歴の集計にご協力いただけませんか。</p>
+ <p>協力は任意です。どちらを選んでも最後まで遊べます。後から「設定」→「プレイ履歴の共有」で変更できます。</p>
+ <details style="margin:1em 0"><summary style="cursor:pointer;color:#e3c59c">送信する情報と保存期間</summary>
+ <p>匿名IDごとに日時、プレイ時間、進行地点、結末、死亡、診断結果、実績、発見、謎の正誤回数をFirebaseに送り、作者が日別の履歴を確認します。</p>
+ <p>入力した名前・メールアドレス・回答文は集計しません。結末から回答を推測できる場合があります。Firebaseは認証や不正利用防止のためIPアドレスなどを扱います。</p>
+ <p>共有を停止すると以後の送信が止まり、端末の集計記録が削除されます。送信済みの履歴は期限を設けず保持します。</p></details>
+ <div style="display:flex;flex-wrap:wrap;gap:8px"><button style="flex:1 1 150px;margin:0" id="inviteYes">集計に協力する</button><button style="flex:1 1 150px;margin:0" id="inviteNo">共有せずに遊ぶ</button></div></div>`,'',false)
+ D.setAttribute('aria-labelledby','inviteTitle')
+ $('#inviteTitle').focus()
+ D.scrollTop=0
+ function remember(){try{localStorage.setItem(seen,'1')}catch{}}
+ D.addEventListener('close',()=>{D.removeAttribute('aria-labelledby');remember()},{once:true})
+ $('#inviteNo').onclick=()=>{remember();D.close()}
+ $('#inviteYes').onclick=()=>{
+  try{localStorage.setItem('chouroku.link.main.agree','yes')}
+  catch{popup('共有はオフです','<p>設定を保存できませんでした。共有せずに遊べます。</p>');return}
+  remember();D.close();safeBook.start()
+ }
+}
+invitePlayer()
+
 </script></body></html>
