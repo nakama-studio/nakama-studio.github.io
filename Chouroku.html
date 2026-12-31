@@ -441,6 +441,7 @@ function home(){if(s&&ledger?.enabled())ledger.awards(ribbons());
  if(canOrigin())menu+=entry('真・序章','originMenu()')
  menu+='<div class="minor">'+B('写真帖'+(newPhotos()?dot:''),'gallery()')+' · '+B('結末記録'+(newEnds()?dot:''),'outcomes()')+' · '+B('設定','readerSettings()')+' · '+B('遊び方','help()')+'</div>'
  const dust=Array.from({length:34},(_,i)=>'<i style="left:'+((i*29)%99)+'%;top:'+((i*43)%98)+'%;animation-delay:-'+(i*4.7%11)+'s"></i>').join('')
+ if(!tally.disabled())menu+='<div style="margin:6px auto 0;font-size:12px;line-height:1.5;letter-spacing:normal;color:#e1d5ce;text-shadow:0 1px 3px black">起動・案内表示・回答の回数をIDなしで集計中<br>設定から停止できます</div>'
  renderStage(1,'','','',menu,coverArt()+'<div aria-hidden="true" class="motes">'+dust+'</div>')
  $('#status').textContent=persist?'怪異・死亡描写あり　／　音声は任意':'端末保存不可　／　閉じる前に書き出してください'
  $('#foot').innerHTML=(slots.auto?B(slots.alias?'署名変更　'+penName():'仮の名前をつける','signName()'):'')+'<small>© NAKAMA STUDIO</small>'
@@ -662,6 +663,7 @@ let ops=n.opts?n.opts().join(''):B('次へ　〉','next()','pale')
 renderStage(p,chapter,who,body,ops,'',p===6?'omen':'')
 }
 put('auto')
+if(s.id==='end1'||s.id==='end2')invitePlayer()
 }
 function ending(i){checkDeath(i);if(i>0)rememberPath([[i,+!!s.flags.bell,+!!s.flags.father]])
 if(i>0)slots.trace={father:!!s.flags.father,bell:!!s.flags.bell,twins:i===2}
@@ -3730,7 +3732,7 @@ const safeBook=(()=>{
  async function change(yes){
   if(yes){
    if(!confirm('『弔録』の作者に匿名ID単位のプレイ履歴を送ります。設定の説明を確認し、集計に協力しますか？'))return
-   try{localStorage.setItem(flag,'yes')}catch{status('保存不可のため参加できません。');return}
+   try{localStorage.setItem('chouroku.link.main.asked.v1','1');localStorage.setItem(flag,'yes')}catch{status('保存不可のため参加できません。');return}
    await begin()
   }else{
    on=false;loading=false;epoch++;controller?.abort();clearTimeout(timer);token=null;key=null;again=0;state={days:{}}
@@ -3871,14 +3873,23 @@ var ledger=(()=>{
  return {baseline,pause,stage,scan,end,extra,result,enabled,puzzle,awards,seconds}
 })()
 
-ledger.baseline();watchReturn();resetAwards();setQuiet();home();safeBook.start()
+ledger.baseline();watchReturn();resetAwards();setQuiet()
 const tally=(()=>{
  const flag='chouroku.tally.off'
  const disabled=()=>{try{return localStorage.getItem(flag)==='1'}catch{return true}}
+ function init(){
+  try{
+   if(!localStorage.getItem('chouroku.tally.notice')){
+    if(localStorage.getItem('chouroku.link.main.asked.v1')||localStorage.getItem('chouroku.link.main.agree')==='yes')localStorage.setItem(flag,'1')
+    localStorage.setItem('chouroku.tally.notice','1')
+   }
+  }catch{}
+ }
+ init()
  function send(kind){
   try{
    if(disabled())return
-   const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+   const key=(kind==='shown'?'c10a0001aced':'')+Array.from(crypto.getRandomValues(new Uint8Array(kind==='shown'?10:16)),n=>n.toString(16).padStart(2,'0')).join('')
    const write={update:{name:project+'/chourokuTally/'+key,fields:{kind:{stringValue:kind}}},currentDocument:{exists:false}}
    fetch(endpoint+':commit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[write]}),cache:'no-store',keepalive:true,referrerPolicy:'no-referrer',credentials:'omit',redirect:'error'}).catch(()=>{})
   }catch{}
@@ -3887,41 +3898,41 @@ const tally=(()=>{
   return '<div class="subtle"><b>起動と案内の回数集計 ／ '+(disabled()?'オフ':'オン')+'</b><p>履歴共有とは別に、起動・案内表示・回答の回数を数えます。プレイヤーIDや入力内容は付けません。オフにすると次回以降の回数送信も止まります。</p>'+B(disabled()?'回数集計を再開':'回数集計を停止','tally.toggle()')+'</div>'
  }
  function toggle(){try{localStorage.setItem(flag,disabled()?'0':'1')}catch{}readerSettings()}
- return {send,settings,toggle}
+ return {send,settings,toggle,disabled}
 })()
 function invitePlayer(){
+ if(refreshSave||D.open||s?.chapter!==1||!['end1','end2'].includes(s.id)||!canLake())return
  const seen='chouroku.link.main.asked.v1'
  try{
-  if(localStorage.getItem('chouroku.link.main.agree')==='yes'||localStorage.getItem(seen)){
-   if(!localStorage.getItem('chouroku.tally.notice')){
-    popup('回数集計のお知らせ','<p>プレイ履歴の共有設定は変わりません。今回から起動回数をプレイヤーIDなしでFirebaseに送ります。設定から停止できます。</p><p>起動ごとに別の記録番号を使います。Firebaseは送信時刻や通信に必要なIPアドレス等を扱います。</p>',B('回数を送らずに続ける',"localStorage.setItem('chouroku.tally.off','1');localStorage.setItem('chouroku.tally.notice','1');D.close()")+B('回数集計を許可',"localStorage.setItem('chouroku.tally.notice','1');D.close();tally.send('launch')"),false)
-    return
-   }
-   tally.send('launch');return
-  }
+  if(localStorage.getItem('chouroku.link.main.agree')==='yes'||localStorage.getItem(seen))return
+  localStorage.setItem(seen,'1')
  }catch{return}
- popup('<span tabindex="-1" id="inviteTitle">今後の作品制作にご協力いただけませんか？</span>',`
+ const i=s.id==='end1'?1:2
+ popup('<span tabindex="-1" style="outline:none" id="inviteTitle">第一章　終</span>',`
  <div style="font-size:clamp(15px,2vw,17px);line-height:1.7">
- <p>『弔録』を遊んでくださり、ありがとうございます。どの謎で手が止まり、どの結末にたどり着いたか。皆さまのプレイ履歴を、謎解きの調整や次の物語づくりに役立てます。</p>
- <p>履歴の共有は任意です。名前や回答文は集計しません。どちらでも最後まで遊べます。</p><p style="font-size:.9em;color:#d6c5b6">履歴とは別に、選択前の起動・案内表示と、辞退を含む回答の回数をプレイヤーIDなしでFirebaseに送ります。各送信の記録番号は毎回変わります。どちらの集計も設定で停止できます。</p>
+ <p style="white-space:pre-line">${firstEndNotes[i]}</p>
+ <div style="border-top:1px solid #675454;padding-top:12px;color:#e6c193;letter-spacing:.16em">白縫</div>
+ <p>「お帰りなさいませ、貴方様。……そうそう、ひとつお願いがございます」</p>
+ <p>「この先の足跡を、わたくしに記録させていただけませんか？　御名前まで頂戴するつもりはございませんので」</p>
+ <p style="font-size:.91em;color:#ded2ca">今後の作品づくりのため、ここからのプレイ履歴を匿名IDで作者に共有していただけますか？共有は任意です。どちらを選んでも第二章へ進めます。</p>
  <details style="margin:1em 0"><summary style="cursor:pointer;color:#e3c59c">送信する情報と保存期間</summary>
  <p>匿名IDごとに日時、プレイ時間、進行地点、結末、死亡、診断結果、実績、発見、謎の正誤回数をFirebaseに送り、作者が日別の履歴を確認します。</p>
  <p>入力した名前・メールアドレス・回答文は集計しません。結末から回答を推測できる場合があります。Firebaseは認証や不正利用防止のためIPアドレスなどを扱います。</p>
- <p>共有を停止すると以後の履歴送信が止まり、端末の集計記録が削除されます。送信済みの履歴は期限を設けず保持します。</p></details>
- <div style="display:flex;flex-wrap:wrap;gap:8px"><button style="flex:1 1 150px;margin:0" id="inviteYes">履歴の集計に協力する</button><button style="flex:1 1 150px;margin:0" id="inviteNo">履歴を共有せず遊ぶ</button></div></div>`,'',false)
+ <p>共有を停止すると以後の履歴送信が止まり、端末の集計記録が削除されます。送信済みの履歴は期限を設けず保持します。起動・案内表示・回答の回数は履歴とは別にプレイヤーIDなしで集計します。設定で停止できます。</p></details>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button style="padding:10px 3px;margin:0" id="inviteYes">共有する</button><button style="padding:10px 3px;margin:0" id="inviteNo">共有しない</button></div></div>`,'',false)
  D.setAttribute('aria-labelledby','inviteTitle')
  $('#inviteTitle').focus()
  D.scrollTop=0
  tally.send('shown')
- function remember(){try{localStorage.setItem(seen,'1');localStorage.setItem('chouroku.tally.notice','1')}catch{}}
- D.addEventListener('close',()=>{D.removeAttribute('aria-labelledby');remember()},{once:true})
- $('#inviteNo').onclick=()=>{remember();D.close();tally.send('no')}
+ 
+ D.addEventListener('close',()=>{D.removeAttribute('aria-labelledby')},{once:true})
+ $('#inviteNo').onclick=()=>{D.close();tally.send('no')}
  $('#inviteYes').onclick=()=>{
   try{localStorage.setItem('chouroku.link.main.agree','yes')}
   catch{popup('共有はオフです','<p>設定を保存できませんでした。共有せずに遊べます。</p>');return}
-  remember();D.close();tally.send('yes');safeBook.start()
+  D.close();tally.send('yes');safeBook.start()
  }
 }
-invitePlayer()
+home();safeBook.start();tally.send('launch')
 
 </script></body></html>
