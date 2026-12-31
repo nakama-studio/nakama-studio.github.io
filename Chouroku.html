@@ -2878,7 +2878,7 @@ function readerSettings(){
  ${B(playing?'音を切る':'音を入れる','music();readerSettings()')}
  <label>画面の動きを抑える<input type="checkbox" ${ext.quiet?'checked':''} onchange="ext.quiet=this.checked;setQuiet();saveReader()"></label>
  <label>既読送りを使う<input type="checkbox" ${ext.skip?'checked':''} onchange="skipPref(this.checked)"></label>
- ${safeBook.controls()}<label>実績の解除通知<input type="checkbox" ${ext.notify?'checked':''} onchange="notifyPref(this.checked)"></label></div>
+ ${safeBook.controls()}${tally.settings()}<label>実績の解除通知<input type="checkbox" ${ext.notify?'checked':''} onchange="notifyPref(this.checked)"></label></div>
  <p class="subtle">「オート」は全文が出てから読む時間を取り、探索や選択肢で止まります。本文を押すか右矢印キーで全文を表示し、もう一度押すと進みます。既読の会話では「既読送り」で連続して進み、未読の行や選択肢で止まります。画面の動きを抑えると本文も一括表示になります。</p>`+readerNotice(),B('別冊へ','desk()'))
 }
 function readerNotice(){return '<p class="subtle">'+(extVolatile?'端末に追加記録を保存できません。':'設定・既読・実績・計測値も「保存・読込」から書き出せます。')+'</p>'}
@@ -3784,7 +3784,7 @@ const safeBook=(()=>{
   if(!timer)timer=setTimeout(()=>{timer=null;flush()},3500)
  }
  function controls(){
-  return '<div class="subtle"><b>プレイ履歴の共有　／　'+(agreed()?'オン':'オフ')+'</b><p>任意です。オンにすると匿名IDごとに日時（日本時間・分単位）、プレイ時間、進行地点、結末、死亡、診断、実績、発見、謎の正誤回数を Firebase に送ります。作者は日別履歴を閲覧できます。氏名・メール・回答文は集計しません。結末から回答内容を推測できる場合があります。</p><p>Firebaseは認証や不正利用防止にIPアドレス等を扱います。オフで以降の送信を止め、端末の集計用記録を削除します。送信済みの記録は期限を設けず保持します。</p><p role="status" id="cloudStatus">'+message+'</p>'+B(agreed()?'共有を停止・端末の集計記録を削除':'集計に協力する','safeBook.change('+(!agreed())+')')+'</div>'
+  return '<div class="subtle"><b>プレイ履歴の共有　／　'+(agreed()?'オン':'オフ')+'</b><p>任意です。オンにすると匿名IDごとに日時（日本時間・分単位）、プレイ時間、進行地点、結末、死亡、診断、実績、発見、謎の正誤回数を Firebase に送ります。作者は日別履歴を閲覧できます。氏名・メール・回答文は集計しません。結末から回答内容を推測できる場合があります。</p><p>Firebaseは認証や不正利用防止にIPアドレス等を扱います。オフで以降の履歴送信を止め、端末の集計用記録を削除します。送信済みの記録は期限を設けず保持します。</p><p role="status" id="cloudStatus">'+message+'</p>'+B(agreed()?'共有を停止・端末の集計記録を削除':'集計に協力する','safeBook.change('+(!agreed())+')')+'</div>'
  }
  addEventListener('storage',e=>{if((e.key===flag||!e.key)&&!agreed()){on=false;epoch++;controller?.abort();state={days:{}};key=token=null;status('別のタブで停止しました。')}})
  setInterval(()=>flush(),60000)
@@ -3872,30 +3872,54 @@ var ledger=(()=>{
 })()
 
 ledger.baseline();watchReturn();resetAwards();setQuiet();home();safeBook.start()
+const tally=(()=>{
+ const flag='chouroku.tally.off'
+ const disabled=()=>{try{return localStorage.getItem(flag)==='1'}catch{return true}}
+ function send(kind){
+  try{
+   if(disabled())return
+   const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+   const write={update:{name:project+'/chourokuTally/'+key,fields:{kind:{stringValue:kind}}},currentDocument:{exists:false}}
+   fetch(endpoint+':commit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[write]}),cache:'no-store',keepalive:true,referrerPolicy:'no-referrer',credentials:'omit',redirect:'error'}).catch(()=>{})
+  }catch{}
+ }
+ function settings(){
+  return '<div class="subtle"><b>起動と案内の回数集計 ／ '+(disabled()?'オフ':'オン')+'</b><p>履歴共有とは別に、起動・案内表示・回答の回数を数えます。プレイヤーIDや入力内容は付けません。オフにすると次回以降の回数送信も止まります。</p>'+B(disabled()?'回数集計を再開':'回数集計を停止','tally.toggle()')+'</div>'
+ }
+ function toggle(){try{localStorage.setItem(flag,disabled()?'0':'1')}catch{}readerSettings()}
+ return {send,settings,toggle}
+})()
 function invitePlayer(){
  const seen='chouroku.link.main.asked.v1'
  try{
-  if(localStorage.getItem('chouroku.link.main.agree')==='yes'||localStorage.getItem(seen))return
+  if(localStorage.getItem('chouroku.link.main.agree')==='yes'||localStorage.getItem(seen)){
+   if(!localStorage.getItem('chouroku.tally.notice')){
+    popup('回数集計のお知らせ','<p>プレイ履歴の共有設定は変わりません。今回から起動回数をプレイヤーIDなしでFirebaseに送ります。設定から停止できます。</p><p>起動ごとに別の記録番号を使います。Firebaseは送信時刻や通信に必要なIPアドレス等を扱います。</p>',B('回数を送らずに続ける',"localStorage.setItem('chouroku.tally.off','1');localStorage.setItem('chouroku.tally.notice','1');D.close()")+B('回数集計を許可',"localStorage.setItem('chouroku.tally.notice','1');D.close();tally.send('launch')"),false)
+    return
+   }
+   tally.send('launch');return
+  }
  }catch{return}
- popup('<span tabindex="-1" id="inviteTitle">作者からのお願い</span>',`
+ popup('<span tabindex="-1" id="inviteTitle">今後の作品制作にご協力いただけませんか？</span>',`
  <div style="font-size:clamp(15px,2vw,17px);line-height:1.7">
- <p>『弔録』を遊んでくださり、ありがとうございます。謎解きの難しさや物語の進み具合を見直すため、プレイ履歴の集計にご協力いただけませんか。</p>
- <p>協力は任意です。どちらを選んでも最後まで遊べます。後から「設定」→「プレイ履歴の共有」で変更できます。</p>
+ <p>『弔録』を遊んでくださり、ありがとうございます。どの謎で手が止まり、どの結末にたどり着いたか。皆さまのプレイ履歴を、謎解きの調整や次の物語づくりに役立てます。</p>
+ <p>履歴の共有は任意です。名前や回答文は集計しません。どちらでも最後まで遊べます。</p><p style="font-size:.9em;color:#d6c5b6">履歴とは別に、選択前の起動・案内表示と、辞退を含む回答の回数をプレイヤーIDなしでFirebaseに送ります。各送信の記録番号は毎回変わります。どちらの集計も設定で停止できます。</p>
  <details style="margin:1em 0"><summary style="cursor:pointer;color:#e3c59c">送信する情報と保存期間</summary>
  <p>匿名IDごとに日時、プレイ時間、進行地点、結末、死亡、診断結果、実績、発見、謎の正誤回数をFirebaseに送り、作者が日別の履歴を確認します。</p>
  <p>入力した名前・メールアドレス・回答文は集計しません。結末から回答を推測できる場合があります。Firebaseは認証や不正利用防止のためIPアドレスなどを扱います。</p>
- <p>共有を停止すると以後の送信が止まり、端末の集計記録が削除されます。送信済みの履歴は期限を設けず保持します。</p></details>
- <div style="display:flex;flex-wrap:wrap;gap:8px"><button style="flex:1 1 150px;margin:0" id="inviteYes">集計に協力する</button><button style="flex:1 1 150px;margin:0" id="inviteNo">共有せずに遊ぶ</button></div></div>`,'',false)
+ <p>共有を停止すると以後の履歴送信が止まり、端末の集計記録が削除されます。送信済みの履歴は期限を設けず保持します。</p></details>
+ <div style="display:flex;flex-wrap:wrap;gap:8px"><button style="flex:1 1 150px;margin:0" id="inviteYes">履歴の集計に協力する</button><button style="flex:1 1 150px;margin:0" id="inviteNo">履歴を共有せず遊ぶ</button></div></div>`,'',false)
  D.setAttribute('aria-labelledby','inviteTitle')
  $('#inviteTitle').focus()
  D.scrollTop=0
- function remember(){try{localStorage.setItem(seen,'1')}catch{}}
+ tally.send('shown')
+ function remember(){try{localStorage.setItem(seen,'1');localStorage.setItem('chouroku.tally.notice','1')}catch{}}
  D.addEventListener('close',()=>{D.removeAttribute('aria-labelledby');remember()},{once:true})
- $('#inviteNo').onclick=()=>{remember();D.close()}
+ $('#inviteNo').onclick=()=>{remember();D.close();tally.send('no')}
  $('#inviteYes').onclick=()=>{
   try{localStorage.setItem('chouroku.link.main.agree','yes')}
   catch{popup('共有はオフです','<p>設定を保存できませんでした。共有せずに遊べます。</p>');return}
-  remember();D.close();safeBook.start()
+  remember();D.close();tally.send('yes');safeBook.start()
  }
 }
 invitePlayer()
